@@ -465,7 +465,7 @@ textarea.input{ resize:vertical; min-height:60px; }
         <h1><svg class="topbar-title-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">Vista previa</span></h1>
       </div>
       <div class="ew-prev-top"><div class="ew-seg" data-seg="page"></div></div>
-      <div class="ew-prev-wrap"><span class="ew-prev-tag" data-prevtag></span><iframe title="Vista previa" data-pv></iframe></div>
+      <div class="ew-prev-wrap"><span class="ew-prev-tag" data-prevtag></span><iframe title="Vista previa" data-pv sandbox="allow-scripts"></iframe></div>
       <div class="ew-bar" style="position:relative;background:none;padding-top:12px;"><button class="btn btn-ghost" id="prevEdit">Seguir editando</button><button class="btn btn-primary" id="prevPub"><span class="icon-slot" data-icon="upload"></span>Publicar <span class="ew-count" id="cnt2" hidden>0</span></button></div>
     </section>
 
@@ -477,7 +477,7 @@ textarea.input{ resize:vertical; min-height:60px; }
   <!-- Escritorio: vista previa al costado -->
   <aside class="ew-dock" id="dock">
     <div class="ew-prev-top"><div class="ew-seg" data-seg="page"></div><div class="ew-seg" data-seg="size"></div></div>
-    <div class="ew-prev-wrap"><span class="ew-prev-tag" data-prevtag></span><iframe title="Vista previa" data-pv></iframe></div>
+    <div class="ew-prev-wrap"><span class="ew-prev-tag" data-prevtag></span><iframe title="Vista previa" data-pv sandbox="allow-scripts"></iframe></div>
   </aside>
 </div>
 
@@ -905,6 +905,8 @@ function migrarMayo(m){
 function normalize(){
   data.negocio = data.negocio || {}; data.categorias = data.categorias || []; data.resenas = data.resenas || [];
   data.categorias.forEach(c => { c.productos = c.productos || []; });
+  // Sin estadísticas de terceros: ese campo viejo no se publica más.
+  delete data.estadisticas;
   mayo = mayo || { actualizado: "", categorias: [] }; mayo.categorias = mayo.categorias || []; mayo.categorias.forEach(c => { c.productos = c.productos || []; });
 }
 // Lo que se publica de la lista mayorista (sin campos vacíos), igual que el editor de escritorio.
@@ -1314,8 +1316,7 @@ function subNeg(){
       <p class="section-title"><span class="badge-ic">${IC("calendar")}</span>Días sin entrega</p>
       <div class="ew-chips">${DIAS.map(d => `<button class="chip${cerrados.includes(d) ? " active" : ""}" data-list="negocio.diasSinEntrega" data-v="${d}">${d[0].toUpperCase() + d.slice(1)}</button>`).join("")}</div>
     </div>
-    <div class="ew-card ew-sws">${sw("Mostrar alérgenos en la página", "Debajo de cada producto", "mostrarAlergenos", data.mostrarAlergenos)}</div>
-    <div class="ew-card">${field("Estadísticas (GoatCounter)", "estadisticas", data.estadisticas, { hint: "vacío = apagadas", ph: "kobudulce" })}</div>`;
+    <div class="ew-card ew-sws">${sw("Mostrar alérgenos en la página", "Debajo de cada producto", "mostrarAlergenos", data.mostrarAlergenos)}</div>`;
 }
 function subNegPag(){
   return `<div class="ew-note" style="padding:0 4px">${IC("building")}<span>Así se ve cada sección en la página para negocios. Apagá un producto para que no aparezca ahí.</span></div>` +

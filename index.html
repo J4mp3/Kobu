@@ -1974,6 +1974,7 @@
           <div class="eop-dashed"></div>
         </div>
 
+        <button class="btn btn-ghost" id="eop-wabtn" style="display:none;width:100%;margin-top:10px;" onclick="eopAvisarListo()" aria-label="Avisar por WhatsApp que está listo" title="Avisar por WhatsApp que está listo"><span class="icon-slot" data-icon="whatsapp" style="vertical-align:-3px;"></span> Avisar</button>
         <div class="btn-row" style="position:relative;top:3px;margin-top:10px;">
           <button class="btn btn-ghost" style="flex:1;" onclick="closeEditOrderPopup()">Cerrar</button>
           <button class="btn btn-primary" style="flex:1;" id="eop-statusbtn" onclick="eopChangeStatus()">Confirmar</button>
@@ -3399,6 +3400,7 @@ const ICONS = {
   'list': '<svg '+SVG_ATTRS+'><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
   'thermometer': '<svg '+SVG_ATTRS+'><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>',
   'wallet': '<svg '+SVG_ATTRS+'><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>',
+  'whatsapp': '<svg '+SVG_ATTRS+'><path d="M3.6 20.4l1.3-4.2A8.6 8.6 0 1 1 8 19.3z"/><path d="M9.2 8.3c-.4.6-.3 1.6.4 2.9.8 1.4 1.9 2.5 3.3 3.2 1.2.6 2.1.7 2.7.3l.7-.9-1.8-1.1-.8.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.8-1.1-1.8z"/></svg>',
   'bell-off': '<svg '+SVG_ATTRS+'><path d="M9.5 4.3A6 6 0 0 1 18 8c0 2.6.6 4.6 1.3 6"/><path d="M17 17H3s3-2 3-9c0-.7.1-1.3.3-1.9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
   'bell': '<svg '+SVG_ATTRS+'><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
   'lock': '<svg '+SVG_ATTRS+'><rect x="5" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
@@ -9566,7 +9568,7 @@ function toggleSyncEnabled(){
   showToast(cur ? 'Sincronización desactivada en este dispositivo' : 'Sincronización activada');
 }
 // Versión de esta copia de la app (para saber si un celular quedó con una vieja): cambiarla en cada entrega.
-var KOBU_APP_VERSION = '48 · 10/12/2026';
+var KOBU_APP_VERSION = '49 · 10/12/2026';
 // ---- Versión de la app y código de los datos (Avanzado → Versión y datos) ----
 var kobuVerNueva = null, kobuVerUlt = 0, kobuVerEstado = '', kobuVerTimer = null;
 // Código corto de los datos (6 letras/números): igual en dos celulares = mismos datos.
@@ -11702,14 +11704,28 @@ function toggleOrderPayMethod(id){
   saveData(DATA);
   renderOrderList();
 }
+// Mensaje de WhatsApp "tu pedido está listo" (botón en el detalle del pedido, con el pedido en Listo).
+// Devuelve el link, '' si el cliente no tiene teléfono o null si el teléfono no se entiende.
+function orderReadyWaUrl(o){
+  if(!o) return '';
+  const client = o.clientId ? DATA.clients.find(function(c){ return c.id===o.clientId; }) : null;
+  const tel = client ? String(client.phone||'').trim() : '';
+  if(!tel) return '';
+  const phone = fidWaPhone(tel);
+  if(!phone) return null;
+  const nombre = fidNombrePila((client && client.name) || o.customerName || '').replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ'-]/g, '').slice(0, 30);
+  const entrega = o.web && o.web.entrega;
+  const extra = entrega==='Retiro' ? ' Podés pasar a retirarlo por Paso 1405.' : entrega==='Envío' ? ' En breve te lo llevamos.' : '';
+  const text = 'Hola'+(nombre ? ' '+nombre : '')+'! Tu pedido de Kobu ya está listo.'+extra+' ¡Gracias por elegirnos!';
+  return 'https://wa.me/'+phone+'?text='+encodeURIComponent(text);
+}
 function notifyOrderReady(id){
   const o = DATA.orders.find(function(x){ return x.id===id; });
   if(!o) return;
-  const client = o.clientId ? DATA.clients.find(function(c){ return c.id===o.clientId; }) : null;
-  const phone = client ? (client.phone||'').replace(/\D/g,'') : '';
-  if(!phone){ showToast('Este cliente no tiene teléfono cargado'); return; }
-  const text = 'Hola *'+(o.customerName||'')+'*, tu pedido ya está listo para retirar/entregar. ¡Gracias por elegirnos!';
-  location.href = 'https://wa.me/'+phone+'?text='+encodeURIComponent(text);
+  const u = orderReadyWaUrl(o);
+  if(u===''){ showToast('Este cliente no tiene teléfono cargado'); return; }
+  if(u===null){ showToast('Revisá el teléfono del cliente: tiene que tener código de área (ej. 11 5555 1234)'); return; }
+  location.href = u;
 }
 function openReviewModal(orderId){
   const o = DATA.orders.find(function(x){ return x.id===orderId; });
@@ -12082,6 +12098,11 @@ function renderEopView(){
   const btn = document.getElementById('eop-statusbtn');
   if(label){ btn.style.display = ''; btn.textContent = label; }
   else { btn.style.display = 'none'; }
+  const wa = document.getElementById('eop-wabtn');
+  if(wa) wa.style.display = o.status==='listo' ? '' : 'none';
+}
+function eopAvisarListo(){
+  if(state.editingOrderId) notifyOrderReady(state.editingOrderId);
 }
 function eopStatusActionLabel(status){
   if(status==='cancelado') return 'Reactivar';

@@ -201,7 +201,8 @@
   .diet-filter-circle:active{ transform:scale(.9); }
   .diet-filter-circle .icon-slot{ font-size:calc(15px + var(--kobu-font-boost, 0px)); }
   .chip.removable{ display:flex; align-items:center; gap:4px; }
-  .chip.removable .icon-slot{ font-size:calc(11px + var(--kobu-font-boost, 0px)); cursor:pointer; }
+  .chip.removable .icon-slot{ font-size:calc(11px + var(--kobu-font-boost, 0px)); cursor:pointer; position:relative; z-index:1; padding:6px; margin:-6px -8px -6px -2px; }
+  #utensilEditModal{ z-index:88; }
   .mediaTabs{ display:flex; gap:8px; margin-bottom:9px; }
   .mediaTab{ flex:1; background:var(--k-card2); color:var(--k-text); font-size:calc(12px + var(--kobu-font-boost, 0px)); font-weight:500; padding:8px 0; border-radius:20px; border:none; cursor:pointer; text-align:center; }
   .mediaTab.active{ background:var(--k-accent); color:var(--k-bg); }
@@ -1830,11 +1831,13 @@
   <!-- UTENSIL PICKER MODAL (formulario de receta) -->
   <div class="modal-overlay" id="utensilPickerModal">
     <div class="modal-box" style="max-width:320px;padding:0;gap:0;">
-      <div class="oe-headtint">
-        <p class="modal-msg" style="font-weight:600;margin:0;">Utensilios para esta receta</p>
+      <div class="oe-headtint" style="position:relative;">
+        <p class="modal-msg" style="font-weight:600;margin:0;padding:0 34px;">Utensilios para esta receta</p>
+        <button type="button" class="iconbtn" style="position:absolute;top:6px;right:6px;" aria-label="Cerrar" onclick="closeUtensilPicker()"><span class="icon-slot" data-icon="x"></span></button>
       </div>
       <div class="oe-headbody">
         <div id="utensil-picker-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <button type="button" class="ut-add-row" onclick="utensilPickerNuevo()"><span class="icon-slot" data-icon="plus"></span>Agregar utensilio o molde nuevo</button>
         <button class="btn btn-primary" onclick="closeUtensilPicker()">Listo</button>
       </div>
     </div>
@@ -1901,7 +1904,7 @@
         <p class="shop-receipt-title" style="margin:6px 0 0;">— Pegá el texto y la IA arma la receta —</p>
       </div>
       <div class="oe-headbody">
-        <textarea class="input" id="import-recipe-text" style="min-height:140px;" placeholder="Pegá acá el texto de la receta..."></textarea>
+        <textarea class="input" id="import-recipe-text" maxlength="30000" style="min-height:140px;" placeholder="Pegá acá el texto de la receta..."></textarea>
         <button class="btn btn-ghost" onclick="pasteRecipeClipboard()"><span class="icon-slot" data-icon="clipboard" style="vertical-align:-2px;"></span> Pegar del portapapeles</button>
         <div class="rowline" style="padding:2px 0;">
           <span class="l">Ordenar con títulos y negritas<br><span style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);">Sin cambiar cantidades, pasos ni orden</span></span>
@@ -2361,9 +2364,10 @@
         </div>
         <div class="field"><label id="f-title-label">Título</label><input class="input" id="f-title" placeholder="ej. Brownie clásico"></div>
         <div class="btn-row" id="f-cat-row">
-          <div class="field" style="flex:1;"><label>Tipo (para ordenarla en Inicio)</label><select class="input" id="f-cat"></select></div>
+          <div class="field" style="flex:1;"><label>Tipo (para ordenarla en Inicio)</label><select class="input" id="f-cat" onchange="rcCatPick(this.value)"></select></div>
           <div class="field" style="flex:1;"><label>Estado</label><select class="input" id="f-prueba"><option value="">Automático</option><option value="1">En prueba</option><option value="0">Se vende</option></select></div>
         </div>
+        <div id="f-cat-new"></div>
         <div class="btn-row" id="f-timediff-row">
           <div class="field" style="flex:1;"><label>Tiempo (min)</label><input class="input" id="f-time" type="number" min="0" placeholder="45"></div>
           <div class="field" style="flex:1;"><label>Dificultad</label>
@@ -4764,7 +4768,42 @@ var RC_ESTADOS = [
 ];
 var rcEstado = 'todas';
 try{ const e0 = localStorage.getItem('kobuHomeEstado'); if(e0 && RC_ESTADOS.some(function(x){ return x.k===e0; })) rcEstado = e0; }catch(e){}
-function rcCatValida(k){ return RC_CATS.some(function(c){ return c.k===k; }); }
+// Tipos propios (11/12/2026): DATA.settings.recipeCats = [{k:'u-<ms>', n}], van antes de "Otras".
+function rcCats(){
+  const extra = ((DATA.settings && DATA.settings.recipeCats) || []).filter(function(c){ return c && /^u-\d{6,16}$/.test(String(c.k)) && String(c.n||'').trim(); })
+    .map(function(c){ return { k:c.k, n:String(c.n).trim().slice(0, 30), ic:'cake' }; });
+  return RC_CATS.slice(0, -1).concat(extra, RC_CATS.slice(-1));
+}
+function rcCatValida(k){ return rcCats().some(function(c){ return c.k===k; }); }
+function rcCatAgregar(nombre){
+  const n = String(nombre||'').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 30);
+  if(!n) return null;
+  const ya = rcCats().find(function(c){ return chatNorm(c.n)===chatNorm(n); });
+  if(ya) return ya.k;
+  DATA.settings = DATA.settings || {};
+  DATA.settings.recipeCats = (DATA.settings.recipeCats || []).filter(function(c){ return c && c.k; });
+  const k = 'u-'+Date.now();
+  DATA.settings.recipeCats.push({ k:k, n:n });
+  saveData(DATA);
+  return k;
+}
+function rcCatPick(v){
+  const box = document.getElementById('f-cat-new');
+  if(v!=='__nuevo__'){ if(box) box.innerHTML = ''; return; }
+  if(!box) return;
+  box.innerHTML = '<div class="btn-row" style="margin-top:-4px;"><input class="input" id="f-cat-newInput" maxlength="30" placeholder="ej. Panes dulces" onkeydown="if(event.key===\'Enter\'){event.preventDefault();rcCatConfirmar();}">'+
+    '<button type="button" class="btn btn-primary" style="flex:0 0 auto;" onclick="rcCatConfirmar()">Añadir</button></div>';
+  const inp = document.getElementById('f-cat-newInput'); if(inp) inp.focus();
+}
+function rcCatConfirmar(){
+  const inp = document.getElementById('f-cat-newInput');
+  const k = rcCatAgregar(inp ? inp.value : '');
+  if(!k){ showToast('Escribí el nombre del tipo'); return; }
+  state.draft.cat = k;
+  rcFillFormCat(state.draft);
+  const box = document.getElementById('f-cat-new'); if(box) box.innerHTML = '';
+  showToast('Tipo agregado');
+}
 // Peso de una unidad (el del tamaño base): para reconocer los budines XL.
 function rcPesoUnidad(r){
   const v = [r.pesoU, recipeHas2(r) ? pesoTam(r, baseTam(r)) : null].concat((r.moldCalibrations||[]).map(function(c){ return c && c.unitWeight; }))
@@ -4869,7 +4908,7 @@ function rcRenderList(filtered){
   const cerradas = rcCerradas(), filtrando = rcEstado!=='todas';
   let h = '';
   if(filtrando) h += '<p class="rc-hint">Mostrando '+list.length+' de '+filtered.length+' · tocá Todas para ver el resto</p>';
-  RC_CATS.forEach(function(c){
+  rcCats().forEach(function(c){
     const arr = list.filter(function(r){ return info[r.id].cat===c.k; }).sort(orden);
     if(!arr.length) return;
     const listos = arr.reduce(function(a, r){ return a + (info[r.id].stock>0 ? info[r.id].stock : 0); }, 0);
@@ -4904,7 +4943,7 @@ function rcRowHtml(r, x){
   let cols;
   if(recipeHas2(r)){
     const nx = stockTam(r, 'xl'), nc = stockTam(r, 'chico');
-    cols = col(nx, 'XL') + col(nc, nc===1 ? 'chico' : 'chicos');
+    cols = col(nx, tamNombreN('xl', nx, r)) + col(nc, tamNombreN('chico', nc, r));
   } else {
     cols = col(x.stock, x.stock>0 ? (x.stock===1 ? 'listo' : 'listos') : (x.prueba ? 'prueba' : (x.hornear ? 'hornear' : 'listos')));
   }
@@ -4924,7 +4963,9 @@ function rcFillFormCat(d){
   const sel = document.getElementById('f-cat'), pr = document.getElementById('f-prueba');
   if(!sel || !pr) return;
   const auto = RC_CATS.find(function(c){ return c.k===recipeCatAuto(d); });
-  sel.innerHTML = '<option value="">Automático ('+escapeHtml(auto ? auto.n : 'Otras')+')</option>'+RC_CATS.map(function(c){ return '<option value="'+c.k+'">'+escapeHtml(c.n)+'</option>'; }).join('');
+  sel.innerHTML = '<option value="">Automático ('+escapeHtml(auto ? auto.n : 'Otras')+')</option>'+rcCats().map(function(c){ return '<option value="'+c.k+'">'+escapeHtml(c.n)+'</option>'; }).join('')+
+    '<option value="__nuevo__">+ Nuevo tipo…</option>';
+  const nb = document.getElementById('f-cat-new'); if(nb) nb.innerHTML = '';
   sel.value = rcCatValida(d.cat) ? d.cat : '';
   pr.value = d.prueba===true ? '1' : (d.prueba===false ? '0' : '');
 }
@@ -5451,7 +5492,7 @@ function renderMoldCalibRows(){
   wrap.innerHTML = list.map(function(c, idx){
     const moldOptions = '<option value="">elegí un molde...</option>' + molds.map(function(u){
       return '<option value="'+escapeHtml(u.id)+'"'+(u.id===c.moldId?' selected':'')+'>'+escapeHtml(u.nombre)+'</option>';
-    }).join('');
+    }).join('') + '<option value="__new__">+ Agregar molde nuevo</option>';
     return '<div class="grp-card" style="gap:8px;">'+
       '<div class="btn-row" style="align-items:center;">'+
         '<select class="input" style="flex:1;" onchange="updateMoldCalibField('+idx+',\'moldId\',this.value)">'+moldOptions+'</select>'+
@@ -5477,6 +5518,10 @@ function removeMoldCalibrationRow(idx){
 function updateMoldCalibField(idx, field, value){
   const row = state.draft.moldCalibrations && state.draft.moldCalibrations[idx];
   if(!row) return;
+  if(field==='moldId' && value==='__new__'){
+    kobuNuevoUtensilio('molde', function(id){ if(id) row.moldId = id; renderMoldCalibRows(); });
+    return;
+  }
   if(field==='moldId'){ row.moldId = value || ''; return; }
   const n = parseFloat(value);
   row[field] = isNaN(n) ? '' : n;
@@ -5711,6 +5756,15 @@ function openUtensilPicker(){
   document.getElementById('utensilPickerModal').classList.add('active');
   renderUtensilPickerList();
 }
+// Crear un molde/utensilio o un subproducto sin salir de la receta (11/12/2026): al guardar vuelve con el id.
+var utensilCreateCb = null, stockCreateCb = null;
+function kobuNuevoUtensilio(tipo, cb){ utensilCreateCb = cb || null; openUtensilCreateModal(tipo || 'molde'); }
+function utensilPickerNuevo(){
+  kobuNuevoUtensilio('utensilio', function(id){
+    if(id){ state.draft.utensilIds = state.draft.utensilIds || []; if(state.draft.utensilIds.indexOf(id)===-1) state.draft.utensilIds.push(id); }
+    renderUtensilPickerList();
+  });
+}
 function closeUtensilPicker(){
   document.getElementById('utensilPickerModal').classList.remove('active');
   updateUtensilSummary();
@@ -5763,7 +5817,7 @@ function buildIngredientRowHtml(ing, i, kind){
   const catalog = isSupply ? suppliesSorted() : foodIngredientsSorted();
   const catOptions = '<option value="">elegí un '+(isSupply?'insumo':'ingrediente')+'...</option>' +
     catalog.map(function(p){ return '<option value="'+p.id+'" '+(ing.priceId===p.id?'selected':'')+'>'+escapeHtml(p.name)+'</option>'; }).join('') +
-    '<option value="__new__">+ nuevo '+(isSupply?'insumo':'ingrediente')+'</option>';
+    '<option value="__new__">+ nuevo '+(isSupply?'insumo':'ingrediente')+'</option>' + (isSupply ? '' : '<option value="__sub__">+ nuevo subproducto</option>');
   const unitSel = unitOptionsHtml(ing.unit || (isSupply?'u':'g'));
   const missingLink = !ing.priceId && (ing.name || ing.qty);
   const legacyWarn = missingLink ? '<p style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-danger);margin:0;">sin vincular'+(ing.name?(' ('+escapeHtml(ing.name)+' '+escapeHtml(ing.qty)+' '+escapeHtml(ing.unit)+')'):'')+' — no suma al costo hasta que elijas el ingrediente arriba.</p>' : '';
@@ -5852,7 +5906,18 @@ function rtFromRecipe(d){
   const realBc = (bc && cal.indexOf(bc)!==-1) ? JSON.parse(JSON.stringify(bc)) : null;
   const orig = JSON.parse(JSON.stringify({ yieldQty: d.yieldQty, yieldUnit: d.yieldUnit, moldYieldMode: d.moldYieldMode, tam2: d.tam2 || null, salidas: d.salidas || null, salidasOk: d.salidasOk || null, pesoU: d.pesoU || null, moldU: d.moldU || null }));
   orig.bc = realBc;
-  return { modo:modo, tams:tams, ops:ops, precio2: (d.tam2 && d.tam2.precio) || '', extras:extras, aviso:aviso, orig:orig, peso0: t0.peso, dirty:false, ui:{ tam:null, op:null, anim:'' } };
+  const nom = { xl: (d.tam2 && d.tam2.nomXL) ? String(d.tam2.nomXL) : '', chico: (d.tam2 && d.tam2.nomChico) ? String(d.tam2.nomChico) : '' };
+  return { modo:modo, tams:tams, ops:ops, precio2: (d.tam2 && d.tam2.precio) || '', extras:extras, aviso:aviso, orig:orig, peso0: t0.peso, nom:nom, dirty:false, ui:{ tam:null, op:null, anim:'' } };
+}
+function rtTamNom(rt, t){ const v = rt && rt.nom && tamNomLimpio(rt.nom[t]); return v ? v : (t==='xl' ? 'XL' : 'chico'); }
+function rtTamNomN(rt, t, n){ const v = rt && rt.nom && tamNomLimpio(rt.nom[t]); if(v) return n===1 ? v : tamPlural(v); return t==='xl' ? 'XL' : (n===1 ? 'chico' : 'chicos'); }
+function rtSetNom(t, v){
+  const rt = state.draft && state.draft._rt;
+  if(!rt) return;
+  rt.dirty = true;
+  rt.nom = rt.nom || { xl:'', chico:'' };
+  rt.nom[t==='xl' ? 'xl' : 'chico'] = String(v||'').replace(/[\u0000-\u001f]/g, ' ').slice(0, 20);
+  rtSync();
 }
 function rtTiene2(rt){ return !!(rt && rt.tams.length>1); }
 function rtDec(v){ const n = rtNum(v); return n ? Math.min(Math.round(n*1000)/1000, 100000) : 0; }
@@ -5889,6 +5954,9 @@ function rtToFields(d, rt){
     const t1 = rt.tams[1];
     out.tam2 = Object.assign({}, d.tam2 || {}, { on:true, base:base, precio: rtNum(rt.precio2),
       pesoChico: base==='chico' ? rtNum(t0.peso) : rtNum(t1.peso), pesoXL: base==='xl' ? rtNum(t0.peso) : rtNum(t1.peso), moldId: t1.moldId || null });
+    const nX = tamNomLimpio(rt.nom && rt.nom.xl), nC = tamNomLimpio(rt.nom && rt.nom.chico);
+    if(nX && nX!=='XL') out.tam2.nomXL = nX; else delete out.tam2.nomXL;
+    if(nC && nC!=='chico') out.tam2.nomChico = nC; else delete out.tam2.nomChico;
   } else if(d.tam2){
     out.tam2 = Object.assign({}, d.tam2, { on:false });
   }
@@ -5934,7 +6002,8 @@ function rtDraft(){
   return x;
 }
 function rtMoldOptions(sel, vacio){
-  return '<option value="">'+escapeHtml(vacio)+'</option>'+utensilsSorted('molde').map(function(u){ const dm = moldDimsLabel(u); return '<option value="'+escapeHtml(u.id)+'"'+(u.id===sel?' selected':'')+'>'+escapeHtml(u.nombre||'')+(dm?' ('+escapeHtml(dm)+')':'')+'</option>'; }).join('');
+  return '<option value="">'+escapeHtml(vacio)+'</option>'+utensilsSorted('molde').map(function(u){ const dm = moldDimsLabel(u); return '<option value="'+escapeHtml(u.id)+'"'+(u.id===sel?' selected':'')+'>'+escapeHtml(u.nombre||'')+(dm?' ('+escapeHtml(dm)+')':'')+'</option>'; }).join('')+
+    '<option value="__new__">+ Agregar molde nuevo</option>';
 }
 function renderRT(){
   const d = state.draft, wrap = document.getElementById('f-rtBody');
@@ -5949,7 +6018,9 @@ function renderRT(){
     '<button type="button" class="chip'+(corte?'':' active')+'" onclick="rtSetModo(\'molde\')">Cada unidad en su molde</button>'+
     '<button type="button" class="chip'+(corte?' active':'')+'" onclick="rtSetModo(\'corte\')">Se corta de una bandeja</button></div></div>';
   if(rt.aviso) h += '<div class="rt-aviso"><span class="icon-slot" data-icon="alert-triangle"></span><span>'+escapeHtml(rt.aviso)+'</span></div>';
-  const baseW = has2 ? tamNombre(rt.tams[1].t==='chico' ? 'xl' : 'chico') : '';
+  const baseT = has2 ? (rt.tams[1].t==='chico' ? 'xl' : 'chico') : '';
+  const baseW = has2 ? rtTamNom(rt, baseT) : '';
+  const nomTF = function(t){ return '<div class="field"><label>Nombre del tamaño</label><input class="input" maxlength="20" value="'+val((rt.nom && rt.nom[t]) || '')+'" placeholder="'+(t==='xl' ? 'XL, grande…' : 'chico, mini…')+'" oninput="rtSetNom(\''+t+'\',this.value)"></div>'; };
   const pesoF = function(i, ph){ return '<div class="field"><label>Peso c/u (g)</label><input class="input" type="number" min="0" value="'+val(rt.tams[i].peso)+'" placeholder="'+ph+'" oninput="rtSetTam('+i+',\'peso\',this.value)"></div>'; };
   const moldF = function(i){ return '<div class="field"><label>Molde</label><select class="input" onchange="rtSetTam('+i+',\'moldId\',this.value)">'+rtMoldOptions(rt.tams[i].moldId, 'sin molde')+'</select></div>'; };
   const nomF = function(lbl, ph){ return '<div class="field"><label>'+lbl+'</label><input class="input" value="'+val(t0.nombre)+'" placeholder="'+ph+'" oninput="rtSetTam(0,\'nombre\',this.value)"></div>'; };
@@ -5958,12 +6029,13 @@ function renderRT(){
     h += '<p class="rt-sub">Tamaños</p>';
     [0, 1].forEach(function(i){
       const t = rt.tams[i], open = ui.tam===i;
-      const nm = i===0 ? baseW : tamNombre(t1.t==='chico' ? 'chico' : 'xl');
+      const tk = i===0 ? baseT : (t1.t==='chico' ? 'chico' : 'xl');
+      const nm = rtTamNom(rt, tk);
       const res = (rtNum(t.peso) ? fmtQty(rtNum(t.peso))+' g' : 'falta el peso')+' · '+(rtMoldName(t.moldId) || 'sin molde');
-      const body = i===0 ? '<div class="rt-row">'+nomF('Se vende como', 'budín')+pesoF(0, 'ej. 270')+'</div>'+moldF(0)
-        : '<div class="rt-row"><div class="field"><label>Cuál</label><select class="input" onchange="rtSetSecTipo(this.value)"><option value="xl"'+(t1.t!=='chico'?' selected':'')+'>XL</option><option value="chico"'+(t1.t==='chico'?' selected':'')+'>chico</option></select></div>'+pesoF(1, 'ej. 540')+'</div>'+moldF(1)+
+      const body = i===0 ? '<div class="rt-row">'+nomF('Se vende como', 'budín')+pesoF(0, 'ej. 270')+'</div><div class="rt-row">'+nomTF(tk)+'</div>'+moldF(0)
+        : '<div class="rt-row"><div class="field"><label>Es el</label><select class="input" onchange="rtSetSecTipo(this.value)"><option value="xl"'+(t1.t!=='chico'?' selected':'')+'>más grande</option><option value="chico"'+(t1.t==='chico'?' selected':'')+'>más chico</option></select></div>'+pesoF(1, 'ej. 540')+'</div><div class="rt-row">'+nomTF(tk)+'</div>'+moldF(1)+
           '<button type="button" class="rt-est rt-del" onclick="rtRemoveTam()">Quitar este tamaño</button>';
-      h += '<div class="rt-op rt-tam'+(open && ui.anim==='tam' ? ' rt-in' : '')+'"><button type="button" class="rt-op-top rt-tap" aria-expanded="'+open+'" onclick="rtToggleTam('+i+')"><b>'+(nm==='chico' ? 'Chico' : 'XL')+'</b><span class="rt-res">'+escapeHtml(res)+'</span>'+chev(open)+'</button>'+(open ? body : '')+'</div>';
+      h += '<div class="rt-op rt-tam'+(open && ui.anim==='tam' ? ' rt-in' : '')+'"><button type="button" class="rt-op-top rt-tap" aria-expanded="'+open+'" onclick="rtToggleTam('+i+')"><b>'+escapeHtml(capitalizeFirst(nm))+'</b><span class="rt-res">'+escapeHtml(res)+'</span>'+chev(open)+'</button>'+(open ? body : '')+'</div>';
     });
   } else if(!corte){
     h += '<div class="rt-row">'+nomF('Unidad de venta', 'budín, porción...')+pesoF(0, 'ej. 270')+'</div>'+moldF(0);
@@ -5983,10 +6055,11 @@ function renderRT(){
       // Resumen ("1 XL + 1 chico"); los números aparecen al tocarlo.
       const open = ui.op===i;
       const bX = rt.tams[1].t==='chico';
-      const txt = salidaLabel({ x: bX ? rtInt(o.b) : rtInt(o.s), c: bX ? rtInt(o.s) : rtInt(o.b) }) || 'Sin cargar';
-      const bw = bX ? 'XL' : 'chicos', sw = bX ? 'chicos' : 'XL';
-      const body = '<div class="rt-cnt"><input class="input" type="number" min="0" step="1" value="'+val(o.b)+'" oninput="rtSetOp('+i+',\'b\',this.value)"> '+bw+
-        ' <input class="input" type="number" min="0" step="1" value="'+val(o.s)+'" oninput="rtSetOp('+i+',\'s\',this.value)"> '+sw+'</div>'+
+      const nx0 = bX ? rtInt(o.b) : rtInt(o.s), nc0 = bX ? rtInt(o.s) : rtInt(o.b);
+      const txt = [nx0>0 ? nx0+' '+rtTamNomN(rt, 'xl', nx0) : '', nc0>0 ? nc0+' '+rtTamNomN(rt, 'chico', nc0) : ''].filter(Boolean).join(' + ') || 'Sin cargar';
+      const bw = rtTamNomN(rt, bX ? 'xl' : 'chico', 2), sw = rtTamNomN(rt, bX ? 'chico' : 'xl', 2);
+      const body = '<div class="rt-cnt"><input class="input" type="number" min="0" step="1" value="'+val(o.b)+'" oninput="rtSetOp('+i+',\'b\',this.value)"> '+escapeHtml(bw)+
+        ' <input class="input" type="number" min="0" step="1" value="'+val(o.s)+'" oninput="rtSetOp('+i+',\'s\',this.value)"> '+escapeHtml(sw)+'</div>'+
         (i>0 ? '<button type="button" class="rt-est rt-del" onclick="rtRemoveOp('+i+')">Quitar esta opción</button>' : '');
       h += '<div class="rt-op rt-opt'+(nuevo ? ' rt-new' : '')+(open && ui.anim==='opOpen' ? ' rt-in' : '')+'"><button type="button" class="rt-op-top rt-tap" aria-expanded="'+open+'" onclick="rtToggleOp('+i+')"><b class="rt-wide">'+escapeHtml(txt)+'</b>'+tag+chev(open)+'</button>'+(open ? body : '')+'</div>';
       return;
@@ -6044,7 +6117,7 @@ function rtSumHtml(){
   if(c.costPerUnit==null) return '<div class="rt-sum"><span>Costo por unidad</span><span style="color:var(--k-muted);">completá cuánto sale</span></div>';
   if(rtTiene2(d._rt)){
     const b = baseTam(fd), sc = secTam(fd);
-    return '<div class="rt-sum"><span>Costo de un '+tamNombre(b)+'</span><span>'+fmtMoney(c.costPerUnit)+'</span></div><div class="rt-sum"><span>Costo de un '+tamNombre(sc)+'</span><span>'+fmtMoney(c.costPerUnit*secEq(fd))+'</span></div>';
+    return '<div class="rt-sum"><span>Costo de un '+escapeHtml(tamNombre(b, fd))+'</span><span>'+fmtMoney(c.costPerUnit)+'</span></div><div class="rt-sum"><span>Costo de un '+escapeHtml(tamNombre(sc, fd))+'</span><span>'+fmtMoney(c.costPerUnit*secEq(fd))+'</span></div>';
   }
   return '<div class="rt-sum"><span>Costo por '+escapeHtml(unidadSingular(fd.yieldUnit))+'</span><span>'+fmtMoney(c.costPerUnit)+'</span></div>';
 }
@@ -6087,6 +6160,10 @@ function rtSetModo(m){
 function rtSetTam(i, k, v){
   const rt = state.draft && state.draft._rt;
   if(!rt || !rt.tams[i]) return;
+  if(k==='moldId' && v==='__new__'){
+    kobuNuevoUtensilio('molde', function(id){ const r2 = state.draft && state.draft._rt; if(id && r2 && r2.tams[i]){ r2.dirty = true; r2.tams[i].moldId = id; } renderRT(); });
+    return;
+  }
   rt.dirty = true;
   rt.tams[i][k] = (k==='nombre' || k==='moldId') ? String(v||'') : v;
   if(k==='moldId'){ renderRT(); return; }
@@ -6117,6 +6194,10 @@ function rtRemoveTam(){
   renderRT();
 }
 function rtSetOp(i, k, v){
+  if(k==='m' && v==='__new__'){
+    kobuNuevoUtensilio('molde', function(id){ const r2 = state.draft && state.draft._rt; if(id && r2 && r2.ops[i]){ r2.dirty = true; r2.ops[i].m = id; } renderRT(); });
+    return;
+  }
   const rt = state.draft && state.draft._rt;
   if(!rt || !rt.ops[i]) return;
   rt.dirty = true;
@@ -6162,7 +6243,7 @@ function rtEstimarPeso(){
   let pb;
   if(sN){
     const ps = rtNum(rt.tams[1].peso);
-    if(!ps){ showToast('Cargá primero el peso del '+tamNombre(rt.tams[1].t)+' y vuelvo a estimar el otro'); return; }
+    if(!ps){ showToast('Cargá primero el peso del '+rtTamNom(rt, rt.tams[1].t)+' y vuelvo a estimar el otro'); return; }
     pb = b ? (W - sN*ps)/b : null;
   } else pb = W/b;
   if(!(pb>0)){ showToast('No me dan las cuentas: revisá cuánto sale y el peso del otro tamaño'); return; }
@@ -6178,7 +6259,7 @@ function renderFormXL(){
   const rt = d._rt, on = rtTiene2(rt);
   card.style.display = on ? '' : 'none';
   if(!on) return;
-  const nm = tamNombre(rt.tams[1].t==='chico' ? 'chico' : 'xl');
+  const nm = rtTamNom(rt, rt.tams[1].t==='chico' ? 'chico' : 'xl');
   document.getElementById('f-xlTitle').textContent = 'Precio del '+nm;
   document.getElementById('f-xlPriceLbl').textContent = 'Precio del '+nm;
   document.getElementById('f-xlCostLbl').textContent = 'Costo de un '+nm;
@@ -6268,6 +6349,16 @@ function renderInlineNewSupplyForm(i){
 }
 function onIngredientPick(i, val){
   if(val==='__new__'){ state._newIngredientRow = i; renderIngredientRows(); return; }
+  if(val==='__sub__'){
+    stockCreateCb = function(id){
+      const ing = id && state.draft && state.draft.ingredients[i];
+      const p = id ? DATA.ingredientPrices.find(function(x){ return x.id===id; }) : null;
+      if(ing && p){ ing.priceId = p.id; ing.name = p.name; ing.unit = p.yieldUnit || ing.unit || 'u'; ing.kind = 'ingrediente'; }
+      renderIngredientRows();
+    };
+    openSubproductCreateModal();
+    return;
+  }
   state._newIngredientRow = null;
   const ing = state.draft.ingredients[i];
   ing.priceId = val || null;
@@ -7013,12 +7104,16 @@ function recipeHas2(r){ return !!(r && !isCombo(r) && r.tam2 && r.tam2.on); }
 function baseTam(r){ return (r && r.tam2 && r.tam2.base==='xl') ? 'xl' : 'chico'; }
 function secTam(r){ return baseTam(r)==='xl' ? 'chico' : 'xl'; }
 function isSecSize(r, size){ return !!size && recipeHas2(r) && size===secTam(r); }
-function tamNombre(t){ return t==='xl' ? 'XL' : 'chico'; }
+// Nombre de cada tamaño: el propio de la receta (r.tam2.nomXL / nomChico, ej. "grande") o XL / chico.
+function tamNomLimpio(v){ return String(v==null ? '' : v).replace(/[^0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñ .'-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); }
+function tamPropio(t, r){ const v = r && r.tam2 && (t==='xl' ? r.tam2.nomXL : r.tam2.nomChico); return v ? tamNomLimpio(v) : ''; }
+function tamPlural(w){ w = String(w||''); if(!w || /^[A-Z0-9]+$/.test(w)) return w; if(/[aeiouáéíóú]$/i.test(w)) return w+'s'; if(/z$/i.test(w)) return w.slice(0, -1)+'ces'; return w+'es'; }
+function tamNombre(t, r){ return tamPropio(t, r) || (t==='xl' ? 'XL' : 'chico'); }
 function pesoTam(r, t){ const v = parseFloat(r && r.tam2 && (t==='xl' ? r.tam2.pesoXL : r.tam2.pesoChico)); return v>0 ? v : (t==='xl' ? 540 : 270); }
 function secEq(r){ return pesoTam(r, secTam(r)) / pesoTam(r, baseTam(r)); }
 function secPrecio(r){ const v = parseFloat(r && r.tam2 && r.tam2.precio); return v>0 ? v : null; }
 function secCost(r){ const c = computeRecipeCost(r, 1); return c.costPerUnit!=null ? c.costPerUnit*secEq(r) : null; }
-function sizeTitle(r, size){ return String((r && r.title) || '') + (isSecSize(r, size) ? ' '+tamNombre(size) : ''); }
+function sizeTitle(r, size){ return String((r && r.title) || '') + (isSecSize(r, size) ? ' '+tamNombre(size, r) : ''); }
 function defaultSalidas(r){
   const y = Math.max(1, Math.round(parseFloat(r && r.yieldQty)||1));
   if(baseTam(r)==='xl') return [{ c:1, x:y }, { c:0, x:y }];
@@ -7057,8 +7152,8 @@ function salidaLabel(x, r){
     t = fmtQty(n)+' '+(r.yieldUnit || 'porciones');
   } else {
     const p = [];
-    if(x.x>0) p.push(x.x+' XL');
-    if(x.c>0) p.push(x.c+(x.c===1 ? ' chico' : ' chicos'));
+    if(x.x>0) p.push(x.x+' '+tamNombreN('xl', x.x, r));
+    if(x.c>0) p.push(x.c+' '+tamNombreN('chico', x.c, r));
     t = p.join(' + ');
   }
   const extra = [];
@@ -7078,13 +7173,13 @@ function tandaResumen(r){
 function tamResumen(r){
   if(!recipeHas2(r)) return '';
   const sc = secTam(r), pr = secPrecio(r), co = secCost(r);
-  return 'Dos tamaños: la receta rinde '+(baseTam(r)==='xl' ? 'XL' : 'chicos')+' ('+fmtQty(pesoTam(r, baseTam(r)))+' g) y también sale '+tamNombre(sc)+' ('+fmtQty(pesoTam(r, sc))+' g)'+
+  return 'Dos tamaños: la receta rinde '+tamNombreN(baseTam(r), 2, r)+' ('+fmtQty(pesoTam(r, baseTam(r)))+' g) y también sale '+tamNombre(sc, r)+' ('+fmtQty(pesoTam(r, sc))+' g)'+
     (pr ? ' a '+fmtMoney(pr) : ' sin precio')+(co!=null ? ' (costo '+fmtMoney(co)+')' : '')+'; por tanda sale: '+recipeSalidas(r).map(function(x){ return salidaLabel(x, r); }).join(' o ');
 }
 function recipeStockText(r){
   if(!recipeHas2(r)) return String(recipeStockOf(r));
   const c = stockTam(r, 'chico'), x = stockTam(r, 'xl');
-  return fmtQty(x)+' XL · '+fmtQty(c)+' chico'+(c===1?'':'s');
+  return fmtQty(x)+' '+tamNombreN('xl', x, r)+' · '+fmtQty(c)+' '+tamNombreN('chico', c, r);
 }
 // Producto que se vende: la receta ("id") o su otro tamaño ("id|xl" / "id|chico").
 function sellKey(recipeId, size){ return recipeId ? (recipeId + (size ? '|'+size : '')) : ''; }
@@ -8163,7 +8258,7 @@ function buildRecipeExportText(r){
   lines.push('> Costo unitario final: '+fmtMoney(c.costPerUnit));
   if(recipeHas2(r)){
     const co2 = secCost(r);
-    if(co2!=null) lines.push('> Costo '+tamNombre(secTam(r))+': '+fmtMoney(co2));
+    if(co2!=null) lines.push('> Costo '+tamNombre(secTam(r), r)+': '+fmtMoney(co2));
     lines.push('> Por tanda sale: '+recipeSalidas(r).map(function(x){ return salidaLabel(x, r); }).join(' o '));
   } else if(recipeSalidas(r).length>1){
     lines.push('> Por tanda sale: '+recipeSalidas(r).map(function(x){ return salidaLabel(x, r); }).join(' o '));
@@ -8228,8 +8323,8 @@ function renderCostSection(r){
   if(recipeSalidas(r).length>1) html += '<div class="cost-sub"><span>Por tanda sale</span><span style="text-align:right;">'+recipeSalidas(r).map(function(x){ return escapeHtml(salidaLabel(x, r)); }).join('<br>')+'</span></div>';
   if(recipeHas2(r)){
     const sc = secTam(r), co2 = secCost(r), pr2 = secPrecio(r);
-    if(co2!=null) html += '<div class="cost-sub"><span>Costo '+tamNombre(sc)+'</span><span>'+fmtMoney(co2)+'</span></div>';
-    if(pr2) html += '<div class="cost-sub"><span>Precio '+tamNombre(sc)+'</span><span>'+fmtMoney(pr2)+'</span></div>';
+    if(co2!=null) html += '<div class="cost-sub"><span>Costo '+escapeHtml(tamNombre(sc, r))+'</span><span>'+fmtMoney(co2)+'</span></div>';
+    if(pr2) html += '<div class="cost-sub"><span>Precio '+escapeHtml(tamNombre(sc, r))+'</span><span>'+fmtMoney(pr2)+'</span></div>';
     html += '<div class="cost-sub"><span>Stock actual</span><span>'+escapeHtml(recipeStockText(r))+'</span></div>';
   } else
   html += '<div class="cost-sub"><span>Stock actual</span><span>'+(r.stock||0)+' '+escapeHtml(r.yieldUnit||'porciones')+'</span></div>';
@@ -9163,6 +9258,7 @@ function openUtensilEditModal(id){
 function closeUtensilEditModal(){
   document.getElementById('utensilEditModal').classList.remove('active');
   utensilEditId = null;
+  if(utensilCreateCb){ const f = utensilCreateCb; utensilCreateCb = null; try{ f(null); }catch(e){} }
 }
 function saveUtensilEdit(){
   const name = document.getElementById('ue-name').value.trim();
@@ -9202,8 +9298,10 @@ function saveUtensilEdit(){
   }
   if(isNew) DATA.utensils.push(u);
   saveData(DATA);
+  const cbU = utensilCreateCb; utensilCreateCb = null;
   closeUtensilEditModal();
   renderSettings();
+  if(cbU){ try{ cbU(isNew ? u.id : null); }catch(e){} }
   showToast(isNew ? ('Añadido a '+(utensilEditCategory==='molde'?'Moldes':(utensilEditCategory==='bowl'?'Bowls':'Utensilios'))) : 'Guardado');
 }
 function saveAiModel(val){
@@ -9568,7 +9666,7 @@ function toggleSyncEnabled(){
   showToast(cur ? 'Sincronización desactivada en este dispositivo' : 'Sincronización activada');
 }
 // Versión de esta copia de la app (para saber si un celular quedó con una vieja): cambiarla en cada entrega.
-var KOBU_APP_VERSION = '49 · 10/12/2026';
+var KOBU_APP_VERSION = '50 · 11/12/2026';
 // ---- Versión de la app y código de los datos (Avanzado → Versión y datos) ----
 var kobuVerNueva = null, kobuVerUlt = 0, kobuVerEstado = '', kobuVerTimer = null;
 // Código corto de los datos (6 letras/números): igual en dos celulares = mismos datos.
@@ -10312,6 +10410,7 @@ function openStockEditModal(id){
   document.querySelector('#stockEditModal .modal-box').scrollTop = 0;
 }
 function closeStockEditModal(){
+  if(stockCreateCb){ const f = stockCreateCb; stockCreateCb = null; setTimeout(function(){ try{ f(null); }catch(e){} }, 0); }
   document.getElementById('stockEditModal').classList.remove('active');
   stockEditId = null;
 }
@@ -10357,10 +10456,12 @@ function saveStockEdit(){
     if(nameChanged) cascadeIngredientNameRename(p.id, name);
     if(isNew) DATA.ingredientPrices.push(p);
     saveData(DATA);
+    const cbS = stockCreateCb; stockCreateCb = null;
     closeStockEditModal();
     renderIngredientsScreen();
     refreshIngredientPickers();
     showToast(isNew ? 'Subproducto agregado' : 'Guardado');
+    if(cbS){ try{ cbS(isNew ? p.id : null); }catch(e){} }
     return;
   }
   const qty = parseFloat(document.getElementById('se-qty').value);
@@ -13760,7 +13861,7 @@ function openRecipeStockCorrectModal(id){
   document.getElementById('rsc-name').textContent = '— '+r.title+' · stock —';
   document.getElementById('rsc-qty').value = fmtQty(roundQty(r.stock||0));
   const xr = document.getElementById('rsc-xlrow');
-  if(xr){ xr.style.display = recipeHas2(r) ? '' : 'none'; document.getElementById('rsc-xllabel').textContent = (secTam(r)==='xl' ? 'XL' : 'Chicos')+' disponibles'; document.getElementById('rsc-xl').value = fmtQty(roundQty(Number(r.stock2)||0)); }
+  if(xr){ xr.style.display = recipeHas2(r) ? '' : 'none'; document.getElementById('rsc-xllabel').textContent = capitalizeFirst(tamNombreN(secTam(r), 2, r))+' disponibles'; document.getElementById('rsc-xl').value = fmtQty(roundQty(Number(r.stock2)||0)); }
   document.getElementById('recipeStockCorrectModal').classList.add('active');
   setTimeout(function(){ const el=document.getElementById('rsc-qty'); if(el){ el.focus(); el.select(); } }, 30);
 }
@@ -14012,7 +14113,7 @@ function renderQuickSellScreen(){
         '<p class="qs-tile-name">'+escapeHtml(r.title)+'</p>'+
         '<p class="qs-tile-price" style="'+priceStyle+'">'+priceLabel+'</p>'+
         // Stock en columna (igual que en Inicio): número grande y abajo el tamaño.
-        '<span class="rc-col qs-col'+(stock>2 ? '' : stock>0 ? ' w' : ' d')+'"><b>'+escapeHtml(fmtQty(stock))+'</b><i>'+escapeHtml(recipeHas2(r) ? (tl.size ? tamNombreN(tl.size, stock) : tamNombreN(baseTam(r), stock)) : (stock===1 ? 'listo' : 'listos'))+'</i></span>'+
+        '<span class="rc-col qs-col'+(stock>2 ? '' : stock>0 ? ' w' : ' d')+'"><b>'+escapeHtml(fmtQty(stock))+'</b><i>'+escapeHtml(recipeHas2(r) ? (tl.size ? tamNombreN(tl.size, stock, r) : tamNombreN(baseTam(r), stock, r)) : (stock===1 ? 'listo' : 'listos'))+'</i></span>'+
       '</div>';
     }).join('');
   }
@@ -14948,12 +15049,12 @@ function computeProductionPlan(startDate, endDate){
 }
 function fmtNum(n){ return Number.isInteger(n) ? n : Math.round(n*100)/100; }
 // "x6" o, con dos tamaños, "4 chicos + 2 XL".
-function tamNombreN(t, n){ return t==='xl' ? 'XL' : (n===1 ? 'chico' : 'chicos'); }
+function tamNombreN(t, n, r){ const c = tamPropio(t, r); if(c) return n===1 ? c : tamPlural(c); return t==='xl' ? 'XL' : (n===1 ? 'chico' : 'chicos'); }
 function prodQtyLabel(x){
   if(!x || !recipeHas2(x.recipe) || !x.nSec) return 'x'+fmtNum(x ? x.qty : 0);
   const b = baseTam(x.recipe), sc = secTam(x.recipe), out = [];
-  if(x.nBase) out.push(fmtNum(x.nBase)+' '+tamNombreN(b, x.nBase));
-  out.push(fmtNum(x.nSec)+' '+tamNombreN(sc, x.nSec));
+  if(x.nBase) out.push(fmtNum(x.nBase)+' '+tamNombreN(b, x.nBase, x.recipe));
+  out.push(fmtNum(x.nSec)+' '+tamNombreN(sc, x.nSec, x.recipe));
   return out.join(' + ');
 }
 function fuzzyMatchRecipeInText(text){
@@ -15962,6 +16063,9 @@ function aiRecipeToDraft(parsed, kind){
   d.difficulty = ['fácil','media','difícil'].indexOf(parsed.difficulty)!==-1 ? parsed.difficulty : 'fácil';
   d.yieldQty = num(parsed.yieldQty)>0 ? num(parsed.yieldQty) : '';
   d.yieldUnit = str(parsed.yieldUnit, 30) || 'porciones';
+  // La unidad de venta según lo que es (budín → budines, brownie → porciones, pan dulce…), si la IA dejó una genérica.
+  const uTipo = kobuUnidadPorTipo(d.title);
+  if(uTipo && /^(porcion|porciones|unidad|unidades|u|grandes?|chicos?|xl)$/.test(chatNorm(d.yieldUnit))) d.yieldUnit = uTipo;
   d.tags = (Array.isArray(parsed.tags) ? parsed.tags : []).map(function(t){ return str(t, 30); }).filter(Boolean).slice(0, 6);
   d.notes = str(parsed.notes, 3000);
   const comps = (Array.isArray(parsed.components) ? parsed.components : []).filter(function(c){ return c && ((c.ingredients||[]).length || (c.steps||[]).length); }).slice(0, 8);
@@ -15998,6 +16102,226 @@ function aiRecipeToDraft(parsed, kind){
     if(u) d.utensilIds = [u.id];
   }
   return d;
+}
+/* ---- Importar recetas con el texto de Kobu, sin IA (11/12/2026) ----
+   Reconoce el formato de "Extraer texto" y el de los documentos de recetas: título, renglones "- Rinde por tanda",
+   "- Por tanda sale", "- Horno", "- Molde …: rinde N, P g c/u", "Ingredientes" con "* Nombre: cantidad unidad"
+   y los pasos con "> ". Un renglón sin marca después de un renglón vacío es un título de sección. */
+function kobuUnidadPorTipo(t){
+  const n = normalizeMatchText(t);
+  if(!n) return '';
+  if(/pan dulce|panettone|panetone/.test(n)) return 'pan dulce';
+  if(/budin/.test(n)) return 'budines';
+  if(/brownie|lemonie|blondie|cuadradito|barrita|torta|tarta|pastafrola|bizcochuelo|cheesecake/.test(n)) return 'porciones';
+  if(/(^|\s)(pan|panes|pancito|pancitos)(\s|$)/.test(n)) return 'panes';
+  if(/alfajor/.test(n)) return 'alfajores';
+  if(/(^|\s)pepas?(\s|$)/.test(n)) return 'pepas';
+  if(/medialuna/.test(n)) return 'medialunas';
+  if(/muffin/.test(n)) return 'muffins';
+  if(/cupcake/.test(n)) return 'cupcakes';
+  if(/cookie/.test(n)) return 'cookies';
+  if(/galletit/.test(n)) return 'galletitas';
+  if(/skon|scon/.test(n)) return 'skoncitos';
+  return '';
+}
+function kobuImpNum(s){
+  s = String(s==null ? '' : s).trim().replace(',', '.');
+  const f = s.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if(f) return Number(f[2])>0 ? Number(f[1])/Number(f[2]) : NaN;
+  const n = parseFloat(s);
+  return isFinite(n) ? n : NaN;
+}
+function kobuImpSing(w){ return String(w||'').trim().replace(/([aeiouáéíóú])s$/i, '$1'); }
+function kobuImpSinDims(s){ return chatNorm(String(s||'').replace(/\([^)]*\)/g, ' ')); }
+function kobuImpMolde(nombre){
+  const k = kobuImpSinDims(nombre);
+  if(!k) return null;
+  const molds = (DATA.utensils||[]).filter(function(u){ return utensilCatOf(u)==='molde'; });
+  return molds.find(function(u){ return kobuImpSinDims(u.nombre)===k; }) ||
+    molds.find(function(u){ const n = kobuImpSinDims(u.nombre); return n && (n.indexOf(k)>-1 || k.indexOf(n)>-1); }) || null;
+}
+function kobuImpUnidad(txt){
+  const t = chatNorm(txt);
+  if(!t) return 'u';
+  const units = (DATA.units||[]).map(function(u){ return u.name; });
+  const n = normalizeUnit(t);
+  if(n==='u') return 'u';
+  const exacto = units.find(function(u){ return chatNorm(u)===n; });
+  if(exacto) return exacto;
+  const primera = units.find(function(u){ return chatNorm(u)===n.split(' ')[0]; });
+  return primera || 'u';
+}
+function kobuTextoAReceta(text){
+  const L = String(text||'').slice(0, 30000).replace(/\r/g, '').split('\n').slice(0, 600).map(function(l){ return l.slice(0, 900).replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').replace(/[ \t\u00a0]+/g, ' ').trimEnd(); });
+  const idxIng = L.findIndex(function(l){ return /^\s*ingredientes\s*:?\s*$/i.test(l); });
+  if(idxIng<1) return null;
+  if(!L.some(function(l){ return /^\s*\*\s+\S/.test(l); }) || !L.some(function(l){ return /^\s*>\s*\S/.test(l); })) return null;
+  const d = emptyDraft(), extra = [], avisos = [];
+  const i0 = L.findIndex(function(l){ return l.trim(); });
+  let title = L[i0].trim().replace(/^#+\s*/, '');
+  let yq = 0, yu = '';
+  const mt = title.match(/^(.*?)\s+-\s+(\d+(?:[.,]\d+)?)\s+(.+)$/);
+  if(mt){ title = mt[1].trim(); yq = kobuImpNum(mt[2]); yu = mt[3].trim().toLowerCase(); }
+  d.title = title.slice(0, 80) || 'Receta nueva';
+  // Encabezado
+  let salidasTxt = '', oven = null;
+  const molds = [];
+  for(let k = i0+1; k<idxIng; k++){
+    const l = L[k].trim();
+    if(!l) continue;
+    const h = l.replace(/^[-*>•]\s*/, '');
+    let m;
+    if((m = h.match(/^rinde(?:\s+por\s+tanda)?\s*:\s*(\d+(?:[.,]\d+)?)\s*(.*)$/i))){ yq = kobuImpNum(m[1]); yu = m[2].replace(/\([^)]*\)/g, '').trim().toLowerCase(); continue; }
+    if((m = h.match(/^por\s+tanda\s+sale\s*:\s*(.+)$/i))){ salidasTxt = m[1]; continue; }
+    if((m = h.match(/^dura\s*:\s*(\d+)/i))){ d.shelfLifeDays = Math.min(365, Number(m[1])); if(/confirmar/i.test(h)) extra.push(h); continue; }
+    if((m = h.match(/^horno\s+(.+?)\s*:\s*(.+)$/i))){ oven = { name:m[1], txt:m[2] }; continue; }
+    if((m = h.match(/^(?:en\s+molde\s+)?(molde\s+.+?)\s*:\s*rinde\s+(\d+(?:[.,]\d+)?)\s*,\s*(\d+(?:[.,]\d+)?)\s*g/i))){ molds.push({ name:m[1], n:kobuImpNum(m[2]), w:kobuImpNum(m[3]) }); continue; }
+    if(/^costo/i.test(h)) continue;
+    if(/^\(.*\)$/.test(h)){
+      const k2 = kobuImpSinDims(h.replace(/(\d+)x\s+/gi, ''));
+      d.utensilIds = (DATA.utensils||[]).filter(function(u){ const n = kobuImpSinDims(u.nombre); return n && k2.indexOf(n)>-1; }).map(function(u){ return u.id; });
+      continue;
+    }
+    extra.push(h);
+  }
+  // Ingredientes (con grupos "Nombre:") y después los pasos
+  const groups = [{ name:null, ings:[] }];
+  let k = idxIng+1;
+  const nextFilled = function(j){ for(let x=j; x<L.length; x++){ if(L[x].trim()) return L[x].trim(); } return ''; };
+  for(; k<L.length; k++){
+    const l = L[k].trim();
+    if(!l) continue;
+    const mi = l.match(/^\*\s+(.+)$/);
+    if(mi){
+      const body = mi[1].trim();
+      const mm = body.match(/^(.+?)\s*:\s*([\d.,\/]+)?\s*(.*)$/);
+      const name = (mm ? mm[1] : body).trim().slice(0, 80);
+      const q = mm && mm[2] ? kobuImpNum(mm[2]) : NaN;
+      const pid = aiMatchPriceId(name);
+      const pr = pid ? DATA.ingredientPrices.find(function(p){ return p.id===pid; }) : null;
+      groups[groups.length-1].ings.push({ priceId:pid, name: pr ? pr.name : name, qty: isNaN(q) ? '' : String(Math.round(q*100)/100), unit: kobuImpUnidad(mm ? mm[3] : ''), kind: (pr && pr.type==='insumo') ? 'insumo' : 'ingrediente' });
+      continue;
+    }
+    if(/:$/.test(l) && /^\*\s+/.test(nextFilled(k+1))){ groups.push({ name:l.replace(/:$/, '').trim().slice(0, 60), ings:[] }); continue; }
+    break;
+  }
+  const sections = [];
+  let cur = null, prevBlank = true, last = null;
+  const timerDe = function(s){
+    const m = s.match(/\s*\(timer\s+(?:(\d+)\s*h)?\s*(?:(\d+)\s*min)?\s*\)\s*$/i);
+    if(!m || (!m[1] && !m[2])) return { t:s, secs:0 };
+    return { t:s.slice(0, m.index).trim(), secs:(Number(m[1]||0)*60 + Number(m[2]||0))*60 };
+  };
+  for(; k<L.length; k++){
+    const raw = L[k].trim();
+    if(!raw){ prevBlank = true; continue; }
+    const ms = raw.match(/^(?:>|-|\d{1,2}[.)])\s*(.*)$/);
+    if(ms && ms[1]){
+      if(!cur){ cur = { title:null, steps:[] }; sections.push(cur); }
+      const tm = timerDe(ms[1]);
+      const txt = tm.t.slice(0, 800);
+      last = { txt:txt, secs:tm.secs };
+      cur.steps.push(last);
+      prevBlank = false;
+      continue;
+    }
+    if(last && !prevBlank){
+      const tm = timerDe(raw);
+      last.txt = (last.txt+' '+tm.t).slice(0, 800);
+      if(tm.secs) last.secs = tm.secs;
+      continue;
+    }
+    cur = { title: raw.replace(/:$/, '').replace(/^#+\s*/, '').slice(0, 120), steps:[] };
+    sections.push(cur);
+    last = null; prevBlank = false;
+  }
+  const stepOf = function(s){ return s.secs ? stepSetTimer(s.txt, Math.min(s.secs, 86400)) : s.txt; };
+  const secSteps = function(sec, conTitulo){ return (conTitulo && sec.title ? ['## '+sec.title] : []).concat(sec.steps.map(stepOf)); };
+  const named = groups.filter(function(g){ return g.name && g.ings.length; });
+  const keyOf = function(s){ return kobuImpSinDims(String(s||'').replace(/^para\s+(el|la|los|las)?\s*/i, '')); };
+  const comp = named.length>=2 && !groups[0].ings.length && named.every(function(g){ return sections.some(function(s){ return s.title && keyOf(s.title)===keyOf(g.name); }); });
+  if(comp){
+    d.components = named.map(function(g, i){
+      const secs = sections.filter(function(s){ return s.title && keyOf(s.title)===keyOf(g.name); });
+      return { id:'prep-'+Date.now()+'-'+i, name:g.name, ingredients:g.ings, steps: secs.reduce(function(a, s){ return a.concat(s.steps.map(stepOf)); }, []) };
+    });
+    d.finalSteps = sections.filter(function(s){ return !(s.title && named.some(function(g){ return keyOf(s.title)===keyOf(g.name); })); })
+      .reduce(function(a, s){ return a.concat(secSteps(s, !/^montaje final$/i.test(s.title||''))); }, []);
+  } else {
+    d.ingredients = groups.reduce(function(a, g){ return a.concat(g.ings); }, []);
+    d.steps = sections.reduce(function(a, s){ return a.concat(secSteps(s, true)); }, []);
+  }
+  // Tamaños y "qué sale de una tanda"
+  const ops = String(salidasTxt||'').split(/\s+o\s+/i).map(function(op){
+    return op.split(/\s*\+\s*/).map(function(p){
+      const m = p.trim().match(/^(\d+(?:[.,]\d+)?)\s+([^\s(]+)(?:\s*\((\d+(?:[.,]\d+)?)\s*g\))?/i);
+      const w = m ? tamNomLimpio(kobuSing(m[2])) : '';
+      return (m && w) ? { n:kobuImpNum(m[1]), w:w, g: m[3] ? kobuImpNum(m[3]) : null } : null;
+    }).filter(Boolean);
+  }).filter(function(o){ return o.length; });
+  function kobuSing(w){ return chatNorm(kobuImpSing(w)); }
+  const tamW = Object.create(null);
+  ops.forEach(function(o){ o.forEach(function(p){ if(!(p.w in tamW)) tamW[p.w] = null; if(p.g) tamW[p.w] = p.g; }); });
+  const tams = Object.keys(tamW);
+  const moldOf = function(w){ return molds.find(function(m){ return chatNorm(m.name).split(/[\s()]+/).indexOf(w)>-1; }) || null; };
+  tams.forEach(function(w){ if(!tamW[w]){ const m = moldOf(w); if(m && m.w) tamW[w] = m.w; } });
+  const unidadTipo = kobuUnidadPorTipo(d.title);
+  const linkMold = function(mm){ if(!mm) return null; const u = kobuImpMolde(mm.name); if(!u) avisos.push('El molde "'+mm.name.replace(/\s*\([^)]*\)/g, '')+'" no está en Utensilios'); return u; };
+  if(tams.length===2){
+    const rank = function(w){ return tamW[w] || (/xl|grande|gigante|familiar/.test(w) ? 1000 : (/chic|mini|individual/.test(w) ? 1 : 500)); };
+    const big = rank(tams[0])>=rank(tams[1]) ? tams[0] : tams[1];
+    const small = big===tams[0] ? tams[1] : tams[0];
+    const baseW = (yu && tams.indexOf(chatNorm(kobuImpSing(yu.split(' ')[0])))>-1) ? chatNorm(kobuImpSing(yu.split(' ')[0])) : ops[0][0].w;
+    const baseXL = baseW===big;
+    const mB = moldOf(baseW), mS = moldOf(baseXL ? small : big);
+    const uB = linkMold(mB), uS = linkMold(mS);
+    const nom = function(w, def){ return w===def ? '' : (w==='xl' ? '' : w).slice(0, 20); };
+    d.tam2 = { on:true, base: baseXL ? 'xl' : 'chico', pesoXL: tamW[big] || null, pesoChico: tamW[small] || null, moldId: uS ? uS.id : null, precio:null };
+    const nx = nom(big, 'xl'), nc = nom(small, 'chico');
+    if(nx) d.tam2.nomXL = nx;
+    if(nc) d.tam2.nomChico = nc;
+    d.salidas = ops.map(function(o){ const x = { c:0, x:0 }; o.forEach(function(p){ if(p.w===big) x.x += p.n; else if(p.w===small) x.c += p.n; }); return x; });
+    const s0 = d.salidas[0];
+    d.yieldQty = baseXL ? s0.x : s0.c;
+    if(uB){ d.moldU = uB.id; d.moldCalibrations = [{ id:'mc-'+Date.now()+'-a', moldId:uB.id, yieldQty: (mB && mB.n) || d.yieldQty, unitWeight: tamW[baseW] || (mB && mB.w) || '' }]; }
+    d.moldYieldMode = 'molde';
+    d.yieldUnit = unidadTipo || 'unidades';
+  } else {
+    if(!yq && ops[0]) yq = ops[0][0].n;
+    d.yieldQty = yq>0 ? yq : '';
+    const generic = !yu || /^(porcion|porciones|unidad|unidades|u)$/.test(chatNorm(yu));
+    d.yieldUnit = unidadTipo || (generic ? '' : yu) || 'porciones';
+    const mB = molds[0] || null, uB = linkMold(mB);
+    if(uB){
+      d.moldU = uB.id; d.pesoU = mB.w || null;
+      d.moldCalibrations = [{ id:'mc-'+Date.now()+'-a', moldId:uB.id, yieldQty: mB.n || d.yieldQty, unitWeight: mB.w || '' }];
+    }
+    molds.slice(1).forEach(function(mm, i){ const u = linkMold(mm); if(u) d.moldCalibrations.push({ id:'mc-'+Date.now()+'-'+i, moldId:u.id, yieldQty:mm.n, unitWeight:mm.w }); });
+  }
+  // Horno
+  if(oven){
+    const toks = chatNorm(oven.name).split(/\s+/).filter(function(t){ return t.length>=4 && t!=='horno' && t!=='electrico'; });
+    const ovs = (DATA.ovens||[]).filter(function(o){ return o && (o.tipo||'horno')==='horno'; });
+    const o = ovs.find(function(o){ const n = chatNorm(o.name); return toks.some(function(t){ return n.indexOf(t)>-1; }); }) || ovs[0];
+    const partes = oven.txt.split(/\.\s+/);
+    if(partes.length>1) extra.push('Horno: '+partes.slice(1).join('. '));
+    const tx = partes[0];
+    if(o){
+      try{
+        const pp = ovenParamsFor(o.id), v = defaultOvenValues(o.id);
+        const mT = tx.match(/(\d{2,3})\s*°/), mM = tx.match(/(\d{1,3})\s*min/i);
+        if(mT) v.temp = Math.max(pp[0].min, Math.min(pp[0].max, Math.round(Number(mT[1])/5)*5));
+        if(mM) v.time = Math.max(pp[1].min, Math.min(pp[1].max, Number(mM[1])));
+        const md = pp[2].options.find(function(x){ return chatNorm(tx).indexOf(chatNorm(x))>-1; });
+        if(md) v.mode = md;
+        const rk = pp[3].options.find(function(x){ return chatNorm(tx).indexOf(chatNorm(x))>-1; }) || pp[3].options.find(function(x){ return chatNorm(tx).indexOf(chatNorm(x).replace(/\s*\(.*\)/, ''))>-1; });
+        if(rk) v.rack = rk;
+        d.ovenIds = [o.id]; d.ovenSettings = {}; d.ovenSettings[o.id] = v;
+      }catch(e){}
+    }
+  }
+  d.notes = extra.join('\n').slice(0, 3000);
+  return { draft:d, avisos:avisos };
 }
 function chatRecipeCardHtml(m){
   const rc = m.recipeCard || {};
@@ -16669,37 +16993,50 @@ function callAiExtractRecipe(rawText, opts){
 function importRecipeWithAi(){
   const text = document.getElementById('import-recipe-text').value.trim();
   if(!text){ showToast('Pegá el texto de la receta primero'); return; }
+  // Texto con el formato de Kobu: se lee tal cual, sin IA (títulos, pasos, timers, tamaños, molde y horno).
+  let local = null;
+  try{ local = kobuTextoAReceta(text); }catch(e){ local = null; }
+  if(local){
+    importDraftIntoForm(local.draft, [], local.avisos);
+    return;
+  }
   const btn = document.getElementById('importRecipeBtn');
   const sw = document.getElementById('import-recipe-order');
   const ordenar = !sw || sw.classList.contains('on');
   btn.disabled = true; btn.textContent = 'importando...';
   callAiExtractRecipe(text, { chat:true, ordenar:ordenar }).then(function(parsed){
     const nd = aiRecipeToDraft(parsed, 'receta');
-    openForm();
-    const d = state.draft;
-    ['title','timeMinutes','difficulty','yieldQty','yieldUnit','tags','notes','components','finalSteps','ingredients','steps','ovenIds','ovenSettings','utensilIds','shelfLifeDays'].forEach(function(k){ d[k] = nd[k]; });
-    let unlinkedCount = 0;
-    const allIngs = (d.components && d.components.length) ? d.components.reduce(function(a, c){ return a.concat(c.ingredients||[]); }, []) : (d.ingredients||[]);
-    unlinkedCount = allIngs.filter(function(x){ return !x.priceId; }).length;
-    const mapIngredients = function(list){
-      return (Array.isArray(list) ? list : []).map(function(ing){
-        const unit = normalizeUnit(ing.unit) || 'g';
-        return { priceId: aiMatchPriceId(ing.name), name: ing.name||'', qty: (ing.qty!=null && ing.qty!=='') ? ing.qty : '', unit: unit, kind:'ingrediente' };
-      });
-    };
     const parsedDietVariants = Array.isArray(parsed.dietVariants) ? parsed.dietVariants.filter(function(v){ return v && ((v.ingredients||[]).length || (v.steps||[]).length); }) : [];
-    d._pendingDietVariants = parsedDietVariants.map(function(v){
-      return { type: v.type||'custom', label: v.label||'', ingredients: mapIngredients(v.ingredients), steps: (Array.isArray(v.steps)?v.steps:[]).map(aiCleanStep).filter(Boolean) };
-    });
-    fillFormFromDraft();
-    closeImportRecipeModal();
-    const variantNote = parsedDietVariants.length ? (' Se detectaron '+parsedDietVariants.length+' variante'+(parsedDietVariants.length>1?'s':'')+' dietaria'+(parsedDietVariants.length>1?'s':'')+' — se crean al guardar la receta.') : '';
-    showToast((unlinkedCount>0 ? 'Receta importada. Revisá '+unlinkedCount+' ingrediente'+(unlinkedCount>1?'s':'')+' sin vincular.' : 'Receta importada, revisala antes de guardar.')+variantNote);
+    importDraftIntoForm(nd, parsedDietVariants, []);
   }).catch(function(err){
     showToast(err.message || 'No se pudo importar la receta');
   }).finally(function(){
     btn.disabled = false; btn.textContent = 'Importar con IA';
   });
+}
+function importDraftIntoForm(nd, parsedDietVariants, avisos){
+  openForm();
+  const d = state.draft;
+  ['title','timeMinutes','difficulty','yieldQty','yieldUnit','tags','notes','components','finalSteps','ingredients','steps','ovenIds','ovenSettings','utensilIds','shelfLifeDays',
+   'tam2','salidas','salidasOk','pesoU','moldU','moldCalibrations','moldYieldMode'].forEach(function(k){ if(nd[k]!==undefined) d[k] = nd[k]; });
+  const mapIngredients = function(list){
+    return (Array.isArray(list) ? list : []).map(function(ing){
+      const unit = normalizeUnit(ing.unit) || 'g';
+      return { priceId: aiMatchPriceId(ing.name), name: ing.name||'', qty: (ing.qty!=null && ing.qty!=='') ? ing.qty : '', unit: unit, kind:'ingrediente' };
+    });
+  };
+  d._pendingDietVariants = (parsedDietVariants||[]).map(function(v){
+    return { type: v.type||'custom', label: v.label||'', ingredients: mapIngredients(v.ingredients), steps: (Array.isArray(v.steps)?v.steps:[]).map(aiCleanStep).filter(Boolean) };
+  });
+  const allIngs = (d.components && d.components.length) ? d.components.reduce(function(a, c){ return a.concat(c.ingredients||[]); }, []) : (d.ingredients||[]);
+  const unlinkedCount = allIngs.filter(function(x){ return !x.priceId; }).length;
+  delete d._rt;
+  fillFormFromDraft();
+  closeImportRecipeModal();
+  const n = (parsedDietVariants||[]).length;
+  const variantNote = n ? (' Se detectaron '+n+' variante'+(n>1?'s':'')+' dietaria'+(n>1?'s':'')+' — se crean al guardar la receta.') : '';
+  const av = (avisos||[]).length ? ' '+avisos.join('. ')+'.' : '';
+  showToast((unlinkedCount>0 ? 'Receta importada. Revisá '+unlinkedCount+' ingrediente'+(unlinkedCount>1?'s':'')+' sin vincular.' : 'Receta importada, revisala antes de guardar.')+variantNote+av);
 }
 function openImportPrepModal(){
   document.getElementById('import-prep-text').value = '';
@@ -17519,7 +17856,7 @@ function mermaRenderTam(){
   w.style.display = '';
   const b = baseTam(r), sc = secTam(r);
   w.innerHTML = [['', b], [sc, sc]].map(function(x){
-    return '<button type="button" class="chip'+(mm.size===x[0]?' active':'')+'" onclick="mermaSetTam(\''+x[0]+'\')">'+tamNombre(x[1])+' ('+fmtQty(stockTam(r, x[1]))+')</button>';
+    return '<button type="button" class="chip'+(mm.size===x[0]?' active':'')+'" onclick="mermaSetTam(\''+x[0]+'\')">'+escapeHtml(tamNombre(x[1], r))+' ('+fmtQty(stockTam(r, x[1]))+')</button>';
   }).join('');
 }
 function mermaSetTam(sz){ if(state._merma){ state._merma.size = sz; mermaRenderTam(); mermaRenderCost(); } }

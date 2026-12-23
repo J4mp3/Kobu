@@ -9733,7 +9733,7 @@ function toggleSyncEnabled(){
   showToast(cur ? 'Sincronización desactivada en este dispositivo' : 'Sincronización activada');
 }
 // Versión de esta copia de la app (para saber si un celular quedó con una vieja): cambiarla en cada entrega.
-var KOBU_APP_VERSION = '52 · 23/12/2026';
+var KOBU_APP_VERSION = '53 · 23/12/2026';
 // ---- Versión de la app y código de los datos (Avanzado → Versión y datos) ----
 var kobuVerNueva = null, kobuVerUlt = 0, kobuVerEstado = '', kobuVerTimer = null;
 // Código corto de los datos (6 letras/números): igual en dos celulares = mismos datos.
@@ -17440,7 +17440,7 @@ function showCookTimerNotification(running){
     : [{ action:'cook-resume', title:'Reanudar' }, { action:'cook-stop', title:'Detener' }];
   navigator.serviceWorker.ready.then(function(reg){
     try{
-      reg.showNotification(label, {
+      reg.showNotification('⏱ '+label, {
         body: body, tag: COOK_TIMER_TAG, renotify:false, silent:true,
         icon:'icon-192.png', badge:'icon-192.png', actions:actions,
         data:{ type:'cook-timer' }

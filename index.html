@@ -539,6 +539,50 @@
   .add-pair{ display:flex; gap:8px; }
   .no-mode{ display:flex; gap:6px; margin-top:8px; margin-bottom:0; }
   .no-mode .mediaTab{ padding:7px 0; }
+  .pill-tabs.three .pill-thumb{ width:calc(33.333% - 2.67px); }
+  .pill-tabs.three .pill-thumb.mid{ transform:translateX(100%); }
+  .pill-tabs.three .pill-thumb.right{ transform:translateX(200%); }
+  .no-enviorow{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:6px; font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-muted); }
+  .no-enviorow input{ width:110px; text-align:right; padding:7px 9px; }
+  .eop-warow{ display:flex; gap:8px; margin-top:10px; }
+  .eop-warow .btn{ flex:1; min-width:0; }
+  .wb-chip.rev{ background:var(--k-success-bg); color:var(--k-success); }
+  #kobuPrint{ display:none; }
+  @media print{
+    @page{ size:A4; margin:0; }
+    html, body{ background:#fff !important; }
+    body.kc-printing{ margin:0 !important; padding:0 !important; min-height:0 !important; background:#fff !important; }
+    body.kc-printing > *:not(#kobuPrint){ display:none !important; }
+    body.kc-printing #kobuPrint{ display:block !important; }
+  }
+  .kc-page{ position:relative; width:210mm; min-height:296mm; box-sizing:border-box; background:#fff; padding:13mm 12mm 12mm; font-family:'KC Josefin','Josefin Sans','Century Gothic',sans-serif; color:#000; display:flex; flex-direction:column; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .kc-f1{ position:fixed; top:5mm; left:5mm; right:5mm; bottom:5mm; border:2px solid #000; border-radius:10px; pointer-events:none; }
+  .kc-f2{ position:fixed; top:7mm; left:7mm; right:7mm; bottom:7mm; border:0.75px solid #000; border-radius:7px; pointer-events:none; }
+  .kc-head{ display:flex; align-items:center; gap:18px; padding:0 4px; }
+  .kc-head img{ height:24mm; width:auto; filter:grayscale(100%); }
+  .kc-title{ font-family:'KC Gloock',Georgia,serif; font-size:30pt; line-height:1; margin:0; font-weight:400; }
+  .kc-sub{ font-family:'KC Pinyon','Brush Script MT',cursive; font-size:22pt; margin-top:2px; }
+  .kc-frase{ font-weight:600; font-size:7.5pt; letter-spacing:4px; margin-top:5px; color:#444; }
+  .kc-star{ display:flex; align-items:center; gap:10px; margin:10px 0 8px; }
+  .kc-star hr{ flex:1; border:0; border-top:0.75px solid #000; margin:0; }
+  .kc-cols{ display:flex; gap:22px; align-items:flex-start; }
+  .kc-col{ flex:1; min-width:0; }
+  .kc-cli, .kc-sec{ font-weight:700; font-size:10.5pt; text-transform:uppercase; letter-spacing:1px; margin-top:8px; border-bottom:0.75px solid #000; padding-bottom:1px; break-after:avoid; }
+  .kc-cli i{ font-weight:300; text-transform:none; letter-spacing:0; font-size:9pt; margin-left:6px; color:#333; font-style:italic; }
+  .kc-r{ display:flex; align-items:center; gap:5px; min-height:17px; break-inside:avoid; }
+  .kc-r > *{ flex-shrink:0; }
+  .kc-nm{ font-weight:500; font-size:9.8pt; flex-shrink:1 !important; min-width:0; }
+  .kc-dots{ flex:1 1 10px !important; border-bottom:1px dotted #777; transform:translateY(3px); min-width:8px; }
+  .kc-u{ font-family:'KC Gloock',Georgia,serif; color:#777; font-size:8.3pt; white-space:nowrap; }
+  .kc-pr{ font-family:'KC Gloock',Georgia,serif; font-size:10.5pt; white-space:nowrap; }
+  .kc-t{ display:flex; justify-content:space-between; align-items:center; border-top:0.75px solid #000; margin-top:2px; padding-top:2px; font-weight:700; font-size:8.3pt; letter-spacing:1px; text-transform:uppercase; break-inside:avoid; }
+  .kc-t b{ font-family:'KC Gloock',Georgia,serif; font-weight:400; font-size:11.3pt; letter-spacing:0; text-transform:none; }
+  .kc-foot{ margin-top:auto; padding-top:14px; display:flex; gap:16px; align-items:stretch; break-inside:avoid; }
+  .kc-gran{ flex:1; border:1.5px solid #000; border-radius:8px; padding:8px 14px; display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:11pt; letter-spacing:2px; text-transform:uppercase; }
+  .kc-gran b{ font-family:'KC Gloock',Georgia,serif; font-weight:400; font-size:22pt; letter-spacing:0; }
+  .kc-sobra{ flex:1; border:1.5px solid #000; border-radius:8px; padding:7px 12px; font-size:9pt; line-height:1.5; }
+  .kc-sobra > div:first-child{ font-weight:700; font-size:9.8pt; text-transform:uppercase; letter-spacing:1px; border-bottom:0.75px solid #000; margin-bottom:3px; }
+  .kc-sobra > div{ display:flex; justify-content:space-between; gap:8px; }
   .fid-sello-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; border:0.5px solid var(--k-border); border-radius:10px; padding:8px 10px; margin-bottom:10px; }
   .fid-sello-row .l{ display:flex; flex-direction:column; gap:2px; font-size:calc(12.5px + var(--kobu-font-boost, 0px)); color:var(--k-text); min-width:0; }
   .fid-sello-row small{ font-size:calc(10.5px + var(--kobu-font-boost, 0px)); color:var(--k-muted); }
@@ -1977,7 +2021,7 @@
           <div class="eop-dashed"></div>
         </div>
 
-        <button class="btn btn-ghost" id="eop-wabtn" style="display:none;width:100%;margin-top:10px;" onclick="eopAvisarListo()" aria-label="Avisar por WhatsApp que está listo" title="Avisar por WhatsApp que está listo"><span class="icon-slot" data-icon="whatsapp" style="vertical-align:-3px;"></span> Avisar</button>
+        <div class="eop-warow" id="eop-warow"><button class="btn btn-ghost" id="eop-wabtn" style="display:none;" onclick="eopAvisarListo()" aria-label="Avisar por WhatsApp que está listo" title="Avisar por WhatsApp que está listo"><span class="icon-slot" data-icon="whatsapp" style="vertical-align:-3px;"></span> Avisar</button><button class="btn btn-ghost" id="eop-msgbtn" style="display:none;" onclick="eopMensajePedido()" aria-label="Mandar el detalle del pedido por WhatsApp" title="Mandar el detalle del pedido por WhatsApp"><span class="icon-slot" data-icon="whatsapp" style="vertical-align:-3px;"></span> Mensaje</button></div>
         <div class="btn-row" style="position:relative;top:3px;margin-top:10px;">
           <button class="btn btn-ghost" style="flex:1;" onclick="closeEditOrderPopup()">Cerrar</button>
           <button class="btn btn-primary" style="flex:1;" id="eop-statusbtn" onclick="eopChangeStatus()">Confirmar</button>
@@ -2166,7 +2210,7 @@
           <button type="button" class="no-iconbtn" id="no-datebtn" onclick="npToggleDate(this)" aria-label="Fecha de entrega"><span class="icon-slot" data-icon="calendar"></span></button>
           <button type="button" class="no-iconbtn" id="no-notebtn" onclick="npToggleNote(this)" aria-label="Nota interna"><span class="icon-slot" data-icon="pencil"></span></button>
         </div>
-        <div class="no-mode" id="no-mode"><button type="button" class="mediaTab" id="no-mode-cli" onclick="npSetMayorista(false)">Cliente</button><button type="button" class="mediaTab" id="no-mode-may" onclick="npSetMayorista(true)">Mayorista</button></div>
+        <div class="no-mode" id="no-mode"><button type="button" class="mediaTab" id="no-mode-cli" onclick="npSetMayorista(false)">Cliente</button><button type="button" class="mediaTab" id="no-mode-may" onclick="npSetMayorista(true)">Mayorista</button><button type="button" class="mediaTab" id="no-mode-rev" onclick="npSetMayorista('rev')">Revendedor</button></div>
         <div class="no-daterow" id="no-daterow"><input class="input" type="date" id="no-date" onchange="npDateChange(this.value)"></div>
         <div class="no-note" id="no-note"><textarea class="input" id="no-noteinput" rows="2" placeholder="Nota interna (opcional) — solo la ves vos" oninput="npNoteInput(this.value)"></textarea></div>
       </div>
@@ -2184,12 +2228,27 @@
           </span>
         </div>
         <div class="no-maynote" id="no-maynote" style="display:none;"></div>
+        <div class="no-enviorow" id="no-enviorow" style="display:none;"><span>Envío <small>(si corresponde)</small></span><input class="input" id="no-envioinput" type="number" min="0" step="1" inputmode="numeric" placeholder="$0" oninput="npEnvioInput(this.value)"></div>
         <div class="no-señabox" id="no-señabox"><input class="input" id="no-señainput" type="number" min="0" step="any" placeholder="Seña / adelanto recibido" oninput="npSeñaInput(this.value)"></div>
         <div class="no-saldorow" id="no-saldorow"><span>Saldo pendiente</span><span id="no-saldo">$0</span></div>
         <div class="btn-row" style="margin-top:12px;">
           <button class="btn btn-ghost" style="flex:1;" onclick="closeNewOrderModal()">Cerrar</button>
           <button class="btn btn-primary" id="no-submitBtn" style="flex:1;" onclick="saveNewOrder()">Guardar pedido</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST PARA IMPRIMIR -->
+  <div class="modal-overlay" id="checklistModal">
+    <div class="modal-box" style="text-align:left;max-width:320px;">
+      <p class="modal-msg" style="font-weight:600;display:flex;align-items:center;gap:8px;margin:0;"><span class="icon-slot" data-icon="printer"></span>Checklist para imprimir</p>
+      <div class="field" style="margin:0;"><label>Fecha de entrega</label><input class="input" type="date" id="ck-date" onchange="checklistResumen()"></div>
+      <p id="ck-sum" style="margin:0;font-size:calc(12px + var(--kobu-font-boost, 0px));color:var(--k-muted);"></p>
+      <p style="margin:0;font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);">Hoja A4 en blanco y negro: cada cliente con su descuento, las tandas a hornear, el total y lo que puede sobrar. En el celular podés guardarla como PDF.</p>
+      <div class="btn-row">
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeChecklistModal()">Cancelar</button>
+        <button class="btn btn-primary" style="flex:1;" id="ck-print" onclick="checklistImprimir()">Imprimir</button>
       </div>
     </div>
   </div>
@@ -2746,6 +2805,10 @@
         <span class="l">Descuento mayorista para productos que no están en la lista<br><span style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);">Se usa solo si el producto no tiene precio mayorista publicado</span></span>
         <span style="display:flex;align-items:center;gap:4px;flex-shrink:0;"><input class="input" id="mayPctInput" type="number" min="0" max="90" step="1" style="width:58px;text-align:center;padding:6px 4px;" onchange="setMayoristaPct(this.value)"> %</span>
       </div>
+      <div class="rowline">
+        <span class="l">Descuento revendedor para productos que no están en su lista<br><span style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);">Se usa solo si el producto no tiene precio de revendedor publicado</span></span>
+        <span style="display:flex;align-items:center;gap:4px;flex-shrink:0;"><input class="input" id="revPctInput" type="number" min="0" max="90" step="1" style="width:58px;text-align:center;padding:6px 4px;" onchange="setRevendedorPct(this.value)"> %</span>
+      </div>
       <div class="rowline" style="cursor:pointer;" onclick="openFidCfg()">
         <span class="l">Tarjeta de fidelidad (sellos y premios)</span>
         <span class="icon-slot" data-icon="chevron-right" style="color:var(--k-muted);"></span>
@@ -3253,6 +3316,7 @@
           <input id="orderSearchInput" placeholder="Buscar cliente..." oninput="kobuSoon('ordSearch', setOrderSearchQuery, this.value)">
         </div>
         <button type="button" class="ord-toolbtn" id="orderCalToggleBtn" onclick="toggleOrderCalendar()" title="calendario"><span class="icon-slot" data-icon="calendar"></span></button>
+        <button type="button" class="ord-toolbtn" id="orderChecklistBtn" onclick="openChecklistModal()" title="checklist para imprimir" aria-label="Checklist para imprimir"><span class="icon-slot" data-icon="printer"></span></button>
         <button type="button" class="ord-toolbtn" id="orderSortToggleBtn" onclick="toggleOrderSortDir()" title="orden por fecha de entrega"><span class="icon-slot" data-icon="chevron-down" id="orderSortIcon" style="transition:transform .15s;"></span></button>
       </div>
       <div class="grp-card" id="orderCalendarWrap" style="display:none;"></div>
@@ -3266,10 +3330,11 @@
         <div><div class="wb-t">Pendientes por registrar</div><div class="wb-s">Se sumaron a la tarjeta desde la página · tocá para vincularlos</div></div>
         <div class="wb-badge" id="fidAltasCount">0</div>
       </div>
-      <div class="pill-tabs" id="cliTabRow">
+      <div class="pill-tabs three" id="cliTabRow">
         <div class="pill-thumb" id="cliTabThumb"></div>
         <div class="pill-tab active" id="cliTabClientesBtn" onclick="setClientsTab('clientes')">Clientes <span id="cliTabClientesN"></span></div>
         <div class="pill-tab" id="cliTabMayBtn" onclick="setClientsTab('mayoristas')">Mayoristas <span id="cliTabMayN"></span></div>
+        <div class="pill-tab" id="cliTabRevBtn" onclick="setClientsTab('revendedores')">Revendedores <span id="cliTabRevN"></span></div>
       </div>
       <div class="orders-toolbar">
         <div class="searchbar" style="flex:1;">
@@ -3301,11 +3366,12 @@
     </div>
     <div class="grp-card">
       <p class="section-title"><span class="badge-ic"><span class="icon-slot" data-icon="clipboard"></span></span>Items del pedido</p>
-      <div class="mediaTabs no-mode" id="of-mode"><button type="button" class="mediaTab" id="of-mode-cli" onclick="ofSetMayorista(false)">Cliente</button><button type="button" class="mediaTab" id="of-mode-may" onclick="ofSetMayorista(true)">Mayorista</button></div>
+      <div class="mediaTabs no-mode" id="of-mode"><button type="button" class="mediaTab" id="of-mode-cli" onclick="ofSetMayorista(false)">Cliente</button><button type="button" class="mediaTab" id="of-mode-may" onclick="ofSetMayorista(true)">Mayorista</button><button type="button" class="mediaTab" id="of-mode-rev" onclick="ofSetMayorista('rev')">Revendedor</button></div>
       <div id="of-items" style="display:flex;flex-direction:column;gap:6px;"></div>
       <button class="btn btn-ghost" onclick="addOrderItemRow()"><span class="icon-slot" data-icon="plus" style="vertical-align:-2px;"></span> Agregar item</button>
       <div class="cost-total" id="of-total"><span>Total estimado</span><span>$0</span></div>
       <div class="no-maynote" id="of-maynote" style="display:none;"></div>
+      <div class="field" id="of-enviowrap" style="display:none;margin:4px 0 0;"><label>Envío (si corresponde)</label><input class="input" id="of-envio" type="number" min="0" step="1" inputmode="numeric" placeholder="0" oninput="ofEnvioInput(this.value)"></div>
       <div class="fid-sello-row" id="of-fidrow" style="display:none;margin:4px 0 0;"><span class="l"><span><span class="icon-slot" data-icon="paw" style="vertical-align:-2px;"></span> Suma sello en la tarjeta</span><small id="of-fidhint"></small></span><div class="switch" id="of-fidsw" onclick="ofToggleSello()"><div class="knob-sw"></div></div></div>
       <div class="field"><label>Seña / adelanto recibido (opcional)</label><input class="input" id="of-deposit" type="number" min="0" step="any" placeholder="0" oninput="updateOrderTotalPreview()"></div>
       <div class="cost-total" id="of-balance"><span>Saldo pendiente</span><span>$0</span></div>
@@ -3901,7 +3967,7 @@ function migrateFidDescAntes(d){
   const cfg = fidCfg(d.settings);
   (d.clients||[]).forEach(function(c){
     const f = c && c.fid;
-    if(!f || typeof f!=='object' || clientIsMayorista(c) || f.dc!=null || !Array.isArray(f.hist)) return;
+    if(!f || typeof f!=='object' || clientSinTarjeta(c) || f.dc!=null || !Array.isArray(f.hist)) return;
     const sellos = parseInt(f.sellos, 10) || 0, ciclos = parseInt(f.ciclos, 10) || 0;
     if(sellos < cfg.desc-1) return;
     const cps = Array.isArray(c.coupons) ? c.coupons : [];
@@ -8512,6 +8578,7 @@ function renderSettings(){
   document.getElementById('discountStockSwitch').classList.toggle('on', DATA.settings.discountStockOnSale!==false);
   const wss = document.getElementById('webStockSwitch'); if(wss) wss.classList.toggle('on', DATA.settings.webStock!==false);
   const mpi = document.getElementById('mayPctInput'); if(mpi && document.activeElement!==mpi) mpi.value = mayoristaPct();
+  const rpi = document.getElementById('revPctInput'); if(rpi && document.activeElement!==rpi) rpi.value = revendedorPct();
   document.getElementById('addStockExpenseSwitch').classList.toggle('on', DATA.settings.addStockAsExpense!==false);
   document.getElementById('notifEnabledSwitch').classList.toggle('on', notifEnabled());
   updateNotifNote();
@@ -9666,7 +9733,7 @@ function toggleSyncEnabled(){
   showToast(cur ? 'Sincronización desactivada en este dispositivo' : 'Sincronización activada');
 }
 // Versión de esta copia de la app (para saber si un celular quedó con una vieja): cambiarla en cada entrega.
-var KOBU_APP_VERSION = '50 · 11/12/2026';
+var KOBU_APP_VERSION = '51 · 22/12/2026';
 // ---- Versión de la app y código de los datos (Avanzado → Versión y datos) ----
 var kobuVerNueva = null, kobuVerUlt = 0, kobuVerEstado = '', kobuVerTimer = null;
 // Código corto de los datos (6 letras/números): igual en dos celulares = mismos datos.
@@ -10798,16 +10865,18 @@ function renderClientsScreen(){
   renderClientTagChips();
   const wrap = document.getElementById('clientList');
   let sorted = clientsSorted();
-  const nMay = sorted.filter(clientIsMayorista).length;
-  const nCli = document.getElementById('cliTabClientesN'), nMayEl = document.getElementById('cliTabMayN');
-  if(nCli) nCli.textContent = '('+(sorted.length-nMay)+')';
+  const tipoDe = function(c){ return clientIsRevendedor(c) ? 'revendedores' : clientIsMayorista(c) ? 'mayoristas' : 'clientes'; };
+  const nMay = sorted.filter(function(c){ return tipoDe(c)==='mayoristas'; }).length, nRev = sorted.filter(function(c){ return tipoDe(c)==='revendedores'; }).length;
+  const nCli = document.getElementById('cliTabClientesN'), nMayEl = document.getElementById('cliTabMayN'), nRevEl = document.getElementById('cliTabRevN');
+  if(nCli) nCli.textContent = '('+(sorted.length-nMay-nRev)+')';
   if(nMayEl) nMayEl.textContent = '('+nMay+')';
-  sorted = sorted.filter(function(c){ return clientsTab==='mayoristas' ? clientIsMayorista(c) : !clientIsMayorista(c); });
+  if(nRevEl) nRevEl.textContent = '('+nRev+')';
+  sorted = sorted.filter(function(c){ return tipoDe(c)===clientsTab; });
   updateFidAltasBanner();
   if(clientTagFilter) sorted = sorted.filter(function(c){ return (c.tags||[]).includes(clientTagFilter); });
   if(clientSearchQuery) sorted = sorted.filter(function(c){ return (c.name||'').toLowerCase().includes(clientSearchQuery); });
   if(sorted.length===0){
-    const vacio = (clientSearchQuery || clientTagFilter) ? 'No hay resultados.' : clientsTab==='mayoristas' ? 'No hay mayoristas. Un cliente pasa acá con la etiqueta "Mayorista".' : 'Todavía no cargaste clientes.';
+    const vacio = (clientSearchQuery || clientTagFilter) ? 'No hay resultados.' : clientsTab==='mayoristas' ? 'No hay mayoristas. Un cliente pasa acá con la etiqueta "Mayorista".' : clientsTab==='revendedores' ? 'No hay revendedores. Un cliente pasa acá con la etiqueta "Revendedor".' : 'Todavía no cargaste clientes.';
     wrap.innerHTML = '<div class="empty"><span class="icon-slot" data-icon="users"></span>'+vacio+'</div>'; mountIcons(); return;
   }
   wrap.innerHTML = sorted.map(function(c,i){
@@ -11151,6 +11220,15 @@ const KOBU_MAY_CACHE = 'kobuMayLista';
 let kobuMayLista = null;
 try{ kobuMayLista = JSON.parse(localStorage.getItem(KOBU_MAY_CACHE) || 'null'); }catch(e){ kobuMayLista = null; }
 function mayoristaPct(){ const v = Number(DATA && DATA.settings && DATA.settings.mayoristaPct); return isFinite(v) && v>=0 && v<=90 ? v : 17; }
+// Revendedores (22/12/2026): lista propia dentro de mayorista.js (clave "revendedor"); si el producto no está, precio normal −20%.
+function revendedorPct(){ const v = Number(DATA && DATA.settings && DATA.settings.revendedorPct); return isFinite(v) && v>=0 && v<=90 ? v : 20; }
+function setRevendedorPct(v){
+  const n = Math.round(parseFloat(String(v).replace(',','.')));
+  DATA.settings.revendedorPct = (isFinite(n) && n>=0 && n<=90) ? n : 20;
+  saveData(DATA);
+  const el = document.getElementById('revPctInput'); if(el) el.value = DATA.settings.revendedorPct;
+  showToast('Descuento revendedor: '+DATA.settings.revendedorPct+'%');
+}
 function setMayoristaPct(v){
   const n = Math.round(parseFloat(String(v).replace(',','.')));
   DATA.settings.mayoristaPct = (isFinite(n) && n>=0 && n<=90) ? n : 17;
@@ -11166,14 +11244,19 @@ function kobuMayParse(txt){
   let o;
   try{ o = JSON.parse(txt.slice(i, j+1).replace(/^(\s*)([A-Za-z_][A-Za-z0-9_]*):/gm, '$1"$2":')); }catch(e){ return null; }
   if(!o || !Array.isArray(o.categorias)) return null;
-  const precios = {};
   const num = function(v){ const n = typeof v==='number' ? v : parseFloat(String(v==null?'':v).replace(/\./g,'').replace(',','.')); return isFinite(n) && n>0 ? n : null; };
-  o.categorias.forEach(function(c){ (c && Array.isArray(c.productos) ? c.productos : []).forEach(function(pr){
-    if(!pr || typeof pr.id!=='string') return;
-    if(Array.isArray(pr.variantes) && pr.variantes.length) pr.variantes.forEach(function(v){ if(v && typeof v.id==='string') precios[pr.id+'.'+v.id] = num(v.precio); });
-    else precios[pr.id] = num(pr.precio);
-  }); });
-  return { fecha: typeof o.actualizado==='string' ? o.actualizado.slice(0,10) : '', precios: precios, ts: Date.now() };
+  const leer = function(cats){
+    const precios = Object.create(null);
+    (Array.isArray(cats) ? cats : []).forEach(function(c){ (c && Array.isArray(c.productos) ? c.productos : []).forEach(function(pr){
+      if(!pr || typeof pr.id!=='string') return;
+      if(Array.isArray(pr.variantes) && pr.variantes.length) pr.variantes.forEach(function(v){ if(v && typeof v.id==='string') precios[pr.id+'.'+v.id] = num(v.precio); });
+      else precios[pr.id] = num(pr.precio);
+    }); });
+    return precios;
+  };
+  const rv = o.revendedor && typeof o.revendedor==='object' && Array.isArray(o.revendedor.categorias) ? o.revendedor : null;
+  return { fecha: typeof o.actualizado==='string' ? o.actualizado.slice(0,10) : '', precios: leer(o.categorias), ts: Date.now(),
+    rev: rv ? { fecha: typeof rv.actualizado==='string' ? rv.actualizado.slice(0,10) : '', precios: leer(rv.categorias) } : null };
 }
 function kobuMayCargar(force){
   if(!force && kobuMayLista && Date.now() - (kobuMayLista.ts||0) < 30*60000) return Promise.resolve(kobuMayLista);
@@ -11203,9 +11286,46 @@ function wholesaleInfo(recipeId, size){
   if(normal==null) return { price:null, src:null };
   return { price: Math.max(0, Math.round(normal*(1-mayoristaPct()/100)/100)*100), src:'pct' };
 }
-function priceForOrderRecipe(recipeId, mayorista, size){ return mayorista ? wholesaleInfo(recipeId, size).price : unitPriceForRecipe(recipeId, size); }
+// { price, src:'lista'|'pct'|null } con la lista de revendedores (vínculo 'rev:', si no el mayorista o el del menú con el mismo id).
+function revendedorInfo(recipeId, size){
+  const L = kobuMayLista && kobuMayLista.rev;
+  const precios = (L && L.precios) || {};
+  const lk = sellKey(recipeId, size);
+  const keys = webKeysForRecipe(lk, 'rev:').concat(webKeysForRecipe(lk, 'may:'), webKeysForRecipe(lk, 'menu:')).map(function(k){ return k.split('~')[0]; });
+  for(let i=0;i<keys.length;i++){
+    if(Object.prototype.hasOwnProperty.call(precios, keys[i]) && precios[keys[i]]!=null) return { price: precios[keys[i]], src:'lista' };
+  }
+  const normal = unitPriceForRecipe(recipeId, size);
+  if(normal==null) return { price:null, src:null };
+  return { price: Math.max(0, Math.round(normal*(1-revendedorPct()/100)/100)*100), src:'pct' };
+}
+// modo: false = cliente, true = mayorista, 'rev' = revendedor.
+function priceForOrderRecipe(recipeId, mayorista, size){ return mayorista==='rev' ? revendedorInfo(recipeId, size).price : mayorista ? wholesaleInfo(recipeId, size).price : unitPriceForRecipe(recipeId, size); }
 function clientIsMayorista(c){ return !!(c && (c.tags||[]).some(function(t){ return String(t).trim().toLowerCase()==='mayorista'; })); }
-function orderIsMayorista(o){ return !!o && (o.mayorista!=null ? !!o.mayorista : !!(o.web && o.web.origen==='mayorista')); }
+function clientIsRevendedor(c){ return !!(c && (c.tags||[]).some(function(t){ t = String(t).trim().toLowerCase(); return t==='revendedor' || t==='revendedora' || t==='revendedores'; })); }
+// Mayoristas y revendedores no tienen tarjeta de sellos.
+function clientSinTarjeta(c){ return clientIsMayorista(c) || clientIsRevendedor(c); }
+function clientModo(c){ return clientIsRevendedor(c) ? 'rev' : clientIsMayorista(c); }
+function orderIsRevendedor(o){ return !!o && (o.revendedor!=null ? !!o.revendedor : !!(o.web && o.web.origen==='revendedor')); }
+function orderIsMayorista(o){ return !!o && !orderIsRevendedor(o) && (o.mayorista!=null ? !!o.mayorista : !!(o.web && o.web.origen==='mayorista')); }
+function orderEsReventa(o){ return orderIsMayorista(o) || orderIsRevendedor(o); }
+function orderModo(o){ return orderIsRevendedor(o) ? 'rev' : orderIsMayorista(o); }
+// Guarda el tipo de precio en el pedido (mayorista / revendedor).
+function orderSetModo(o, modo){
+  o.mayorista = modo===true;
+  if(modo==='rev') o.revendedor = true; else delete o.revendedor;
+}
+function revendedorNote(items){
+  const srcs = (items||[]).filter(function(it){ return it.recipeId; }).map(function(it){ return revendedorInfo(it.recipeId, it.size).src; });
+  const L = kobuMayLista && kobuMayLista.rev;
+  const fecha = L && L.fecha ? parseDateLoose(L.fecha) : null;
+  const vig = fecha ? ' (vigente al '+fecha.toLocaleDateString('es-AR')+')' : '';
+  if(!L) return 'Precios con −'+revendedorPct()+'% (todavía no hay lista de revendedores publicada)';
+  if(srcs.length && srcs.every(function(x){ return x==='pct'; })) return 'Precios con −'+revendedorPct()+'% (no están en la lista de revendedores)';
+  if(srcs.some(function(x){ return x==='pct'; })) return 'Precios de la lista de revendedores'+vig+'; los que no están, con −'+revendedorPct()+'%';
+  return 'Precios de la lista de revendedores'+vig;
+}
+function modoNote(modo, items){ return modo==='rev' ? revendedorNote(items) : mayoristaNote(items); }
 // Texto debajo del total en modo Mayorista.
 function mayoristaNote(items){
   const srcs = (items||[]).filter(function(it){ return it.recipeId; }).map(function(it){ return wholesaleInfo(it.recipeId, it.size).src; });
@@ -11780,7 +11900,7 @@ function orderBoardCardHtml(o){
   return '<div class="ordb-card" onclick="openOrderDetailPopup(\''+o.id+'\')">'+
     '<div class="ordb-avatar" style="background:'+bg+';"><span class="ordb-avatar-day">'+dp.day+'</span><span class="ordb-avatar-month">'+dp.month+'</span></div>'+
     '<div style="min-width:0;flex:1;">'+
-      '<div class="ordb-name" style="display:flex;align-items:center;min-width:0;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:'+((o.web||orderIsMayorista(o))?'3.2em':'0')+';flex:0 1 auto;">'+shortfallMark+escapeHtml(o.customerName)+'</span>'+((o.web || orderIsMayorista(o)) ? '<span class="wb-tag" style="flex:0 1 auto;min-width:2.6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--k-'+(orderIsMayorista(o) ? 'warning-bg);color:var(--k-warning);">MAYORISTA' : 'info-bg);color:var(--k-info);">WEB')+'</span>' : '')+'</div>'+
+      '<div class="ordb-name" style="display:flex;align-items:center;min-width:0;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:'+((o.web||orderEsReventa(o))?'3.2em':'0')+';flex:0 1 auto;">'+shortfallMark+escapeHtml(o.customerName)+'</span>'+((o.web || orderEsReventa(o)) ? '<span class="wb-tag" style="flex:0 1 auto;min-width:2.6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--k-'+(orderIsRevendedor(o) ? 'success-bg);color:var(--k-success);">REVENDEDOR' : orderIsMayorista(o) ? 'warning-bg);color:var(--k-warning);">MAYORISTA' : 'info-bg);color:var(--k-info);">WEB')+'</span>' : '')+'</div>'+
       '<div class="ordb-items" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">• '+itemsLine+'</div>'+
     '</div>'+
     '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">'+
@@ -12096,7 +12216,7 @@ function editOrder(id){
     deliveryDate: o.deliveryDate || '',
     deposit: o.deposit || 0,
     note: o.note || '',
-    mayorista: orderIsMayorista(o),
+    mayorista: orderModo(o),
     _mayManual: true,
     envio: o.envio || 0,
     selloSi: fidSelloDeOrden(o)
@@ -12137,7 +12257,7 @@ function openEditOrderPopup(id){
     deposit: o.deposit || 0,
     note: o.note || '',
     couponIds: priorCouponIds,
-    mayorista: orderIsMayorista(o),
+    mayorista: orderModo(o),
     _mayManual: true,
     envio: o.envio || 0,
     selloSi: fidSelloDeOrden(o)
@@ -12167,7 +12287,7 @@ function renderEopView(){
   const clientName = client ? client.name : (o.customerName || 'sin definir');
   document.getElementById('eop-title').textContent = 'Detalle del pedido';
   document.getElementById('eop-sub').textContent = clientName;
-  if(o.web || orderIsMayorista(o)) document.getElementById('eop-sub').insertAdjacentHTML('beforeend', ' <span class="wb-chip '+(orderIsMayorista(o) ? 'may">MAYORISTA' : 'web">WEB')+'</span>');
+  if(o.web || orderEsReventa(o)) document.getElementById('eop-sub').insertAdjacentHTML('beforeend', ' <span class="wb-chip '+(orderIsRevendedor(o) ? 'rev">REVENDEDOR' : orderIsMayorista(o) ? 'may">MAYORISTA' : 'web">WEB')+'</span>');
   document.getElementById('eop-view-items').innerHTML = (o.items||[]).map(function(it){
     const lineTotal = (it.unitPrice||0)*(it.qty||0);
     return '<div class="eop-view-item"><span>'+(it.qty||0)+' x '+escapeHtml(it.recipeName||'(receta borrada)')+(it.detail ? ' <small style="color:var(--k-muted);">('+escapeHtml(it.detail)+')</small>' : '')+'</span><span>'+fmtMoney(lineTotal)+'</span></div>';
@@ -12201,6 +12321,29 @@ function renderEopView(){
   else { btn.style.display = 'none'; }
   const wa = document.getElementById('eop-wabtn');
   if(wa) wa.style.display = o.status==='listo' ? '' : 'none';
+  const mb = document.getElementById('eop-msgbtn');
+  if(mb) mb.style.display = orderEsReventa(o) && o.status!=='cancelado' && (o.items||[]).length ? '' : 'none';
+  const wr = document.getElementById('eop-warow');
+  if(wr) wr.style.display = (wa && wa.style.display!=='none') || (mb && mb.style.display!=='none') ? 'flex' : 'none';
+}
+// Detalle del pedido como mensaje de WhatsApp (unidad, cantidad, subtotal, envío y total).
+function eopMensajeUrl(o){
+  const c = o && o.clientId ? DATA.clients.find(function(x){ return x.id===o.clientId; }) : null;
+  const tel = c ? kcWaTel(c.phone) : null;
+  return tel ? 'https://wa.me/'+tel+'?text='+encodeURIComponent(kcPedidoTexto(o, DATA)) : '';
+}
+function eopMensajePedido(){
+  const o = DATA.orders.find(function(x){ return x.id===state.editingOrderId; });
+  if(!o) return;
+  const text = kcPedidoTexto(o, DATA);
+  const c = o.clientId ? DATA.clients.find(function(x){ return x.id===o.clientId; }) : null;
+  const url = eopMensajeUrl(o);
+  if(url){ location.href = url; return; }
+  const copiado = function(){ showToast(c && String(c.phone||'').trim() ? 'El teléfono del cliente no sirve para WhatsApp: copié el mensaje' : 'Este cliente no tiene teléfono: copié el mensaje para que lo pegues'); };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(copiado, function(){ location.href = 'https://wa.me/?text='+encodeURIComponent(text); }); return; }
+  }catch(e){}
+  location.href = 'https://wa.me/?text='+encodeURIComponent(text);
 }
 function eopAvisarListo(){
   if(state.editingOrderId) notifyOrderReady(state.editingOrderId);
@@ -12306,7 +12449,7 @@ function repeatOrder(id){
     deliveryDate: '',
     deposit: 0,
     note: '',
-    mayorista: orderIsMayorista(o),
+    mayorista: orderModo(o),
     _mayManual: true,
     selloSi: null
   };
@@ -12346,7 +12489,7 @@ function onOrderClientPick(val){
   fidSelloRender(state.orderDraft, 'of');
   if(val){
     const c = DATA.clients.find(function(x){ return x.id===val; });
-    if(c && !state.orderDraft._mayManual){ state.orderDraft.mayorista = clientIsMayorista(c); renderOrderItemRows(); }
+    if(c && !state.orderDraft._mayManual){ state.orderDraft.mayorista = clientModo(c); renderOrderItemRows(); }
     if(c) state.orderDraft.customerName = c.name;
   }
 }
@@ -12395,7 +12538,8 @@ function renderOrderItemRows(){
   mountIcons();
   updateOrderTotalPreview();
 }
-function ofSetMayorista(on){ state.orderDraft.mayorista = !!on; state.orderDraft._mayManual = true; renderOrderItemRows(); }
+function ofSetMayorista(on){ state.orderDraft.mayorista = on==='rev' ? 'rev' : !!on; state.orderDraft._mayManual = true; renderOrderItemRows(); }
+function ofEnvioInput(v){ const n = Math.round(parseFloat(v)); state.orderDraft.envio = isFinite(n) && n>0 && n<=100000 ? n : 0; updateOrderTotalPreview(); }
 function addOrderItemRow(){ state.orderDraft.items.push({recipeId:'', qty:1, customPrice:null, priceNote:''}); renderOrderItemRows(); }
 function removeOrderItemRow(i){ state.orderDraft.items.splice(i,1); renderOrderItemRows(); }
 function updateOrderItem(i, field, val){
@@ -12448,12 +12592,16 @@ function updateOrderTotalPreview(){
   total += Number(state.orderDraft.envio)||0;
   const el = document.getElementById('of-total');
   if(el) el.innerHTML = '<span>Total estimado</span><span>'+fmtMoney(total)+(anyMissing?' *':'')+'</span>';
-  const may = !!state.orderDraft.mayorista;
-  const ma = document.getElementById('of-mode-cli'), mb = document.getElementById('of-mode-may');
+  const modo = state.orderDraft.mayorista==='rev' ? 'rev' : !!state.orderDraft.mayorista, may = !!modo;
+  const ma = document.getElementById('of-mode-cli'), mb = document.getElementById('of-mode-may'), mr = document.getElementById('of-mode-rev');
   if(ma) ma.classList.toggle('active', !may);
-  if(mb) mb.classList.toggle('active', may);
+  if(mb) mb.classList.toggle('active', modo===true);
+  if(mr) mr.classList.toggle('active', modo==='rev');
   const mn = document.getElementById('of-maynote');
-  if(mn){ mn.style.display = may ? 'block' : 'none'; mn.textContent = may ? mayoristaNote(state.orderDraft.items) : ''; }
+  if(mn){ mn.style.display = may ? 'block' : 'none'; mn.textContent = may ? modoNote(modo, state.orderDraft.items) : ''; }
+  const ew = document.getElementById('of-enviowrap'), ei = document.getElementById('of-envio');
+  if(ew) ew.style.display = may || (Number(state.orderDraft.envio)||0)>0 ? '' : 'none';
+  if(ei && document.activeElement!==ei) ei.value = (Number(state.orderDraft.envio)||0)>0 ? state.orderDraft.envio : '';
   fidSelloRender(state.orderDraft, 'of');
   const depositEl = document.getElementById('of-deposit');
   const deposit = depositEl ? (parseFloat(depositEl.value)||0) : 0;
@@ -12500,7 +12648,8 @@ function saveOrder(){
     o.deliveryDate = deliveryDate;
     o.deposit = deposit;
     o.note = note;
-    o.mayorista = !!state.orderDraft.mayorista;
+    orderSetModo(o, state.orderDraft.mayorista==='rev' ? 'rev' : !!state.orderDraft.mayorista);
+    if((Number(state.orderDraft.envio)||0)>0) o.envio = Number(state.orderDraft.envio); else delete o.envio;
     const webCarried = webCarryItemInfo(o, snapItems);
     o.items = snapItems;
     o.total = (webCarried ? webRecalcTotal(snapItems, typeof discountPct==='number' ? discountPct : 0) : total) + (Number(o.envio)||0);
@@ -12524,10 +12673,12 @@ function saveOrder(){
       status: 'pendiente',
       colorIdx: DATA.orders.length % PLACEHOLDER_COLORS.length,
       items: snapItems,
-      total: total,
+      total: total + ((Number(state.orderDraft.envio)||0)>0 ? Number(state.orderDraft.envio) : 0),
       portionsDeducted: willDeductPortions,
-      mayorista: !!state.orderDraft.mayorista
+      mayorista: state.orderDraft.mayorista===true
     };
+    if(state.orderDraft.mayorista==='rev') newOrder.revendedor = true;
+    if((Number(state.orderDraft.envio)||0)>0) newOrder.envio = Number(state.orderDraft.envio);
     if(willDeductPortions) adjustPortionStockForOrder(newOrder, -1);
     fidSelloGuardar(newOrder, client, state.orderDraft);
     const fidDesc = fidAplicarDesc(newOrder, client);
@@ -12586,7 +12737,7 @@ function cpSub(c){
 function cpRender(pre, selId){
   const wrap = document.getElementById(pre+'-cpick'); if(!wrap) return;
   const c = selId ? DATA.clients.find(function(x){ return x.id===selId; }) : null;
-  const may = c && clientIsMayorista(c);
+  const may = c && clientSinTarjeta(c);
   wrap.innerHTML = '<button type="button" class="cp-btn" onclick="cpOpen(\''+pre+'\')" aria-haspopup="listbox">'+
     (c ? '<span class="cp-av'+(may?' may':'')+'">'+escapeHtml(cpIniciales(c.name))+'</span><span class="cp-nm"><b>'+escapeHtml(c.name)+'</b>'+(cpSub(c) ? '<span>'+escapeHtml(cpSub(c))+'</span>' : '')+'</span>'
        : '<span class="cp-av"><span class="icon-slot" data-icon="users"></span></span><span class="cp-ph">Elegir cliente</span>')+
@@ -12637,11 +12788,11 @@ function cpLista(){
   const sel = cpSelectOf(cpState.pre); const cur = sel ? sel.value : '';
   if(cpState.idx>=arr.length) cpState.idx = Math.max(0, arr.length-1);
   list.innerHTML = arr.length ? arr.map(function(c, i){
-    const may = clientIsMayorista(c);
+    const may = clientSinTarjeta(c);
     return '<button type="button" class="cp-item'+(i===cpState.idx && cpState.q ? ' on' : '')+(c.id===cur ? ' on' : '')+'" role="option" onclick="cpElegir(\''+c.id+'\')">'+
       '<span class="cp-av'+(may?' may':'')+'">'+escapeHtml(cpIniciales(c.name))+'</span>'+
       '<span class="cp-nm"><b>'+cpResaltar(c.name, cpState.q)+'</b>'+(c.company ? '<span>'+cpResaltar(c.company, cpState.q)+(c.phone ? ' · '+escapeHtml(c.phone) : '')+'</span>' : (c.phone ? '<span>'+escapeHtml(c.phone)+'</span>' : ''))+'</span>'+
-      (may ? '<span class="cp-chip">Mayorista</span>' : '')+'</button>';
+      (clientIsRevendedor(c) ? '<span class="cp-chip">Revendedor</span>' : may ? '<span class="cp-chip">Mayorista</span>' : '')+'</button>';
   }).join('') : '<p class="cp-empty">No hay clientes con "'+escapeHtml(cpState.q)+'". Tocá Añadir cliente para cargarlo.</p>';
 }
 function cpFiltrar(v){ cpState.q = v; cpState.idx = 0; cpLista(); }
@@ -12686,10 +12837,11 @@ function npClientChange(val){
 function npSyncMayFromClient(){
   const d = state.newOrderDraft; if(!d || d._mayManual) return;
   const c = d.clientId ? DATA.clients.find(function(x){ return x.id===d.clientId; }) : null;
-  d.mayorista = clientIsMayorista(c);
+  d.mayorista = clientModo(c);
 }
+function npEnvioInput(v){ const n = Math.round(parseFloat(v)); state.newOrderDraft.envio = isFinite(n) && n>0 && n<=100000 ? n : 0; npRecalcTotal(); }
 function npSetMayorista(on){
-  state.newOrderDraft.mayorista = !!on;
+  state.newOrderDraft.mayorista = on==='rev' ? 'rev' : !!on;
   state.newOrderDraft._mayManual = true;
   npRenderItems();
 }
@@ -12763,7 +12915,7 @@ function npNoteInput(val){
 }
 function npRenderItems(){
   const wrap = document.getElementById('no-items');
-  const may = !!state.newOrderDraft.mayorista;
+  const may = state.newOrderDraft.mayorista==='rev' ? 'rev' : !!state.newOrderDraft.mayorista;
   wrap.innerHTML = state.newOrderDraft.items.map(function(it,i){
     const r = DATA.recipes.find(function(x){ return x.id===it.recipeId; });
     const name = r ? sizeTitle(r, it.size) : '(receta borrada)';
@@ -12807,12 +12959,17 @@ function npRemoveItem(i){
 }
 function npRenderMode(){
   fidSelloRender(state.newOrderDraft, 'no');
-  const may = !!(state.newOrderDraft && state.newOrderDraft.mayorista);
-  const a = document.getElementById('no-mode-cli'), b = document.getElementById('no-mode-may');
+  const modo = state.newOrderDraft && state.newOrderDraft.mayorista==='rev' ? 'rev' : !!(state.newOrderDraft && state.newOrderDraft.mayorista), may = !!modo;
+  const a = document.getElementById('no-mode-cli'), b = document.getElementById('no-mode-may'), rv = document.getElementById('no-mode-rev');
   if(a) a.classList.toggle('active', !may);
-  if(b) b.classList.toggle('active', may);
+  if(b) b.classList.toggle('active', modo===true);
+  if(rv) rv.classList.toggle('active', modo==='rev');
   const n = document.getElementById('no-maynote');
-  if(n){ n.style.display = may ? 'block' : 'none'; n.textContent = may ? mayoristaNote(state.newOrderDraft.items) : ''; }
+  if(n){ n.style.display = may ? 'block' : 'none'; n.textContent = may ? modoNote(modo, state.newOrderDraft.items) : ''; }
+  const er = document.getElementById('no-enviorow'), ei = document.getElementById('no-envioinput');
+  const env = Number(state.newOrderDraft && state.newOrderDraft.envio)||0;
+  if(er) er.style.display = may || env>0 ? 'flex' : 'none';
+  if(ei && document.activeElement!==ei) ei.value = env>0 ? env : '';
 }
 function npRecalcTotal(){
   npRenderMode();
@@ -12891,7 +13048,8 @@ function saveNewOrder(){
     o.deliveryDate = state.newOrderDraft.deliveryDate || todayStr();
     o.deposit = state.newOrderDraft.deposit || 0;
     o.note = state.newOrderDraft.note || '';
-    o.mayorista = !!state.newOrderDraft.mayorista;
+    orderSetModo(o, state.newOrderDraft.mayorista==='rev' ? 'rev' : !!state.newOrderDraft.mayorista);
+    if((Number(state.newOrderDraft.envio)||0)>0) o.envio = Number(state.newOrderDraft.envio); else delete o.envio;
     const webCarried = webCarryItemInfo(o, snapItems);
     o.items = snapItems;
     o.total = (webCarried ? webRecalcTotal(snapItems, typeof discountPct==='number' ? discountPct : 0) : total) + (Number(o.envio)||0);
@@ -12923,12 +13081,14 @@ function saveNewOrder(){
     status: 'pendiente',
     colorIdx: DATA.orders.length % PLACEHOLDER_COLORS.length,
     items: snapItems,
-    total: total,
+    total: total + ((Number(state.newOrderDraft.envio)||0)>0 ? Number(state.newOrderDraft.envio) : 0),
     discountPct: discountPct,
     appliedCoupons: appliedCoupons,
     portionsDeducted: willDeductPortions,
-    mayorista: !!state.newOrderDraft.mayorista
+    mayorista: state.newOrderDraft.mayorista===true
   };
+  if(state.newOrderDraft.mayorista==='rev') newOrder.revendedor = true;
+  if((Number(state.newOrderDraft.envio)||0)>0) newOrder.envio = Number(state.newOrderDraft.envio);
   if(willDeductPortions) adjustPortionStockForOrder(newOrder, -1);
   fidMarcarCupones(client, newOrder.id, appliedCoupons);
   fidSelloGuardar(newOrder, client, state.newOrderDraft);
@@ -12956,7 +13116,8 @@ function webLinksMap(){
   return DATA.webLinks;
 }
 function webNorm(s){ return (s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9ñ ]+/g,' ').replace(/\s+/g,' ').trim(); }
-function webPrefix(origen){ return origen==='mayorista' ? 'may:' : 'menu:'; }
+function webPrefix(origen){ return origen==='revendedor' ? 'rev:' : origen==='mayorista' ? 'may:' : 'menu:'; }
+function webEsReventa(p){ return !!p && (p.origen==='mayorista' || p.origen==='revendedor'); }
 // El vínculo puede ser la receta ("id") o su otro tamaño ("id|xl" / "id|chico").
 function webRecipeExists(id){
   if(!id) return false;
@@ -12988,9 +13149,10 @@ function webLinkFor(origen, key, detalle){
   const L = webLinksMap();
   const cands = [];
   const ok = webItemOptKey({ key:key, detalle:detalle });
-  if(ok){ cands.push(webPrefix(origen)+ok); if(origen==='mayorista') cands.push('menu:'+ok); }
+  if(ok){ cands.push(webPrefix(origen)+ok); if(origen==='revendedor') cands.push('may:'+ok); if(origen==='mayorista' || origen==='revendedor') cands.push('menu:'+ok); }
   cands.push(webPrefix(origen)+key);
-  if(origen==='mayorista') cands.push('menu:'+key);
+  if(origen==='revendedor') cands.push('may:'+key);
+  if(origen==='mayorista' || origen==='revendedor') cands.push('menu:'+key);
   for(let i=0;i<cands.length;i++){ if(webRecipeExists(L[cands[i]])) return L[cands[i]]; }
   return null;
 }
@@ -13075,7 +13237,7 @@ function webRecibido(iso){
   return localDateStr(d)===todayStr() ? 'hoy '+hm : d.toLocaleDateString('es-AR', { day:'numeric', month:'numeric' })+' '+hm;
 }
 function webItemLabel(it){ return escapeHtml(it.nombre)+(it.detalle ? ' · '+escapeHtml(it.detalle) : ''); }
-function webQuien(p){ return p.origen==='mayorista' ? (p.negocio || p.nombre || 'Mayorista') : (p.nombre || 'Sin nombre'); }
+function webQuien(p){ return p.origen==='mayorista' ? (p.negocio || p.nombre || 'Mayorista') : p.origen==='revendedor' ? (p.negocio || p.nombre || 'Revendedor') : (p.nombre || 'Sin nombre'); }
 
 /* ---- Bandeja ---- */
 function openWebInbox(){
@@ -13087,7 +13249,7 @@ function openWebInbox(){
 function closeWebInbox(){ const m = document.getElementById('webInboxModal'); if(m) m.classList.remove('active'); }
 function toggleWebHistory(){ webInbox.historial = !webInbox.historial; renderWebInbox(); }
 function webCardHtml(p){
-  const may = p.origen==='mayorista';
+  const may = webEsReventa(p);
   const meta = may
     ? [p.fecha ? webFechaCorta(p.fecha) : 'Fecha a coordinar', p.items.filter(function(i){ return i.precio==null; }).length ? (p.items.filter(function(i){ return i.precio==null; }).length+' a consultar') : ''].filter(Boolean).join(' · ')
     : [webFechaCorta(p.fecha), p.franja, p.entrega, p.pago].filter(Boolean).join(' · ');
@@ -13102,7 +13264,7 @@ function webCardHtml(p){
     btns = o ? '<div class="wb-btns"><button class="btn btn-ghost" onclick="closeWebInbox();openOrderDetailPopup(\''+o.id+'\')">Ver pedido</button></div>'
              : '<div class="wb-btns"><button class="btn btn-ghost" onclick="openWebReview(\''+p.id+'\')">Volver a crear el pedido</button></div>';
   }
-  const chip = may ? '<span class="wb-chip may">MAYORISTA</span>' : '<span class="wb-chip web">MENÚ</span>';
+  const chip = p.origen==='revendedor' ? '<span class="wb-chip rev">REVENDEDOR</span>' : may ? '<span class="wb-chip may">MAYORISTA</span>' : '<span class="wb-chip web">MENÚ</span>';
   const est = p.estado==='aceptado' ? ' <span class="wb-chip ok">ACEPTADO</span>' : p.estado==='rechazado' ? ' <span class="wb-chip off">RECHAZADO</span>' : '';
   return '<div class="wb-card">'+
     '<div class="wb-row"><span class="wb-num">'+escapeHtml(p.numero)+' · '+webRecibido(p.recibido)+'</span><span>'+chip+est+'</span></div>'+
@@ -13188,7 +13350,7 @@ function openWebReview(id){
 }
 function closeWebReview(){ const m = document.getElementById('webReviewModal'); if(m) m.classList.remove('active'); webInbox.revisando = null; }
 function webClientMatches(p){
-  const names = [p.origen==='mayorista' ? p.negocio : '', p.nombre].map(webNorm).filter(Boolean);
+  const names = [webEsReventa(p) ? p.negocio : '', p.nombre].map(webNorm).filter(Boolean);
   if(!names.length) return [];
   return DATA.clients.filter(function(c){ return names.indexOf(webNorm(c.name))!==-1 || (c.company && names.indexOf(webNorm(c.company))!==-1); });
 }
@@ -13209,7 +13371,7 @@ function renderWebReview(){
   const m = webModal('webReviewModal');
   if(!p){ m.classList.remove('active'); return; }
   const s = webInbox.sel;
-  const may = p.origen==='mayorista';
+  const may = webEsReventa(p);
   const matches = webClientMatches(p);
   const others = DATA.clients.filter(function(c){ return matches.indexOf(c)===-1; }).sort(function(a,b){ return (a.name||'').localeCompare(b.name||'', 'es'); });
   const cOpt = function(c){ return '<option value="'+c.id+'"'+(s.client===c.id?' selected':'')+'>'+escapeHtml(c.name)+(c.phone ? ' ('+escapeHtml(c.phone)+')' : (c.company && c.company!==c.name ? ' ('+escapeHtml(c.company)+')' : ''))+'</option>'; };
@@ -13277,14 +13439,14 @@ function acceptWebOrder(){
 // Crea el pedido igual que uno cargado a mano (stock, horneadas), con los datos de la web.
 function createOrderFromWeb(p, s, orderId){
   if(DATA.orders.some(function(o){ return o.id===orderId; })) return null;
-  const may = p.origen==='mayorista';
+  const may = webEsReventa(p), rev = p.origen==='revendedor', etiq = rev ? 'Revendedor' : 'Mayorista';
   let client = s.client!=='nuevo' ? DATA.clients.find(function(c){ return c.id===s.client; }) : null;
   if(!client){
-    client = { id:'cli-'+Date.now(), name:webNewClientName(p), phone:'', email:'', company: may ? (p.negocio||'') : '', tags: may ? ['Mayorista'] : [], icon:null };
+    client = { id:'cli-'+Date.now(), name:webNewClientName(p), phone:'', email:'', company: may ? (p.negocio||'') : '', tags: may ? [etiq] : [], icon:null };
     DATA.clients.push(client);
   } else if(may){
     client.tags = client.tags || [];
-    if(!client.tags.some(function(t){ return webNorm(t)==='mayorista'; })) client.tags.push('Mayorista');
+    if(!client.tags.some(function(t){ return webNorm(t)===webNorm(etiq); })) client.tags.push(etiq);
   }
   const L = webLinksMap();
   // Un producto con opciones (Budín XL → sabor) se recuerda por opción: cada sabor es otra receta.
@@ -13302,7 +13464,7 @@ function createOrderFromWeb(p, s, orderId){
   const willDeductPortions = DATA.settings.discountStockOnSale!==false;
   if(willDeductPortions) resolveOrderBakeChoices(items.map(function(it){ return { recipeId:it.recipeId, qty:it.qty, size:it.size }; }));
   // Envío mayorista (lo calcula el script con la lista publicada: $3.000 en pedidos de menos de $45.000).
-  const envio = may && isFinite(p.envio) && p.envio>0 && p.envio<=100000 ? Number(p.envio) : 0;
+  const envio = p.origen==='mayorista' && isFinite(p.envio) && p.envio>0 && p.envio<=100000 ? Number(p.envio) : 0;
   const order = {
     id: orderId,
     clientId: client.id,
@@ -13320,6 +13482,7 @@ function createOrderFromWeb(p, s, orderId){
     appliedCoupons: [],
     portionsDeducted: willDeductPortions,
     mayorista: p.origen==='mayorista',
+    ...(rev ? { revendedor:true } : {}),
     web: { id:p.id, numero:p.numero, origen:p.origen, franja:p.franja||'', entrega:p.entrega||'', direccion:p.direccion||'', pago:p.pago||'', negocio:p.negocio||'' }
   };
   if(envio) order.envio = envio;
@@ -13360,15 +13523,16 @@ function renderWebLinks(){
     return '<div class="wb-line'+(sub ? ' wb-opt' : '')+'"><div class="t"><span>'+label+'</span></div>'+
       '<select class="wb-sel'+(own||inh?' ok':'')+'" data-k="'+escapeHtml(k)+'" onchange="setWebLink(this.dataset.k, this.value)"><option value="">'+(inh ? escapeHtml(inh) : 'Sin vincular')+'</option>'+optsFor(own)+'</select></div>';
   };
-  ['menu','mayorista'].forEach(function(origen){
+  ['menu','mayorista','revendedor'].forEach(function(origen){
     const list = prods.filter(function(x){ return x.origen===origen; });
     if(!list.length) return;
-    body += '<div class="wb-sec">'+(origen==='menu' ? 'Menú' : 'Mayorista')+'</div>';
+    body += '<div class="wb-sec">'+(origen==='menu' ? 'Menú' : origen==='mayorista' ? 'Mayorista' : 'Revendedores')+'</div>';
     body += list.map(function(x){
       const k = x.key;
-      const base = k.replace(/^may:/, 'menu:');
-      const inhT = origen==='mayorista' ? titleOf(base) : '';
-      let h = row(k, escapeHtml(x.nombre)+(x.detalle ? ' · '+escapeHtml(x.detalle) : ''), inhT ? 'Igual que en el menú ('+inhT+')' : '', false);
+      const base = k.replace(/^(may|rev):/, 'menu:');
+      const inhM = origen==='revendedor' ? titleOf(k.replace(/^rev:/, 'may:')) : '';
+      const inhT = inhM || (origen!=='menu' ? titleOf(base) : '');
+      let h = row(k, escapeHtml(x.nombre)+(x.detalle ? ' · '+escapeHtml(x.detalle) : ''), inhT ? (inhM ? 'Igual que en mayorista ('+inhT+')' : 'Igual que en el menú ('+inhT+')') : '', false);
       // Opciones (por ejemplo los sabores del Budín XL): cada una puede ir a otra receta.
       const ops = (Array.isArray(x.opciones) ? x.opciones : []).filter(function(o){ return typeof o==='string' && o.trim(); }).slice(0, 30);
       const vistos = {};
@@ -13424,7 +13588,7 @@ function webOrderFieldsHtml(o){
   const w = o.web || {};
   const row = function(l, v){ return v ? '<div class="eop-view-field"><span>'+l+'</span><span>'+escapeHtml(v)+'</span></div>' : ''; };
   const entrega = w.entrega==='Envío' ? 'Envío'+(w.direccion ? ' · '+w.direccion : '') : (w.entrega||'');
-  return row('Franja', w.franja)+row('Entrega', entrega)+row('Pago', w.pago)+row(w.origen==='mayorista' ? 'Pedido mayorista' : 'Pedido web', w.numero);
+  return row('Franja', w.franja)+row('Entrega', entrega)+row('Pago', w.pago)+row(w.origen==='mayorista' ? 'Pedido mayorista' : w.origen==='revendedor' ? 'Pedido de revendedor' : 'Pedido web', w.numero);
 }
 
 /* =========================================================
@@ -18370,11 +18534,12 @@ var FID_PAGE_URL = 'https://j4mp3.github.io/kobudulce/tarjeta/';
 var MESES_LARGOS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 var clientsTab = 'clientes';
 function setClientsTab(tab){
-  clientsTab = tab==='mayoristas' ? 'mayoristas' : 'clientes';
-  const a = document.getElementById('cliTabClientesBtn'), b = document.getElementById('cliTabMayBtn'), th = document.getElementById('cliTabThumb');
+  clientsTab = tab==='mayoristas' || tab==='revendedores' ? tab : 'clientes';
+  const a = document.getElementById('cliTabClientesBtn'), b = document.getElementById('cliTabMayBtn'), r = document.getElementById('cliTabRevBtn'), th = document.getElementById('cliTabThumb');
   if(a) a.classList.toggle('active', clientsTab==='clientes');
   if(b) b.classList.toggle('active', clientsTab==='mayoristas');
-  if(th) th.classList.toggle('right', clientsTab==='mayoristas');
+  if(r) r.classList.toggle('active', clientsTab==='revendedores');
+  if(th){ th.classList.toggle('mid', clientsTab==='mayoristas'); th.classList.toggle('right', clientsTab==='revendedores'); }
   renderClientsScreen();
 }
 function fidCfg(st){
@@ -18388,7 +18553,7 @@ function fidCfg(st){
 }
 // La tarjeta del cliente (null si no tiene o si es mayorista).
 function fidOf(c){
-  if(!(c && c.fid && typeof c.fid==='object' && !clientIsMayorista(c))) return null;
+  if(!(c && c.fid && typeof c.fid==='object' && !clientSinTarjeta(c))) return null;
   const f = c.fid;
   ['sellos','total','ciclos'].forEach(function(k){ const v = parseInt(f[k], 10); f[k] = (isFinite(v) && v>0) ? v : 0; });
   if(!Array.isArray(f.hist)) f.hist = [];
@@ -18467,7 +18632,7 @@ function fidQuitar(c, orderId){
 // últimas 12 h ya le sumaste un sello a mano (por ejemplo escaneando su tarjeta), ese es el de este pedido.
 // o.selloSi: true = suma sí o sí, false = este pedido no suma (switch del pedido); sin elegir = como antes.
 function fidAlEntregar(o){
-  if(!o || o.fidSello || orderIsMayorista(o) || o.selloSi===false) return '';
+  if(!o || o.fidSello || orderEsReventa(o) || o.selloSi===false) return '';
   const c = DATA.clients.find(function(x){ return x.id===o.clientId; });
   const f = fidOf(c); if(!f) return '';
   o.fidSello = true;
@@ -18514,12 +18679,12 @@ function fidSelloGuardar(o, c, d, prevCli){
     const nuevo = o.clientId; o.clientId = prevCli;
     const salio = fidAlDesentregar(o);
     o.clientId = nuevo;
-    if(salio && o.status==='entregado' && !(d && d.selloSi===false) && !orderIsMayorista(o)){ fidAlEntregar(o); msg = 'Pedido actualizado · el sello pasó al nuevo cliente'; }
+    if(salio && o.status==='entregado' && !(d && d.selloSi===false) && !orderEsReventa(o)){ fidAlEntregar(o); msg = 'Pedido actualizado · el sello pasó al nuevo cliente'; }
     else if(salio) msg = 'Pedido actualizado · se quitó el sello del cliente anterior';
   }
   // Pasó a mayorista: los pedidos mayoristas no suman.
-  if(orderIsMayorista(o) && o.fidSello) return fidAlDesentregar(o) ? 'Pedido actualizado · se quitó su sello (mayorista)' : 'Ese sello es de una tarjeta ya completada: queda como estaba';
-  if(!d || !fidOf(c) || orderIsMayorista(o)) return msg;
+  if(orderEsReventa(o) && o.fidSello) return fidAlDesentregar(o) ? 'Pedido actualizado · se quitó su sello (mayorista)' : 'Ese sello es de una tarjeta ya completada: queda como estaba';
+  if(!d || !fidOf(c) || orderEsReventa(o)) return msg;
   // Lo que se vio es lo que pasa: un pedido nuevo que arrancó apagado (sello a mano reciente) queda apagado.
   if(d.selloSi==null && o.status!=='entregado' && !o.fidSello && fidSelloReciente(c)){ o.selloSi = false; return msg; }
   if(d.selloSi==null) return msg;
@@ -18544,7 +18709,7 @@ function fidAlDesentregar(o){
 }
 // Cupones de la tarjeta que se tildan solos en un pedido nuevo (el % sí; el regalo lo elegís vos).
 function fidCuponesAuto(c){
-  if(!c || clientIsMayorista(c)) return [];
+  if(!c || clientSinTarjeta(c)) return [];
   const cp = fidCupon(c, 'desc');
   return cp ? [cp.id] : [];
 }
@@ -18569,7 +18734,7 @@ function fidLiberarCupones(o){
 }
 // Pedido nuevo cargado sin la ventana (Repetir, pedido web): el % de la tarjeta se aplica solo.
 function fidAplicarDesc(o, c){
-  if(!o || !c || o.mayorista || clientIsMayorista(c) || (o.discountPct||0)>0) return 0;
+  if(!o || !c || orderEsReventa(o) || clientSinTarjeta(c) || (o.discountPct||0)>0) return 0;
   const cp = fidCupon(c, 'desc'); if(!cp) return 0;
   const pct = Math.max(0, Math.min(50, Number(cp.value)||0)); if(!pct) return 0;
   const sub = (o.items||[]).reduce(function(a, it){ return a + (it.unitPrice||0)*it.qty; }, 0);
@@ -18618,13 +18783,13 @@ function clientFidPillsHtml(c){
   const f = fidOf(c);
   if(f) h += '<span class="client-pill fid"><span class="icon-slot" data-icon="paw" style="font-size:9px;"></span>'+f.sellos+'/'+fidCfg().regalo+'</span>';
   if(f){ const dias = clientDiasSinComprar(c); if(dias!=null && dias>=fidCfg().dias) h += '<span class="client-pill warn">'+dias+' días sin comprar</span>'; }
-  const fb = clientIsMayorista(c) ? null : bdayDiasFaltan(c.birthday);
+  const fb = clientSinTarjeta(c) ? null : bdayDiasFaltan(c.birthday);
   if(fb!=null && fb<=7) h += '<span class="client-pill warn"><span class="icon-slot" data-icon="cake" style="font-size:9px;"></span>'+(fb===0 ? 'Hoy cumple' : fb===1 ? 'Cumple mañana' : 'Cumple en '+fb+' días')+'</span>';
   return h;
 }
 function fidHomeMsgs(){
   const out = [], cfg = fidCfg();
-  const cli = DATA.clients.filter(function(c){ return c && !clientIsMayorista(c); });
+  const cli = DATA.clients.filter(function(c){ return c && !clientSinTarjeta(c); });
   cli.forEach(function(c){
     const fb = bdayDiasFaltan(c.birthday);
     if(fb===0) out.push({ icon:'cake', color:'var(--k-accent)', text:'Hoy cumple '+c.name+'.', client:c.id });
@@ -18667,7 +18832,7 @@ function fidFaltaTxt(f){
 }
 function renderClientFidCard(c){
   const box = document.getElementById('cd-fid'); if(!box) return;
-  if(!c || clientIsMayorista(c)){ box.style.display = 'none'; box.innerHTML = ''; return; }
+  if(!c || clientSinTarjeta(c)){ box.style.display = 'none'; box.innerHTML = ''; return; }
   box.style.display = '';
   const f = fidOf(c);
   const head = '<p class="section-title"><span class="badge-ic"><span class="icon-slot" data-icon="paw"></span></span>Tarjeta de fidelidad'+
@@ -18756,7 +18921,7 @@ async function fidDesvincularPedir(id){
   }).catch(function(e){ showToast(/no existe/.test(e.message) ? 'Esa tarjeta no está registrada en el servidor' : 'No se pudo conectar. Probá de nuevo.'); });
 }
 function fidActivarManual(id){
-  const c = DATA.clients.find(function(x){ return x.id===id; }); if(!c || clientIsMayorista(c)) return;
+  const c = DATA.clients.find(function(x){ return x.id===id; }); if(!c || clientSinTarjeta(c)) return;
   const f = fidEnsure(c); if(!f.hist.length) fidHistPush(f, { t:'a', m:'manual' });
   saveData(DATA); renderClientDetail(); renderClientsScreen(); showToast('Tarjeta activada');
 }
@@ -18909,7 +19074,7 @@ function renderFidAltas(){
     }).join('') : '')+
     '<p class="acm-sectionlabel" style="margin:6px 0 0;">'+(sug.length ? 'Otro cliente' : 'Vincular con un cliente')+'</p>'+
     '<select class="input" onchange="if(this.value) fidVincularAlta(\''+a.id+'\', this.value)"><option value="">Elegir cliente...</option>'+
-      clientsSorted().filter(function(c){ return !clientIsMayorista(c); }).map(function(c){ return '<option value="'+c.id+'">'+escapeHtml(c.name)+'</option>'; }).join('')+'</select>'+
+      clientsSorted().filter(function(c){ return !clientSinTarjeta(c); }).map(function(c){ return '<option value="'+c.id+'">'+escapeHtml(c.name)+'</option>'; }).join('')+'</select>'+
     '<button class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="fidCrearDesdeAltaConfirmar(\''+a.id+'\')"><span class="icon-slot" data-icon="plus" style="vertical-align:-2px;"></span> Crear cliente nuevo</button>'+
     '<button class="btn btn-ghost" style="width:100%;color:var(--k-danger);" onclick="fidDescartarAlta(\''+a.id+'\')">Descartar</button>';
   mountIcons();
@@ -18937,7 +19102,7 @@ async function fidVincularAlta(altaId, clientId){
   const a = fidAltas.lista.find(function(x){ return x.id===altaId; });
   const c = DATA.clients.find(function(x){ return x.id===clientId; });
   if(!a || !c || fidAltas.ocupado) return;
-  if(clientIsMayorista(c)){ showToast('Los mayoristas no tienen tarjeta'); return; }
+  if(clientSinTarjeta(c)){ showToast('Los mayoristas y revendedores no tienen tarjeta'); return; }
   const yaTiene = c.fid && c.fid.token && c.fid.token!==a.token;
   const ok = await showConfirm(yaTiene
     ? c.name+' ya tiene una tarjeta en su celular. ¿Reemplazarla por la de '+a.nombre+'? La anterior deja de actualizarse. Si dudás, pedile que te muestre la tarjeta y escaneala.'
@@ -19095,6 +19260,204 @@ function fidScanElegir(id){
   fidScanMsg('');
   fidScanRenderRes();
 }
+
+/* ===== CHECKLIST DE PEDIDOS Y MENSAJE DEL PEDIDO (22/12/2026) =====
+   Mismo código en la app y en el script de Google (el bot de Telegram arma lo mismo): si cambia algo, cambiarlo en los dos.
+   Solo lee los datos (data = lo que sincroniza la app): no guarda nada. */
+var KC_DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+var KC_MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function kcNum(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+function kcDinero(n) { var v = Math.round(kcNum(n)); return (v < 0 ? '-' : '') + '$' + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function kcCant(n) { var v = Math.round(kcNum(n) * 100) / 100; return String(v).replace('.', ','); }
+// "1 porción", "3 porciones", "1 pan", "2 panes"
+function kcUnidades(n, u) {
+  var v = kcNum(n), t = String(u || 'porciones').trim();
+  if (Math.abs(v - 1) < 1e-9) t = /iones$/i.test(t) ? t.replace(/iones$/i, 'ión') : /ines$/i.test(t) ? t.replace(/ines$/i, 'ín') : /(d|n|l|r)es$/i.test(t) ? t.slice(0, -2) : /s$/i.test(t) ? t.slice(0, -1) : t;
+  return kcCant(v) + ' ' + t;
+}
+function kcFechaOk(f) { return /^\d{4}-\d{2}-\d{2}$/.test(String(f || '')); }
+// "Lunes 22 de diciembre"
+function kcFechaLarga(f) {
+  var m = String(f || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return '';
+  var d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return KC_DIAS[d.getDay()] + ' ' + (+m[3]) + ' de ' + KC_MESES[+m[2] - 1];
+}
+// "miércoles 24/12"
+function kcFechaCorta(f) {
+  var m = String(f || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return '';
+  var d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return KC_DIAS[d.getDay()].toLowerCase() + ' ' + m[3] + '/' + m[2];
+}
+function kcPct(data, k, def) { var v = Number(data && data.settings && data.settings[k]); return isFinite(v) && v >= 0 && v <= 90 ? v : def; }
+// Tipo de precio del pedido: 'rev' (revendedor), 'may' (mayorista) o '' (cliente).
+function kcModo(o) {
+  if (!o) return '';
+  if (o.revendedor === true || (o.revendedor == null && o.web && o.web.origen === 'revendedor')) return 'rev';
+  if (o.mayorista === true || (o.mayorista == null && o.web && o.web.origen === 'mayorista')) return 'may';
+  return '';
+}
+function kcPeso(r, t) { var v = parseFloat(r && r.tam2 && (t === 'xl' ? r.tam2.pesoXL : r.tam2.pesoChico)); return v > 0 ? v : (t === 'xl' ? 540 : 270); }
+function kcEsCombo(r) { return !!(r && Array.isArray(r.combo) && r.combo.length); }
+function kcEsSec(r, size) { return !!size && !!(r && !kcEsCombo(r) && r.tam2 && r.tam2.on) && size !== (r.tam2.base === 'xl' ? 'xl' : 'chico'); }
+function kcClienteDe(data, o) {
+  var l = (data && data.clients) || [];
+  for (var i = 0; i < l.length; i++) if (l[i] && o && l[i].id === o.clientId) return l[i];
+  return null;
+}
+// Pedidos de un día (sin entregados ni cancelados), por cliente, con su descuento; producción en tandas y lo que puede sobrar.
+function kcChecklist(data, fecha) {
+  var R = Object.create(null), cli = Object.create(null);
+  ((data && data.recipes) || []).forEach(function (r) { if (r && r.id) R[r.id] = r; });
+  ((data && data.clients) || []).forEach(function (c) { if (c && c.id) cli[c.id] = c; });
+  var mayPct = kcPct(data, 'mayoristaPct', 17), revPct = kcPct(data, 'revendedorPct', 20);
+  var orders = ((data && data.orders) || []).filter(function (o) {
+    return o && o.deliveryDate === fecha && o.status !== 'cancelado' && o.status !== 'entregado' && Array.isArray(o.items);
+  }).sort(function (a, b) { return String(a.createdAt || a.id || '').localeCompare(String(b.createdAt || b.id || '')); });
+  var grupos = [], porCli = Object.create(null), prod = Object.create(null), prodOrden = [];
+  orders.forEach(function (o) {
+    var c = o.clientId ? cli[o.clientId] : null;
+    var k = o.clientId ? 'c:' + o.clientId : 'n:' + String(o.customerName || '').trim().toLowerCase();
+    var g = porCli[k];
+    if (!g) { g = { nombre: String((c && c.name) || o.customerName || 'Sin nombre').slice(0, 60), etiqueta: '', filas: [], total: 0, pedidos: 0 }; porCli[k] = g; grupos.push(g); }
+    var modo = kcModo(o), dp = kcNum(o.discountPct), et = [];
+    if (modo === 'rev') et.push('revendedor -' + revPct + '%'); else if (modo === 'may') et.push('mayorista -' + mayPct + '%');
+    if (dp > 0) et.push('-' + kcCant(dp) + '%');
+    var ets = et.join(' ');
+    if (ets && g.etiqueta.indexOf(ets) === -1) g.etiqueta = (g.etiqueta ? g.etiqueta + ' · ' : '') + ets;
+    var conUnit = !!modo || dp > 0;
+    o.items.forEach(function (it) {
+      var q = kcNum(it && it.qty);
+      if (!(q > 0)) return;
+      var pu = kcNum(it.unitPrice);
+      g.filas.push({ q: q, nombre: String(it.recipeName || '(sin nombre)').slice(0, 80) + (it.detail ? ' (' + String(it.detail).slice(0, 60) + ')' : ''), unit: conUnit ? pu : null, total: pu * q });
+      var r = R[it.recipeId];
+      if (!r) return;
+      var partes = kcEsCombo(r)
+        ? r.combo.map(function (x) { var cr = R[x && x.recipeId], n = Math.round(kcNum(x && x.qty)); return cr && !kcEsCombo(cr) && n > 0 ? { r: cr, u: q * n } : null; }).filter(Boolean)
+        : [{ r: r, u: kcEsSec(r, it.size) ? q * kcPeso(r, it.size) / kcPeso(r, r.tam2.base === 'xl' ? 'xl' : 'chico') : ((r.packSize > 0 && r.packPrice != null) ? q * r.packSize : q) }];
+      partes.forEach(function (p) { if (!prod[p.r.id]) { prod[p.r.id] = { r: p.r, u: 0 }; prodOrden.push(p.r.id); } prod[p.r.id].u += p.u; });
+    });
+    if (kcNum(o.envio) > 0) g.filas.push({ q: 0, nombre: 'Envío', unit: null, total: kcNum(o.envio), envio: true });
+    g.total += kcNum(o.total);
+    g.pedidos++;
+  });
+  var produccion = prodOrden.map(function (id) {
+    var x = prod[id], y = Math.max(1, kcNum(x.r.yieldQty) || 1), u = Math.round(x.u * 100) / 100;
+    var t = Math.ceil(u / y - 1e-9);
+    return { nombre: String(x.r.title || '').slice(0, 60), unidades: u, rinde: y, unidad: String(x.r.yieldUnit || 'porciones').slice(0, 20), tandas: t, sobra: Math.round((t * y - u) * 100) / 100 };
+  });
+  return {
+    fecha: fecha, titulo: kcFechaLarga(fecha), pedidos: orders.length, clientes: grupos, produccion: produccion,
+    tandas: produccion.reduce(function (a, p) { return a + p.tandas; }, 0),
+    total: grupos.reduce(function (a, g) { return a + g.total; }, 0),
+    sobrante: produccion.filter(function (p) { return p.sobra > 0; })
+  };
+}
+// Mensaje del pedido para WhatsApp: unidad, cantidad, subtotal, envío (si hay) y total.
+function kcPedidoTexto(o, data) {
+  var c = kcClienteDe(data, o);
+  var L = ['*Pedido Kobu · ' + String((c && c.name) || o.customerName || 'Cliente').slice(0, 60) + '*'];
+  var f = kcFechaCorta(o.deliveryDate);
+  if (f) L.push('Entrega: ' + f);
+  L.push('');
+  var sub = 0;
+  (o.items || []).forEach(function (it) {
+    var q = kcNum(it && it.qty);
+    if (!(q > 0)) return;
+    var pu = kcNum(it.unitPrice);
+    sub += pu * q;
+    L.push('• ' + kcCant(q) + ' ' + String(it.recipeName || '(sin nombre)').slice(0, 80) + (it.detail ? ' (' + String(it.detail).slice(0, 60) + ')' : '') + ' · ' + kcDinero(pu) + ' c/u = ' + kcDinero(pu * q));
+  });
+  L.push('');
+  L.push('Subtotal: ' + kcDinero(sub));
+  var env = kcNum(o.envio), tot = kcNum(o.total), dp = kcNum(o.discountPct);
+  var desc = Math.round(sub + env - tot);
+  if (dp > 0 && desc > 0) L.push('Descuento ' + kcCant(dp) + '%: -' + kcDinero(desc));
+  if (env > 0) L.push('Envío: ' + kcDinero(env));
+  L.push('*Total: ' + kcDinero(tot) + '*');
+  var dep = kcNum(o.deposit);
+  if (dep > 0) L.push('Seña: ' + kcDinero(dep) + ' · Saldo: ' + kcDinero(Math.max(0, tot - dep)));
+  return L.join('\n');
+}
+// Teléfono para wa.me (549 + 10 dígitos) o null.
+function kcWaTel(tel) {
+  var d = String(tel || '').replace(/\D/g, '');
+  if (/^00/.test(d)) d = d.slice(2);
+  if (/^549\d{10}$/.test(d)) return d;
+  if (/^54\d{10}$/.test(d)) return '549' + d.slice(2);
+  d = d.replace(/^0/, '');
+  if (/^\d{2}15\d{8}$/.test(d)) d = d.slice(0, 2) + d.slice(4);
+  return /^\d{10}$/.test(d) ? '549' + d : null;
+}
+/* ===== FIN CHECKLIST DE PEDIDOS Y MENSAJE DEL PEDIDO ===== */
+
+// Hoja A4 en blanco y negro (la del artifact "Checklist pedidos Kobu"). Letras y logo de la web (mismo sitio).
+function kcChecklistHtml(d){
+  const e = escapeHtml, CB = '<svg width="11" height="11" aria-hidden="true"><rect x="0.5" y="0.5" width="10" height="10" fill="none" stroke="#000" stroke-width="1"/></svg>';
+  const fila = function(nm, u, pr){ return '<div class="kc-r">'+CB+'<span class="kc-nm">'+nm+'</span><span class="kc-dots"></span>'+(u ? '<span class="kc-u">'+u+'</span>' : '')+'<span class="kc-pr">'+pr+'</span></div>'; };
+  const izq = d.clientes.map(function(g){
+    return '<div class="kc-cli">'+e(g.nombre)+(g.etiqueta ? ' <i>'+e(g.etiqueta)+'</i>' : '')+'</div>'+
+      g.filas.map(function(f){ return fila(f.envio ? 'Envío' : e(kcCant(f.q)+' '+f.nombre), f.unit!=null ? e(kcDinero(f.unit))+' c/u' : '', e(kcDinero(f.total))); }).join('')+
+      '<div class="kc-t"><span>Total</span><b>'+e(kcDinero(g.total))+'</b></div>';
+  }).join('');
+  const der = '<div class="kc-sec">Producción · '+d.tandas+' tanda'+(d.tandas===1?'':'s')+'</div>'+
+    (d.produccion.length ? d.produccion.map(function(p){ return fila(e(p.nombre)+(p.rinde>1 ? ' <span style="color:#777;font-weight:300;">('+e(kcUnidades(p.rinde, p.unidad))+')</span>' : ''), '', String(p.tandas)); }).join('') : '<p style="font-size:9pt;color:#555;margin:6px 0;">Sin recetas vinculadas.</p>');
+  const sob = d.sobrante.length ? '<div class="kc-sobra"><div>Sobrante posible</div>'+d.sobrante.map(function(p){ return '<div><span>'+e(p.nombre)+'</span><span>'+e(kcUnidades(p.sobra, p.unidad))+'</span></div>'; }).join('')+'</div>' : '';
+  return '<div class="kc-page"><div class="kc-f1"></div><div class="kc-f2"></div>'+
+    '<div class="kc-head"><img src="'+KOBU_WEB_PUBLICA+'tarjeta/logo-circulo.webp" alt="Kobu Dulce" onerror="this.remove()"><div><h1 class="kc-title">PEDIDOS</h1><div class="kc-sub">'+e(d.titulo)+'</div><div class="kc-frase">UN SABOR PURO Y AUTÉNTICO</div></div></div>'+
+    '<div class="kc-star"><hr><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" fill="#000"/></svg><hr></div>'+
+    '<div class="kc-cols"><div class="kc-col">'+izq+'</div><div class="kc-col">'+der+'</div></div>'+
+    '<div class="kc-foot"><div class="kc-gran"><span>Total de totales</span><b>'+e(kcDinero(d.total))+'</b></div>'+sob+'</div></div>';
+}
+function kcFontsOnce(){
+  if(document.getElementById('kcFonts')) return;
+  const st = document.createElement('style'); st.id = 'kcFonts';
+  st.textContent = [['KC Gloock','gloock-400',400],['KC Pinyon','pinyon-script-400',400],['KC Josefin','josefin-sans-300',300],['KC Josefin','josefin-sans-400',400],['KC Josefin','josefin-sans-400',500],['KC Josefin','josefin-sans-600',600],['KC Josefin','josefin-sans-700',700]]
+    .map(function(f){ return "@font-face{font-family:'"+f[0]+"';src:url("+KOBU_WEB_PUBLICA+'fonts/'+f[1]+".woff2) format('woff2');font-weight:"+f[2]+';font-display:block;}'; }).join('');
+  document.head.appendChild(st);
+}
+// Próxima fecha con pedidos sin entregar (o hoy).
+function checklistFechaSugerida(){
+  const hoy = todayStr();
+  const f = DATA.orders.filter(function(o){ return o && o.deliveryDate && o.deliveryDate>=hoy && o.status!=='cancelado' && o.status!=='entregado'; }).map(function(o){ return o.deliveryDate; }).sort();
+  return f[0] || hoy;
+}
+function openChecklistModal(){
+  const el = document.getElementById('ck-date');
+  if(el) el.value = checklistFechaSugerida();
+  checklistResumen();
+  document.getElementById('checklistModal').classList.add('active');
+  mountIcons();
+}
+function closeChecklistModal(){ const m = document.getElementById('checklistModal'); if(m) m.classList.remove('active'); }
+function checklistResumen(){
+  const f = (document.getElementById('ck-date')||{}).value || '';
+  const d = kcFechaOk(f) ? kcChecklist(DATA, f) : null;
+  const n = d ? d.pedidos : 0;
+  const sum = document.getElementById('ck-sum');
+  if(sum) sum.textContent = !d ? 'Elegí una fecha.' : n ? n+' pedido'+(n===1?'':'s')+' · '+d.clientes.length+' cliente'+(d.clientes.length===1?'':'s')+' · '+kcDinero(d.total) : 'No hay pedidos para ese día (sin contar entregados ni cancelados).';
+  const b = document.getElementById('ck-print'); if(b) b.disabled = !n;
+}
+function checklistImprimir(){
+  const f = (document.getElementById('ck-date')||{}).value || '';
+  if(!kcFechaOk(f)){ showToast('Elegí una fecha'); return; }
+  const d = kcChecklist(DATA, f);
+  if(!d.pedidos){ showToast('No hay pedidos para ese día'); return; }
+  const box = document.getElementById('kobuPrint');
+  box.innerHTML = kcChecklistHtml(d);
+  kcFontsOnce();
+  document.body.classList.add('kc-printing');
+  const img = box.querySelector('img');
+  const fuentes = (document.fonts && document.fonts.load) ? Promise.all(["400 14px 'KC Gloock'", "400 20px 'KC Pinyon'", "500 13px 'KC Josefin'", "700 13px 'KC Josefin'", "300 13px 'KC Josefin'"].map(function(x){ return document.fonts.load(x).catch(function(){}); })) : Promise.resolve();
+  const logo = img && !img.complete ? new Promise(function(ok){ img.onload = ok; img.onerror = ok; }) : Promise.resolve();
+  Promise.race([Promise.all([fuentes, logo]), new Promise(function(ok){ setTimeout(ok, 2500); })]).then(function(){
+    closeChecklistModal();
+    setTimeout(function(){ try{ window.print(); }catch(e){ document.body.classList.remove('kc-printing'); showToast('No se pudo abrir la impresión'); } }, 80);
+  });
+}
+window.addEventListener('afterprint', function(){ document.body.classList.remove('kc-printing'); const b = document.getElementById('kobuPrint'); if(b) b.innerHTML = ''; });
 
 /* =========================================================
    CATALOG
@@ -19599,5 +19962,6 @@ document.addEventListener('visibilitychange', function(){ if(!document.hidden) k
 try{ if(sessionStorage.getItem('kobuActualizando')){ sessionStorage.removeItem('kobuActualizando'); setTimeout(function(){ showToast('App actualizada: versión '+KOBU_APP_VERSION.split(' · ')[0]); }, 2600); } }catch(e){}
 </script>
 
+<div id="kobuPrint" aria-hidden="true"></div>
 </body>
 </html>

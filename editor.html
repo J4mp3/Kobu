@@ -437,6 +437,8 @@ textarea.input{ resize:vertical; min-height:60px; }
           <div class="home-tile-divider"></div>
           <div class="home-tile" data-tab="may"><span class="icon-slot home-tile-icon" data-icon="bakery-box"></span><p class="home-tile-label">Mayorista</p></div>
           <div class="home-tile-divider"></div>
+          <div class="home-tile" data-tab="rev"><span class="icon-slot home-tile-icon" data-icon="tag"></span><p class="home-tile-label">Revendedores</p></div>
+          <div class="home-tile-divider"></div>
           <div class="home-tile" data-tab="mas"><span class="icon-slot home-tile-icon" data-icon="adjustments"></span><p class="home-tile-label">Más</p></div>
         </div>
         <div id="pane"></div>
@@ -689,6 +691,7 @@ let tab = "menu", search = "";
 const openSecs = new Set(["menu:0", "may:0"]);
 let sub = null;                         // subpágina abierta { kind, root, i, j }
 let pvPage = "menu", pvWide = false;
+const PV_PAGES = [["menu", "Menú"], ["negocios", "Negocios"], ["mayoristas", "Mayorista"], ["revendedores", "Revend."]];
 const snap = () => JSON.stringify([data, mayo]);
 
 const ICONOS_M = /*ICONOS*/{"budin": {"nombre": "Budín", "svg": "<path d=\"M4 11a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1a1 1 0 0 1-1 1v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-5a1 1 0 0 1-1-1Z\"/><path d=\"M9 7v3M12 7v3M15 7v3\"/>"}, "estrella": {"nombre": "Estrella", "svg": "<path d=\"m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z\"/>"}, "brownie": {"nombre": "Brownie mordido", "svg": "<path d=\"M5 8h9.2a3 3 0 0 0 4.8 2.2V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z\"/><path d=\"M5 12c1.4 0 1.4 1.8 2.8 1.8S9.2 12 10.6 12s1.4 1.8 2.8 1.8 1.4-1.6 2.8-1.6 1.4 1 2.8 1\"/><path d=\"M8 16.5h.01M12 17h.01M15.5 16.3h.01\" stroke-width=\"2.4\"/>"}, "pila": {"nombre": "Pila de bocaditos", "svg": "<rect x=\"3.5\" y=\"13\" width=\"8\" height=\"7\" rx=\"1.2\"/><rect x=\"12.5\" y=\"13\" width=\"8\" height=\"7\" rx=\"1.2\"/><rect x=\"8\" y=\"5\" width=\"8\" height=\"7\" rx=\"1.2\"/><path d=\"M8 7.5c1.3 0 1.3 1.3 2.7 1.3s1.3-1.3 2.6-1.3 1.4 1.3 2.7 1.3\"/>"}, "cupcake": {"nombre": "Cupcake", "svg": "<path d=\"M6.5 12h11L16 20H8Z\"/><path d=\"M10.2 12.3l.5 7.5M13.8 12.3l-.5 7.5\"/><path d=\"M6.5 12a2.8 2.8 0 0 1 .8-5 3.4 3.4 0 0 1 4.7-2.7A3.4 3.4 0 0 1 16.7 7a2.8 2.8 0 0 1 .8 5\"/><circle cx=\"12\" cy=\"3\" r=\"1.1\"/>"}, "corazon": {"nombre": "Corazón", "svg": "<path d=\"M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10Z\"/><path d=\"M9 11.5c.8-.9 1.8-1 2.6-.4\"/>"}, "cuadraditos": {"nombre": "Cuadraditos", "svg": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/>"}, "bolsita": {"nombre": "Bolsita", "svg": "<path d=\"M6 8h12l-1 12H7Z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>"}, "caja": {"nombre": "Caja de regalo", "svg": "<rect x=\"4.5\" y=\"11\" width=\"15\" height=\"9\" rx=\"1.2\"/><rect x=\"3.5\" y=\"7.8\" width=\"17\" height=\"3.2\" rx=\"1\"/><path d=\"M12 7.8V20\"/><path d=\"M12 7.8c-1.3-2.7-5-3.6-5-1.6S10 7.8 12 7.8Zm0 0c1.3-2.7 5-3.6 5-1.6S14 7.8 12 7.8Z\"/>"}, "torta": {"nombre": "Torta", "svg": "<path d=\"M4 20h16M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6\"/><path d=\"M5 16c2 1 3.5 1 5 0s3-1 5 0 3 1 4 0\"/><path d=\"M12 12V8M12 5.5v.5\"/>"}, "medialuna": {"nombre": "Medialuna", "svg": "<path d=\"M3.2 16C3.8 10.4 7.5 6.6 12 6.6s8.2 3.8 8.8 9.4c-1.3-.8-2.8-1.1-4.2-.8-1.1-1.4-2.8-2.2-4.6-2.2s-3.5.8-4.6 2.2c-1.4-.3-2.9 0-4.2.8Z\"/><path d=\"M8.1 7.8 7.4 15.1M12 6.6V13M15.9 7.8l.7 7.3\"/>"}, "galletita": {"nombre": "Galletita con chips", "svg": "<path d=\"M12 4a8 8 0 1 0 8 8c-1.6.2-2.9-.9-3-2.4-1.6.1-2.9-1.1-2.8-2.8C12.8 6.8 11.8 5.5 12 4Z\"/><path d=\"M8.6 10h.01M11 15.2h.01M15 14.3h.01M8.3 14.6h.01M12.2 11.4h.01\" stroke-width=\"2.6\"/>"}, "porcion": {"nombre": "Porción de torta", "svg": "<path d=\"M4 19h16v-8.5L4 6.8Z\"/><path d=\"M4 12.6h16M4 15.8h16\"/><circle cx=\"14.5\" cy=\"7.3\" r=\"1.3\"/><path d=\"M15.2 6.1c.4-1 1.1-1.6 2-1.8\"/>"}, "torta-velita": {"nombre": "Torta con velita", "svg": "<rect x=\"4.5\" y=\"12\" width=\"15\" height=\"8\" rx=\"1.5\"/><path d=\"M4.5 15c1.3 0 1.3 1.4 2.5 1.4S8.3 15 9.5 15s1.3 1.4 2.5 1.4 1.3-1.4 2.5-1.4 1.3 1.4 2.5 1.4 1.2-1.4 2.5-1.4\"/><path d=\"M12 12V8.6\"/><path d=\"M12 6.8c-1-.8-1-2.1 0-3.4 1 1.3 1 2.6 0 3.4Z\"/>"}, "dona": {"nombre": "Dona", "svg": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"2.4\"/><path d=\"M14.0 7.2L15.3 7.6M16.7 13.3L17.7 12.5M12.6 16.7L13.2 17.8M6.8 14.6L8.1 14.6M7.3 9.5L8.0 8.4M12.4 6.5L13.5 7.1\" stroke-width=\"1.6\"/>"}, "muffin": {"nombre": "Muffin", "svg": "<path d=\"M7 13h10l-1.2 7H8.2Z\"/><path d=\"M10.2 13.3l.3 6.5M13.8 13.3l-.3 6.5\"/><path d=\"M5.6 13a3 3 0 0 1 1.3-5.4A5.2 5.2 0 0 1 12 4.8a5.2 5.2 0 0 1 5.1 2.8 3 3 0 0 1 1.3 5.4Z\"/><path d=\"M10 9.6h.01M13.6 10.1h.01M12 7.6h.01\" stroke-width=\"2.4\"/>"}, "cafe": {"nombre": "Taza de café", "svg": "<path d=\"M5 10h11v4.3a4.7 4.7 0 0 1-4.7 4.7H9.7A4.7 4.7 0 0 1 5 14.3Z\"/><path d=\"M16 11.3h1.3a2.4 2.4 0 0 1 0 4.8h-1.6\"/><path d=\"M3.5 21h14\"/><path d=\"M8.6 7.2c-.7-1 .7-1.7 0-2.8M12.2 7.2c-.7-1 .7-1.7 0-2.8\"/>"}, "mate": {"nombre": "Mate", "svg": "<path d=\"M7.5 9.6C5.9 11 5 13 5 15c0 3.3 3 6 7 6s7-2.7 7-6c0-2-.9-4-2.5-5.4Z\"/><path d=\"M7.5 9.6h9\"/><path d=\"M8.7 9.6c.8-1.1 2-1.7 3.3-1.7s2.5.6 3.3 1.7\"/><path d=\"M13.2 8.4 16.6 3\"/><path d=\"M15.8 2.5l1.7 1.1\"/>"}, "canasta": {"nombre": "Canasta", "svg": "<path d=\"M3.8 11h16.4l-1.7 8.6a1 1 0 0 1-1 .8H6.5a1 1 0 0 1-1-.8Z\"/><path d=\"M7 11a5 5 0 0 1 10 0\"/><path d=\"M8.7 11.3l.7 9M12 11.3v9M15.3 11.3l-.7 9M4.6 15h14.8\"/>"}, "campana": {"nombre": "Campana de torta", "svg": "<path d=\"M5 15a7 7 0 0 1 14 0\"/><path d=\"M12 8V6.6\"/><circle cx=\"12\" cy=\"5.6\" r=\"1\"/><path d=\"M3.5 15h17\"/><path d=\"M12 15v3.6M8.8 19.6h6.4\"/><path d=\"M9.2 15v-2.6h5.6V15\"/>"}, "batidor": {"nombre": "Batidor", "svg": "<path d=\"M12 21v-4.6\"/><path d=\"M12 16.4c-2.9 0-4.4-3.9-4.4-7.4S9.5 3 12 3s4.4 2.5 4.4 6-1.5 7.4-4.4 7.4Z\"/><path d=\"M12 16.4c-1.1 0-1.9-3.2-1.9-6.8S11 3 12 3s1.9 2.9 1.9 6.6-.8 6.8-1.9 6.8Z\"/><path d=\"M10.4 16.6h3.2\"/>"}, "gorro": {"nombre": "Gorro de chef", "svg": "<path d=\"M7 14a3.5 3.5 0 0 1-.6-6.9A4 4 0 0 1 12 4.5a4 4 0 0 1 5.6 2.6A3.5 3.5 0 0 1 17 14Z\"/><path d=\"M7 14v4.6a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V14\"/><path d=\"M7 16.6h10\"/>"}}/*FIN-ICONOS*/;
@@ -775,6 +778,68 @@ const LISTA = (() => {
 </div>`;
   }
   const hayMenu = () => (data.categorias || []).some(c => filasMenu(c).length);
+
+  // Lista de revendedores (formato de la lista de precios de diciembre 2026): papel, doble marco bordó,
+  // por sección una barra con las columnas Precio | <columna del revendedor>. Sin lo agotado.
+  const rev = () => (mayo && mayo.revendedor && Array.isArray(mayo.revendedor.categorias)) ? mayo.revendedor : { categorias: [] };
+  function filasRev(c){
+    const prods = (c.productos || []).filter(p => p && !p.agotado);
+    const vs = prods.map(p => (p.variantes || []).filter(v => v && !v.agotado));
+    // Sección "doble": todos los productos con los mismos 2 tamaños (ej. 500 g y 90 g).
+    const doble = prods.length > 0 && vs.every(v => v.length === 2) && vs.every(v => v[0].nombre === vs[0][0].nombre && v[1].nombre === vs[0][1].nombre);
+    const out = [];
+    prods.forEach((p, k) => {
+      const v = vs[k];
+      if (doble) out.push({ nombre: p.nombre, det: "", a: [n(v[0].precioPublico), n(v[0].precio)], b: [n(v[1].precioPublico), n(v[1].precio)] });
+      else if (p.variantes && p.variantes.length){
+        if (v.length === 1) out.push({ nombre: p.nombre, det: String(v[0].detalle || "").trim(), a: [n(v[0].precioPublico), n(v[0].precio)] });
+        else v.forEach(x => out.push({ nombre: p.nombre + " · " + vName(x.nombre), det: String(x.detalle || "").trim(), a: [n(x.precioPublico), n(x.precio)] }));
+      } else out.push({ nombre: p.nombre, det: String(p.subtitulo || "").trim(), a: [n(p.precioPublico), n(p.precio)] });
+    });
+    return { doble, cols: doble ? [vs[0][0].nombre, vs[0][1].nombre] : null, rows: out };
+  }
+  const hayRev = () => rev().categorias.some(c => filasRev(c).rows.length);
+  const fechaRev = () => { const m = String(rev().actualizado || hoy()).match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return "";
+    const d = new Date(+m[1], +m[2] - 1, +m[3]); return ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][d.getDay()] + " " + m[3] + "/" + m[2] + "/" + m[1]; };
+  function htmlRev(){
+    const R = rev(), col = String(R.columna || "Kobu").trim() || "Kobu";
+    const P = v => v ? `$${Math.round(v).toLocaleString("es-AR")}` : "—";
+    const STAR = (w) => `<div style="display: flex; align-items: center; gap: 12px; width: 100%; margin: ${w}"><div style="flex: 1; height: 1px; background: #D9C7BC"></div><svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7z" fill="${C.bordo}"/></svg><div style="flex: 1; height: 1px; background: #D9C7BC"></div></div>`;
+    const bar = cells => `<div style="display: grid; grid-template-columns: ${cells.cols}; gap: 6px; align-items: center; background: ${C.bordo}; color: ${C.cream}; border-radius: 5px; padding: 6px 10px 4px; font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">${cells.html}</div>`;
+    const lead = `<span style="flex: 1; min-width: 12px; border-bottom: 1.5px dotted #CDBDB3; transform: translateY(-4px)"></span>`;
+    const pr = (v, big) => `<span style="font-family: ${SERIF}; font-size: ${big ? 18 : 16}px; color: ${big ? C.bordo : "#A3938C"}; white-space: nowrap; text-align: right">${P(v)}</span>`;
+    const secs = R.categorias.map(c => {
+      const F = filasRev(c); if (!F.rows.length) return "";
+      const head = String(c.encabezado || (F.doble ? "Sabor" : "Producto"));
+      let colsCss, headHtml, rows;
+      if (F.doble){
+        colsCss = "minmax(0, 1fr) 74px 58px 66px 54px";
+        headHtml = `<span>${x(head)}</span><span style="grid-column: span 2; text-align: center">${x(F.cols[0])}</span><span style="grid-column: span 2; text-align: right">${x(F.cols[1])}</span>`;
+        rows = F.rows.map(r => `<div style="display: grid; grid-template-columns: ${colsCss}; gap: 6px; align-items: baseline; padding: 4px 10px 3px"><span style="display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 14px; font-weight: 500; color: ${C.text}"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">${x(r.nombre)}</span>${lead}</span>${pr(r.a[0], 1)}${pr(r.a[1])}${pr(r.b[0], 1)}${pr(r.b[1])}</div>`).join("");
+      } else {
+        colsCss = "minmax(0, 1fr) 84px 72px";
+        headHtml = `<span>${x(head)}</span><span style="text-align: right">Precio</span><span style="text-align: right">${x(col)}</span>`;
+        rows = F.rows.map(r => `<div style="display: grid; grid-template-columns: ${colsCss}; gap: 6px; align-items: baseline; padding: 4px 10px 3px"><span style="display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 15px; font-weight: 500; color: ${C.text}"><span style="white-space: nowrap">${x(r.nombre)}${r.det ? ` <span style="font-size: 11px; font-weight: 300; color: ${C.muted}">${x(r.det)}</span>` : ""}</span>${lead}</span>${pr(r.a[0], 1)}${pr(r.a[1])}</div>`).join("");
+      }
+      return `<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: ${C.bordo}; padding: 0 2px 5px; border-bottom: 1px solid #E3D3C9">${x(c.titulo || "Sección")}</div>${bar({ cols: colsCss, html: headHtml })}${rows}</div>`;
+    }).join("");
+    const f = fechaRev();
+    return `<div style="width: ${W}px; box-sizing: border-box; background: #F7F1EB; padding: 14px; font-family: ${SANS}; color: ${C.text}; line-height: normal; -webkit-font-smoothing: antialiased">
+<div style="border: 2px solid ${C.bordo}; border-radius: 12px; padding: 6px">
+<div style="border: 1px solid ${C.bordo}; border-radius: 8px; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center">
+<img src="${LISTA_ASSETS.logo}" alt="" width="92" height="92" style="width: 92px; height: 92px"/>
+<span style="margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: .42em; text-transform: uppercase; color: ${C.muted}">Un sabor puro y auténtico</span>
+${STAR("10px 0 6px")}
+<span style="font-family: ${SERIF}; font-size: 46px; line-height: 1; letter-spacing: -.02em; text-transform: uppercase; color: ${C.ink}">${x(R.titulo || "Lista de precios")}</span>
+${R.subtitulo ? `<span style="font-family: ${SCRIPT}; font-size: 30px; line-height: 1.1; color: ${C.bordo}; margin-top: 2px">${x(R.subtitulo)}</span>` : ""}
+${f ? `<span style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: ${C.ink}">Actualizada: ${x(f)}</span>` : ""}
+${STAR("10px 0 0")}
+</div>
+${secs}
+<div style="display: flex; justify-content: center; gap: 20px; padding-top: 4px; font-size: 13px; font-weight: 600; color: ${C.bordo}"><span style="display: flex; align-items: center; gap: 6px">${WA} ${x(tel())}</span><span style="display: flex; align-items: center; gap: 6px">${IG} @kobudulce</span></div>
+</div></div></div>`;
+  }
   function html(){
     const cats = (mayo.categorias || []).filter(c => (c.productos || []).length);
     const COLS = "minmax(0, 1fr) 96px 92px";
@@ -817,7 +882,7 @@ ${fecha() ? `<span style="margin-top: 12px; border: 1px solid rgba(248,241,234,0
 
   async function render(scale, kind){
     await loadFonts();
-    const markup = kind === "menu" ? htmlMenu() : html();
+    const markup = kind === "menu" ? htmlMenu() : kind === "rev" ? htmlRev() : html();
     const box = document.createElement("div");
     box.style.cssText = "position:fixed; left:-10000px; top:0; width:600px; pointer-events:none";
     box.innerHTML = markup; document.body.append(box);
@@ -831,7 +896,7 @@ ${fecha() ? `<span style="margin-top: 12px; border: 1px solid rgba(248,241,234,0
     await img.decode();
     await new Promise(r => setTimeout(r, 120));
     const cv = document.createElement("canvas"); cv.width = W * scale; cv.height = H * scale;
-    const g = cv.getContext("2d"); g.fillStyle = C.ink; g.fillRect(0, 0, cv.width, cv.height);
+    const g = cv.getContext("2d"); g.fillStyle = kind === "rev" ? "#F7F1EB" : C.ink; g.fillRect(0, 0, cv.width, cv.height);
     g.drawImage(img, 0, 0, cv.width, cv.height);
     return { cv, W, H };
   }
@@ -856,11 +921,11 @@ ${fecha() ? `<span style="margin-top: 12px; border: 1px solid rgba(248,241,234,0
   const bajar = (blob, name) => { const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
 
   async function descargar(tipo, btn, kind){
-    const menu = kind === "menu";
-    if (menu ? !hayMenu() : !(mayo.categorias || []).some(c => (c.productos || []).length)){ toast(menu ? "El menú no tiene productos con precio" : "La lista mayorista está vacía"); return; }
+    const menu = kind === "menu", rv = kind === "rev";
+    if (rv ? !hayRev() : menu ? !hayMenu() : !(mayo.categorias || []).some(c => (c.productos || []).length)){ toast(rv ? "La lista de revendedores está vacía" : menu ? "El menú no tiene productos con precio" : "La lista mayorista está vacía"); return; }
     const txt = btn ? btn.textContent : ""; if (btn){ btn.disabled = true; btn.textContent = "Preparando…"; }
     try {
-      const nombre = menu ? `kobu-lista-de-precios-${hoy()}` : `kobu-lista-mayorista-${String(mayo.actualizado || hoy()).slice(0, 10)}`;
+      const nombre = rv ? `kobu-lista-revendedores-${String(rev().actualizado || hoy()).slice(0, 10)}` : menu ? `kobu-lista-de-precios-${hoy()}` : `kobu-lista-mayorista-${String(mayo.actualizado || hoy()).slice(0, 10)}`;
       if (tipo === "pdf"){
         const { cv, W: w, H: h } = await render(3, kind);
         const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.93));
@@ -874,7 +939,7 @@ ${fecha() ? `<span style="margin-top: 12px; border: 1px solid rgba(248,241,234,0
       console.error(e); toast("No se pudo generar la lista. Probá desde Chrome o Edge.");
     } finally { if (btn){ btn.disabled = false; btn.textContent = txt; } }
   }
-  return { descargar, html, htmlMenu, hayMenu, render };
+  return { descargar, html, htmlMenu, htmlRev, hayMenu, hayRev, render };
 })();
 /* ===== FIN LISTA MAYORISTA DESCARGABLE ===== */
 
@@ -912,8 +977,29 @@ function normalize(){
 // Lo que se publica de la lista mayorista (sin campos vacíos), igual que el editor de escritorio.
 function limpiarMayo(m){
   const limpio = o => { const r = {}; Object.keys(o).forEach(k => { const v = o[k]; if (v === "" || v == null || v === false) return; if ((k === "precio" || k === "precioPublico") && !(+v > 0)) return; r[k] = v; }); return r; };
-  return { actualizado: m.actualizado || "", categorias: (m.categorias || []).map(c => { const r = limpio({ ...c, productos: undefined }); r.productos = (c.productos || []).map(p => { const q = limpio({ ...p, variantes: undefined }); if (p.variantes) q.variantes = p.variantes.map(limpio); return q; }); return r; }) };
+  const cats = arr => (arr || []).map(c => { const r = limpio({ ...c, productos: undefined }); r.productos = (c.productos || []).map(p => { const q = limpio({ ...p, variantes: undefined }); if (p.variantes) q.variantes = p.variantes.map(limpio); return q; }); return r; });
+  const out = { actualizado: m.actualizado || "", categorias: cats(m.categorias) };
+  // Claves que el editor no edita (ej. "envio") se conservan tal cual.
+  // Claves que el editor no edita y se conservan (lista cerrada: nada más del borrador llega al archivo público).
+  ["envio"].forEach(k => { if (m[k] !== undefined && m[k] !== null) out[k] = m[k]; });
+  const rv = limpiarRev(m.revendedor); if (rv) out.revendedor = rv;
+  return out;
 }
+function limpiarRev(r){
+  if (!r || typeof r !== "object" || !Array.isArray(r.categorias) || !r.categorias.some(c => (c.productos || []).length)) return null;
+  const m = limpiarMayo({ actualizado: r.actualizado, categorias: r.categorias });
+  const out = { actualizado: m.actualizado };
+  ["titulo", "subtitulo", "columna"].forEach(k => { const v = String(r[k] || "").trim(); if (v) out[k] = v.slice(0, 60); });
+  out.categorias = m.categorias;
+  return out;
+}
+// Lista de revendedores: vive dentro de mayorista.js (clave "revendedor"), con la misma forma que la mayorista.
+const REV_DEF = () => ({ actualizado: "", titulo: "Lista de precios", subtitulo: "", columna: "Kobu", categorias: [] });
+function revObj(){ if (!mayo.revendedor || typeof mayo.revendedor !== "object" || !Array.isArray(mayo.revendedor.categorias)) mayo.revendedor = REV_DEF(); mayo.revendedor.categorias.forEach(c => { c.productos = c.productos || []; }); return mayo.revendedor; }
+const rootObj = root => root === "may" ? mayo : root === "rev" ? revObj() : data;
+const pubRoot = root => root === "may" ? pub.mayo : root === "rev" ? ((pub.mayo && pub.mayo.revendedor) || REV_DEF()) : pub.data;
+const mayLike = root => root === "may" || root === "rev";
+const revDirty = () => pub && JSON.stringify(limpiarRev(mayo.revendedor)) !== JSON.stringify(limpiarRev(pub.mayo && pub.mayo.revendedor));
 const datosDirty = () => pub && JSON.stringify(data) !== JSON.stringify(pub.data);
 const mayoDirty = () => pub && JSON.stringify(limpiarMayo(mayo)) !== JSON.stringify(limpiarMayo(pub.mayo));
 
@@ -980,6 +1066,7 @@ function validate(){
     else if (!(p.precio >= 0) || p.precio === "" || p.precio == null) bad.push(p.id);
   }));
   mayo.categorias.forEach(c => c.productos.forEach(p => { if (!String(p.nombre || "").trim()) bad.push("m:" + p.id); }));
+  revObj().categorias.forEach(c => c.productos.forEach(p => { if (!String(p.nombre || "").trim()) bad.push("r:" + p.id); }));
   return bad;
 }
 
@@ -1010,14 +1097,17 @@ function cambios(){
   };
   comp(prodMap(pub.data), prodMap(data), false);
   comp(prodMap(limpiarMayo(pub.mayo)), prodMap(limpiarMayo(mayo)), true);
+  { const n0 = out.length; comp(prodMap(limpiarRev(pub.mayo && pub.mayo.revendedor) || {}), prodMap(limpiarRev(mayo.revendedor) || {}), true); for (let k = n0; k < out.length; k++) out[k].n = out[k].n.replace(/^Mayorista · /, "Revendedores · "); }
   const sinProd = o => JSON.stringify(Object.assign({}, o, { categorias: (o.categorias || []).map(c => Object.assign({}, c, { productos: (c.productos || []).map(p => p.id) })) }));
   if (sinProd(pub.data) !== sinProd(data)) out.push({ n: "Secciones, reseñas o datos del negocio", h: '<span class="mut">Cambios</span>' });
   const pm = limpiarMayo(pub.mayo), cm = limpiarMayo(mayo);
-  if (sinProd(Object.assign({}, pm, { actualizado: "" })) !== sinProd(Object.assign({}, cm, { actualizado: "" }))) out.push({ n: "Secciones de la lista mayorista", h: '<span class="mut">Cambios</span>' });
+  if (sinProd(Object.assign({}, pm, { actualizado: "", revendedor: null })) !== sinProd(Object.assign({}, cm, { actualizado: "", revendedor: null }))) out.push({ n: "Secciones de la lista mayorista", h: '<span class="mut">Cambios</span>' });
+  const pr = limpiarRev(pub.mayo && pub.mayo.revendedor) || {}, cr = limpiarRev(mayo.revendedor) || {};
+  if (sinProd(Object.assign({}, pr, { actualizado: "" })) !== sinProd(Object.assign({}, cr, { actualizado: "" }))) out.push({ n: "Lista de revendedores (secciones y títulos)", h: '<span class="mut">Cambios</span>' });
   if (!out.length && (datosDirty() || mayoDirty())) out.push({ n: "Otros cambios", h: '<span class="mut">Detalles</span>' });
   return out;
 }
-const prodEditado = (root, id) => { if (!pub) return false; const A = prodMap(root === "may" ? pub.mayo : pub.data)[id], B = prodMap(root === "may" ? mayo : data)[id]; return !A || JSON.stringify(A) !== JSON.stringify(B); };
+const prodEditado = (root, id) => { if (!pub) return false; const A = prodMap(pubRoot(root))[id], B = prodMap(rootObj(root))[id]; return !A || JSON.stringify(A) !== JSON.stringify(B); };
 
 /* ===== Estado de publicación ===== */
 function updStatus(){
@@ -1050,19 +1140,19 @@ function prodPriceHtml(p, may){
 }
 function pctTxt(pub_, may){ if (!(may > 0) || !(pub_ > 0)) return ""; const d = Math.round((1 - may / pub_) * 100); return d > 0 ? `-${d}%` : d < 0 ? `+${-d}%` : "0%"; }
 function rowHtml(p, root, i, j, badSet){
-  const may = root === "may", sub_ = may ? (p.variantes && p.variantes.length ? p.variantes.map(v => v.nombre).join(" · ") : (p.subtitulo || p.ingredientes || "")) : (p.subtitulo || (p.opciones && p.opciones.ayuda) || (p.variantes ? p.variantes.map(v => v.nombre).join(" · ") : ""));
+  const may = mayLike(root), sub_ = may ? (p.variantes && p.variantes.length ? p.variantes.map(v => v.nombre).join(" · ") : (p.subtitulo || p.ingredientes || "")) : (p.subtitulo || (p.opciones && p.opciones.ayuda) || (p.variantes ? p.variantes.map(v => v.nombre).join(" · ") : ""));
   const tags = (p.agotado ? '<span class="ew-tag ag">Agotado</span>' : "") + (p.nuevo ? '<span class="ew-tag nu">Nuevo</span>' : "") + (prodEditado(root, p.id) ? '<span class="ew-tag ed">Editado</span>' : "") +
     (may && !p.variantes && numP(p.precio) && numP(p.precioPublico) && pctTxt(+p.precioPublico, +p.precio) ? `<span class="ew-tag pct">${pctTxt(+p.precioPublico, +p.precio)}</span>` : "");
-  const bad = badSet.has(may ? "m:" + p.id : p.id);
+  const bad = badSet.has(root === "rev" ? "r:" + p.id : may ? "m:" + p.id : p.id);
   return `<div class="ew-row${p.agotado ? " off" : ""}${bad ? " bad" : ""}" data-open="prod" data-root="${root}" data-i="${i}" data-j="${j}" data-pid="${esc(p.id)}"><div class="n"><b>${esc(p.nombre || "(sin nombre)")}</b>${sub_ ? `<small>${esc(sub_)}</small>` : ""}</div>${tags}${prodPriceHtml(p, may)}${IC("chevron-right").replace('class="icon-slot"', 'class="icon-slot go"')}</div>`;
 }
 function secsHtml(root){
-  const R = root === "may" ? mayo : data, q = search.trim().toLowerCase(), badSet = new Set(validate());
+  const R = rootObj(root), q = search.trim().toLowerCase(), badSet = new Set(validate());
   const secs = R.categorias.map((c, i) => {
     const prods = c.productos.map((p, j) => ({ p, j })).filter(x => !q || [x.p.nombre, x.p.subtitulo, x.p.descripcion].join(" ").toLowerCase().includes(q));
     if (q && !prods.length) return "";
-    const open = q || openSecs.has(root + ":" + i), titulo = root === "may" ? [c.titulo, c.cursiva].filter(Boolean).join(" ") : (c.pestana || c.titulo);
-    const ic = root === "may" && window.ICONOS_M && ICONOS_M[c.icono] ? null : CAT_IC(c);
+    const open = q || openSecs.has(root + ":" + i), titulo = mayLike(root) ? [c.titulo, c.cursiva].filter(Boolean).join(" ") : (c.pestana || c.titulo);
+    const ic = mayLike(root) && window.ICONOS_M && ICONOS_M[c.icono] ? null : CAT_IC(c);
     const icHtml = ic ? IC(ic) : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">${ICONOS_M[c.icono].svg}</svg>`;
     return `<div class="ew-sec${open ? " open" : ""}" data-sec="${root}:${i}">
       <div class="ew-sec-h" data-toggle="${root}:${i}"><span class="badge-ic">${icHtml}</span><div class="tt"><b>${esc(titulo || "Sección")}</b><small>${c.productos.length} producto${c.productos.length === 1 ? "" : "s"}${c.productos.length ? "" : " · no se muestra"}</small></div>${IC("chevron-right").replace('class="icon-slot"', 'class="icon-slot chev"')}</div>
@@ -1105,6 +1195,33 @@ function paneMay(){
     <div id="secs" style="display:flex;flex-direction:column;gap:10px;">${secsHtml("may")}</div>
     <button type="button" class="ut-add-row" data-act="addCat" data-root="may">${IC("plus")}Agregar sección</button>`;
 }
+function paneRev(){
+  const R = revObj(), filas = rFilas(), sinPrecio = filas.filter(x => !numP(x.precio)).length;
+  return `<div class="ew-card">
+      <p class="section-title"><span class="badge-ic">${IC("tag")}</span>Lista de revendedores <small>· página /revendedores</small></p>
+      <div class="ew-grid2 eq">
+        <div class="field"><label>Precios vigentes al</label><input class="input" type="date" data-rfield="actualizado" value="${esc(String(R.actualizado || ""))}"></div>
+        <div class="field"><label>Revendedor = público menos</label><div class="ew-money"><input class="input" id="rPct" type="number" min="1" max="90" step="1" value="${esc(String(store.get("kobuWebPctRev") || 20))}" inputmode="numeric" style="padding-left:12px!important;font-weight:600"></div></div>
+      </div>
+      <div class="ew-pct-row" style="justify-content:flex-end;margin-top:-4px"><span class="ew-hint" style="margin:0;flex:1">% a los precios de revendedor</span><button class="btn btn-ghost" data-act="rPct" data-mode="vacios">Solo a los vacíos</button><button class="btn btn-ghost" data-act="rPct" data-mode="todos">A todos</button></div>
+      <div class="ew-grid2 eq">
+        <div class="field"><label>Título de la imagen</label><input class="input" data-rfield="titulo" value="${esc(R.titulo || "")}" placeholder="Lista de precios"></div>
+        <div class="field"><label>Columna del revendedor</label><input class="input" data-rfield="columna" value="${esc(R.columna || "")}" placeholder="Kobu"></div>
+      </div>
+      <div class="field"><label>Debajo del título <small>· en cursiva</small></label><input class="input" data-rfield="subtitulo" value="${esc(R.subtitulo || "")}" placeholder="Diciembre 2026 - Kobu"></div>
+      <div class="ew-tools">
+        <button class="settings-tile" data-act="rSync">${IC("copy")}<span>Traer precios del menú</span></button>
+        <button class="settings-tile" data-act="rHoy">${IC("calendar")}<span>Fecha de hoy</span></button>
+        <button class="settings-tile" data-act="rDescPng">${IC("download")}<span>Imagen</span></button>
+        <button class="settings-tile" data-act="rDescPdf">${IC("printer")}<span>PDF</span></button>
+      </div>
+      <p class="ew-hint" style="margin:6px 0 0">El bot la manda con /listarevendedores. En la app, un cliente con la etiqueta "Revendedor" usa estos precios.</p>
+      ${sinPrecio ? `<div class="ew-note">${IC("alert-triangle")}<span>${sinPrecio === 1 ? "1 precio de revendedor vacío" : sinPrecio + " precios de revendedor vacíos"}: en la página se ven como "Precio a consultar".</span></div>` : ""}
+    </div>
+    <div class="searchbar" style="background:var(--k-card);">${IC("search")}<input id="search" placeholder="Buscar producto" value="${esc(search)}" autocomplete="off"></div>
+    <div id="secs" style="display:flex;flex-direction:column;gap:10px;">${secsHtml("rev")}</div>
+    <button type="button" class="ut-add-row" data-act="addCat" data-root="rev">${IC("plus")}Agregar sección</button>`;
+}
 function paneMas(){
   const nR = data.resenas.length, vers = store.get(LS_VERS) || [];
   return `<div class="grp-card ew-list">
@@ -1118,12 +1235,13 @@ function paneMas(){
 function renderPane(){
   if (!data) return;
   const el = $("#pane"), active = document.activeElement, wasSearch = active && active.id === "search", pos = wasSearch ? active.selectionStart : 0;
-  el.innerHTML = `<div class="ew-pane" style="display:flex;flex-direction:column;gap:12px">${tab === "menu" ? paneMenu() : tab === "may" ? paneMay() : paneMas()}</div>`;
+  el.innerHTML = `<div class="ew-pane" style="display:flex;flex-direction:column;gap:12px">${tab === "menu" ? paneMenu() : tab === "may" ? paneMay() : tab === "rev" ? paneRev() : paneMas()}</div>`;
   $$(".home-tile[data-tab]").forEach(x => x.classList.toggle("active", x.dataset.tab === tab));
   mountIcons(el);
   if (wasSearch){ const s = $("#search"); if (s){ s.focus(); s.setSelectionRange(pos, pos); } }
 }
-function renderSecsOnly(){ const s = $("#secs"); if (s){ s.innerHTML = secsHtml(tab === "may" ? "may" : "menu"); mountIcons(s); } }
+function renderSecsOnly(){ const s = $("#secs"); if (s){ s.innerHTML = secsHtml(tab === "may" || tab === "rev" ? tab : "menu"); mountIcons(s); } }
+function rFilas(){ const out = []; revObj().categorias.forEach(c => c.productos.forEach(p => { if (p.variantes && p.variantes.length) p.variantes.forEach(v => out.push(v)); else out.push(p); })); return out; }
 function mFilas(){ const out = []; mayo.categorias.forEach(c => c.productos.forEach(p => { if (p.variantes && p.variantes.length) p.variantes.forEach(v => out.push(v)); else out.push(p); })); return out; }
 
 /* ===== Campos ===== */
@@ -1154,25 +1272,25 @@ function actTiles(root, kind, i, j, n, dup){
 /* ===== Subpáginas ===== */
 function subTarget(){
   if (!sub) return null;
-  const R = sub.root === "may" ? mayo : data;
+  const R = rootObj(sub.root);
   if (sub.kind === "prod"){ const c = R.categorias[sub.i]; const p = c && c.productos[sub.j]; return p && p.id === sub.id ? p : null; }
   if (sub.kind === "cat") return R.categorias[sub.i] || null;
   return true;
 }
 function openSub(s){
   sub = s;
-  if (s.kind === "prod"){ const R = s.root === "may" ? mayo : data; sub.id = R.categorias[s.i].productos[s.j].id; }
+  if (s.kind === "prod"){ const R = rootObj(s.root); sub.id = R.categorias[s.i].productos[s.j].id; }
   renderSub(); $("#subScroll").scrollTop = 0;
   go("sub");
-  if (s.kind === "prod") focusPreview(sub.id, s.root === "may" ? "mayoristas" : "menu");
+  if (s.kind === "prod") focusPreview(sub.id, s.root === "may" ? "mayoristas" : s.root === "rev" ? "revendedores" : "menu");
 }
 function closeSub(){ sub = null; go("main"); renderPane(); }
 function renderSub(){
   if (!sub) return;
   const t = subTarget(); if (!t){ closeSub(); return; }
   let title = "", html = "";
-  if (sub.kind === "prod"){ title = t.nombre || "Producto"; html = sub.root === "may" ? subProdMay(t) : subProd(t); }
-  else if (sub.kind === "cat"){ title = sub.root === "may" ? "Sección mayorista" : "Sección"; html = sub.root === "may" ? subCatMay(t) : subCat(t); }
+  if (sub.kind === "prod"){ title = t.nombre || "Producto"; html = mayLike(sub.root) ? subProdMay(t) : subProd(t); }
+  else if (sub.kind === "cat"){ title = sub.root === "may" ? "Sección mayorista" : sub.root === "rev" ? "Sección de revendedores" : "Sección"; html = mayLike(sub.root) ? subCatMay(t) : subCat(t); }
   else if (sub.kind === "res"){ title = "Reseñas"; html = subRes(); }
   else if (sub.kind === "neg"){ title = "Datos del negocio"; html = subNeg(); }
   else if (sub.kind === "negpag"){ title = "Página de negocios"; html = subNegPag(); }
@@ -1232,18 +1350,19 @@ function subProd(p){
     <p class="ew-idline">Código interno: <b>${esc(p.id)}</b> · no cambia (sirve para "Repetir mi último pedido")</p>`;
 }
 function subProdMay(p){
-  const i = sub.i, j = sub.j, b = `m:categorias.${i}.productos.${j}`, vs = !!(p.variantes && p.variantes.length), n = mayo.categorias[i].productos.length;
+  const RV = sub.root === "rev", rt = RV ? "rev" : "may", ROOT = rootObj(rt), lblP = RV ? "Precio revendedor" : "Precio mayorista";
+  const i = sub.i, j = sub.j, b = `${RV ? "r" : "m"}:categorias.${i}.productos.${j}`, vs = !!(p.variantes && p.variantes.length), n = ROOT.categorias[i].productos.length;
   return `<div class="ew-card">
       ${field("Nombre", b + ".nombre", p.nombre, { bad: !String(p.nombre || "").trim() })}
-      ${seg("tamanos", [["unico", "Precio único"], ["tam", "Con tamaños"]], vs ? "tam" : "unico", `data-root="may" data-i="${i}" data-j="${j}"`)}
+      ${seg("tamanos", [["unico", "Precio único"], ["tam", "Con tamaños"]], vs ? "tam" : "unico", `data-root="${rt}" data-i="${i}" data-j="${j}"`)}
       ${vs ? p.variantes.map((v, k) => `<div class="ew-var">
           ${field("Tamaño", `${b}.variantes.${k}.nombre`, v.nombre, { ph: "Ej: Cada porción" })}
-          <div class="ew-grid2 eq">${field("Precio mayorista", `${b}.variantes.${k}.precio`, v.precio, { money: 1, ph: "A consultar", was: `<div class="ew-was" data-pct="${b}.variantes.${k}">${pctTxt(+v.precioPublico, +v.precio)}</div>` })}${field("Precio al público", `${b}.variantes.${k}.precioPublico`, v.precioPublico, { money: 1, hint: "tachado" })}</div>
+          <div class="ew-grid2 eq">${field(lblP, `${b}.variantes.${k}.precio`, v.precio, { money: 1, ph: "A consultar", was: `<div class="ew-was" data-pct="${b}.variantes.${k}">${pctTxt(+v.precioPublico, +v.precio)}</div>` })}${field("Precio al público", `${b}.variantes.${k}.precioPublico`, v.precioPublico, { money: 1, hint: "tachado" })}</div>
           ${field("Detalle", `${b}.variantes.${k}.detalle`, v.detalle, { hint: "opcional", ph: "Ej: Bandeja 22 × 28 cm" })}
-          <div class="ew-var-foot">${sw("Agotado", "", `${b}.variantes.${k}.agotado`, v.agotado, { danger: 1 }).replace('class="ew-sw-row"', 'class="ew-sw-row" style="flex:1;border:0;min-height:36px"')}<button class="ew-link del" data-act="delVar" data-root="may" data-i="${i}" data-j="${j}" data-k="${k}">${IC("trash")}Quitar</button></div>
-        </div>`).join("") + `<button class="ew-link" data-act="addVar" data-root="may" data-i="${i}" data-j="${j}" style="align-self:center">${IC("plus")}Agregar tamaño</button>`
-      : `<div class="ew-grid2 eq">${field("Precio mayorista", b + ".precio", p.precio, { money: 1, ph: "A consultar", was: `<div class="ew-was" data-pct="${b}">${pctTxt(+p.precioPublico, +p.precio)}</div>` })}${field("Precio al público", b + ".precioPublico", p.precioPublico, { money: 1, hint: "tachado" })}</div>`}
-      <p class="ew-hint">Sin precio mayorista, en la página dice "Precio a consultar".</p>
+          <div class="ew-var-foot">${sw("Agotado", "", `${b}.variantes.${k}.agotado`, v.agotado, { danger: 1 }).replace('class="ew-sw-row"', 'class="ew-sw-row" style="flex:1;border:0;min-height:36px"')}<button class="ew-link del" data-act="delVar" data-root="${rt}" data-i="${i}" data-j="${j}" data-k="${k}">${IC("trash")}Quitar</button></div>
+        </div>`).join("") + `<button class="ew-link" data-act="addVar" data-root="${rt}" data-i="${i}" data-j="${j}" style="align-self:center">${IC("plus")}Agregar tamaño</button>`
+      : `<div class="ew-grid2 eq">${field(lblP, b + ".precio", p.precio, { money: 1, ph: "A consultar", was: `<div class="ew-was" data-pct="${b}">${pctTxt(+p.precioPublico, +p.precio)}</div>` })}${field("Precio al público", b + ".precioPublico", p.precioPublico, { money: 1, hint: "tachado" })}</div>`}
+      <p class="ew-hint">Sin ${RV ? "precio de revendedor" : "precio mayorista"}, en la página dice "Precio a consultar".</p>
       ${field("Subtítulo", b + ".subtitulo", p.subtitulo, { hint: "opcional", ph: "Ej: Budín de Malbec" })}
       ${field("Ingredientes", b + ".ingredientes", p.ingredientes, { type: "textarea", hint: "se ve debajo del nombre · sin cantidades", ph: "Harina, huevos, manteca, azúcar…" })}
       ${field("Descripción", b + ".descripcion", p.descripcion, { type: "textarea", hint: "opcional" })}
@@ -1252,7 +1371,7 @@ function subProdMay(p){
       ${sw("Nuevo", 'Muestra el cartel "Nuevo"', b + ".nuevo", p.nuevo)}
       ${sw("Agotado", "Se ve en la lista, pero no se puede pedir", b + ".agotado", p.agotado, { danger: 1 })}
     </div>
-    ${actTiles("may", "prod", i, j, n, true)}
+    ${actTiles(rt, "prod", i, j, n, true)}
     <p class="ew-idline">Código: <b>${esc(p.id)}</b></p>`;
 }
 function subCat(c){
@@ -1278,7 +1397,7 @@ function subCat(c){
     <p class="ew-idline">${c.productos.length} producto${c.productos.length === 1 ? "" : "s"}${c.productos.length ? "" : " · una sección vacía no se muestra"}</p>`;
 }
 function subCatMay(c){
-  const i = sub.i, b = `m:categorias.${i}`;
+  const RV = sub.root === "rev", i = sub.i, b = `${RV ? "r" : "m"}:categorias.${i}`;
   const icons = [["", "Automático"], ...Object.entries(window.ICONOS_M || {}).map(([k, v]) => [k, v.nombre])];
   return `<div class="ew-card">
       ${field("Título de la hoja", b + ".titulo", c.titulo)}
@@ -1288,9 +1407,10 @@ function subCatMay(c){
     </div>
     <div class="ew-card">
       <p class="section-title"><span class="badge-ic">${IC("sparkles")}</span>Ícono de la sección</p>
-      <div class="ew-icpick">${icons.map(([k, t]) => `<button type="button" data-act="mIcon" data-i="${i}" data-ic="${k}" class="${(window.ICONOS_M && ICONOS_M[c.icono] ? c.icono : "") === k ? "on" : ""}">${k ? icSvg(k) : '<span class="auto">A</span>'}<small>${esc(t)}</small></button>`).join("")}</div>
+      <div class="ew-icpick">${icons.map(([k, t]) => `<button type="button" data-act="mIcon" data-root="${RV ? "rev" : "may"}" data-i="${i}" data-ic="${k}" class="${(window.ICONOS_M && ICONOS_M[c.icono] ? c.icono : "") === k ? "on" : ""}">${k ? icSvg(k) : '<span class="auto">A</span>'}<small>${esc(t)}</small></button>`).join("")}</div>
     </div>
-    ${actTiles("may", "cat", i, null, mayo.categorias.length, false)}`;
+    ${RV ? `<div class="ew-card">${field("Primera columna", b + ".encabezado", c.encabezado, { hint: "en la imagen", ph: "Producto" })}</div>` : ""}
+    ${actTiles(RV ? "rev" : "may", "cat", i, null, rootObj(RV ? "rev" : "may").categorias.length, false)}`;
 }
 function subRes(){
   const n = data.resenas.length;
@@ -1367,7 +1487,7 @@ function go(page){
 function backFromPrev(){ $("#pPrev").classList.add("off-right"); (sub ? $("#pSub") : $("#pMain")).classList.remove("behind"); }
 
 /* ===== Datos: leer y escribir por ruta ===== */
-function getRef(path){ let o = data; if (path.startsWith("m:")){ o = mayo; path = path.slice(2); } const ks = path.split("."); for (let i = 0; i < ks.length - 1; i++){ const k = isNaN(ks[i]) ? ks[i] : +ks[i]; if (o[k] == null) o[k] = {}; o = o[k]; } return [o, ks[ks.length - 1]]; }
+function getRef(path){ let o = data; if (path.startsWith("m:")){ o = mayo; path = path.slice(2); } else if (path.startsWith("r:")){ o = revObj(); path = path.slice(2); } const ks = path.split("."); for (let i = 0; i < ks.length - 1; i++){ const k = isNaN(ks[i]) ? ks[i] : +ks[i]; if (o[k] == null) o[k] = {}; o = o[k]; } return [o, ks[ks.length - 1]]; }
 function setPath(path, value){ const [o, k] = getRef(path); if (value === "" || value === false || value === null || value === undefined){ delete o[k]; } else o[k] = value; }
 function getPath(path){ const [o, k] = getRef(path); return o[k]; }
 
@@ -1377,15 +1497,17 @@ document.addEventListener("input", e => {
   if (el.id === "search"){ search = el.value; renderSecsOnly(); return; }
   if (el.id === "mPct"){ store.set("kobuWebPct", +el.value || 20); return; }
   if (el.dataset.mfield){ mayo[el.dataset.mfield] = el.value; commit({ typing: true }); return; }
+  if (el.dataset.rfield){ revObj()[el.dataset.rfield] = el.value; commit({ typing: true }); return; }
+  if (el.id === "rPct"){ store.set("kobuWebPctRev", +el.value || 20); return; }
   if (el.dataset.lines){ const [o, k] = getRef(el.dataset.lines); o[k] = el.value.split("\n").map(s => s.trim()).filter(Boolean); commit({ typing: true }); return; }
   const path = el.dataset.path; if (!path) return;
-  const isM = path.startsWith("m:");
+  const isM = path.startsWith("m:") || path.startsWith("r:");
   let v = el.value;
   if (el.type === "number"){
     if (isM && /\.(precio|precioPublico)$/.test(path)){
       v = el.value === "" ? "" : Math.max(0, Math.round(+el.value));
       setPath(path, v === 0 ? "" : v);
-      if (path.endsWith(".precio")) mayo.actualizado = hoy();
+      if (path.endsWith(".precio")){ if (path.startsWith("r:")) revObj().actualizado = hoy(); else mayo.actualizado = hoy(); }
       const bp = path.replace(/\.(precio|precioPublico)$/, ""), o = getPath(bp) || {}, pc = document.querySelector(`[data-pct="${CSS.escape(bp)}"]`); if (pc) pc.textContent = pctTxt(+o.precioPublico, +o.precio);
       commit({ typing: true }); return;
     }
@@ -1405,7 +1527,7 @@ document.addEventListener("click", e => {
   const t = e.target;
   // Pestañas
   const tile = t.closest(".home-tile[data-tab]");
-  if (tile){ if (tab !== tile.dataset.tab){ tab = tile.dataset.tab; search = ""; renderPane(); $("#mainScroll").scrollTop = 0; const ic = tile.querySelector(".home-tile-icon"); ic.style.animation = "homeTileBounce .3s ease"; ic.addEventListener("animationend", () => { ic.style.animation = ""; }, { once: true }); if (tab === "may") setPvPage("mayoristas"); else if (tab === "menu" && pvPage === "mayoristas") setPvPage("menu"); } return; }
+  if (tile){ if (tab !== tile.dataset.tab){ tab = tile.dataset.tab; search = ""; renderPane(); $("#mainScroll").scrollTop = 0; const ic = tile.querySelector(".home-tile-icon"); ic.style.animation = "homeTileBounce .3s ease"; ic.addEventListener("animationend", () => { ic.style.animation = ""; }, { once: true }); if (tab === "may") setPvPage("mayoristas"); else if (tab === "rev") setPvPage("revendedores"); else if (tab === "menu" && (pvPage === "mayoristas" || pvPage === "revendedores")) setPvPage("menu"); } return; }
   // Abrir / cerrar sección
   const tg = t.closest("[data-toggle]");
   if (tg){ const k = tg.dataset.toggle, sec = tg.closest(".ew-sec"); if (openSecs.has(k)) openSecs.delete(k); else openSecs.add(k); sec.classList.toggle("open", openSecs.has(k)); return; }
@@ -1435,7 +1557,7 @@ document.addEventListener("click", e => {
   accion(btn);
 });
 function segTamanos(sg, v){
-  const M_ = sg.dataset.root === "may", cat = (M_ ? mayo : data).categorias[+sg.dataset.i], prod = cat.productos[+sg.dataset.j];
+  const M_ = mayLike(sg.dataset.root), cat = rootObj(sg.dataset.root).categorias[+sg.dataset.i], prod = cat.productos[+sg.dataset.j];
   if (M_){
     if (v === "tam" && !(prod.variantes && prod.variantes.length)){ prod.variantes = [{ id: "unidad", nombre: "Cada unidad", precio: prod.precio ?? "", precioPublico: prod.precioPublico ?? "" }]; delete prod.precio; delete prod.precioPublico; }
     if (v === "unico" && prod.variantes){ const v0 = prod.variantes[0] || {}; prod.precio = v0.precio ?? ""; prod.precioPublico = v0.precioPublico ?? ""; delete prod.variantes; }
@@ -1459,7 +1581,7 @@ function uniqueVarId(p, b){ const s = new Set((p.variantes || []).map(v => v.id)
 function accion(t){
   const a = t.dataset.act, d = t.dataset;
   const i = d.i !== undefined && d.i !== "" ? +d.i : null, j = d.j !== undefined && d.j !== "" ? +d.j : null;
-  const M_ = d.root === "may", ROOT = M_ ? mayo : data, cat = i !== null && ROOT.categorias ? ROOT.categorias[i] : null, prod = cat && j !== null ? cat.productos[j] : null;
+  const M_ = mayLike(d.root), ROOT = rootObj(d.root), cat = i !== null && ROOT.categorias ? ROOT.categorias[i] : null, prod = cat && j !== null ? cat.productos[j] : null;
   const move = (arr, from, to) => { if (to < 0 || to >= arr.length) return false; const [x] = arr.splice(from, 1); arr.splice(to, 0, x); return true; };
   switch (a){
     case "up": case "down": {
@@ -1490,7 +1612,23 @@ function accion(t){
     case "lDescPdf": LISTA.descargar("pdf", t.querySelector("span:last-child"), "menu"); return;
     case "mDescPdf": LISTA.descargar("pdf", t.querySelector("span:last-child")); return;
     case "mHoy": { mayo.actualizado = hoy(); toast("Listo: fecha de hoy"); break; }
-    case "mIcon": { const c = mayo.categorias[i]; if (d.ic) c.icono = d.ic; else delete c.icono; break; }
+    case "rHoy": { revObj().actualizado = hoy(); toast("Listo: fecha de hoy"); break; }
+    case "rDescPng": LISTA.descargar("png", t.querySelector("span:last-child"), "rev"); return;
+    case "rDescPdf": LISTA.descargar("pdf", t.querySelector("span:last-child"), "rev"); return;
+    case "rSync": {
+      let n = 0; const menu = prodMap(data);
+      revObj().categorias.forEach(c => c.productos.forEach(p => { const q = menu[p.id]; if (!q) return;
+        if (p.variantes && p.variantes.length) p.variantes.forEach(v => { const qv = (q.variantes || []).find(x => x.id === v.id); if (qv && +qv.precio > 0 && +v.precioPublico !== +qv.precio){ v.precioPublico = +qv.precio; n++; } });
+        else if (!q.variantes && +q.precio > 0 && +p.precioPublico !== +q.precio){ p.precioPublico = +q.precio; n++; } }));
+      toast(n ? `Listo: ${n} precio${n === 1 ? "" : "s"} al público traído${n === 1 ? "" : "s"} del menú.` : "Los precios al público ya coinciden con el menú."); if (!n) return; break; }
+    case "rPct": {
+      const pc = Math.min(90, Math.max(1, +(($("#rPct") || {}).value) || 0)); if (!pc){ toast("Poné un porcentaje"); return; }
+      const todos = d.mode === "todos";
+      if (todos && !confirmar(t, "¿Reemplazar todos los precios de revendedor?")) return;
+      let n = 0; rFilas().forEach(x => { if (!numP(x.precioPublico)) return; if (!todos && numP(x.precio)) return; x.precio = Math.max(100, Math.round(x.precioPublico * (1 - pc / 100) / 100) * 100); n++; });
+      if (!n){ toast("No había precios para completar (hace falta el precio al público)."); return; }
+      revObj().actualizado = hoy(); toast(`Listo: ${n} precio${n === 1 ? "" : "s"} con ${pc} % menos que el público.`); break; }
+    case "mIcon": { const c = rootObj(d.root === "rev" ? "rev" : "may").categorias[i]; if (d.ic) c.icono = d.ic; else delete c.icono; break; }
     case "mSync": {
       let n = 0; const menu = prodMap(data);
       mayo.categorias.forEach(c => c.productos.forEach(p => { const q = menu[p.id]; if (!q) return;
@@ -1536,7 +1674,7 @@ async function volverA(btn){
 const files = {}; let pvTimer = null;
 async function pagina(which){
   if (files[which] !== undefined) return files[which];
-  const ruta = which === "negocios" ? "negocios.html" : which === "mayoristas" ? "mayoristas/index.html" : "index.html";
+  const ruta = which === "negocios" ? "negocios.html" : which === "mayoristas" ? "mayoristas/index.html" : which === "revendedores" ? "revendedores/index.html" : "index.html";
   try { const r = await fetch(WEB + ruta, { cache: "no-store" }); files[which] = r.ok ? await r.text() : ""; } catch (e) { files[which] = ""; }
   return files[which];
 }
@@ -1547,7 +1685,7 @@ async function buildDoc(which){
   let html = await pagina(which);
   if (!html) return "<p style='font-family:sans-serif;padding:20px;color:#86635D'>No se pudo abrir la página para la vista previa. Revisá la conexión.</p>";
   const d = webDatosTxt().replace(/<\/script/gi, "<\\/script").replace(RX_COMENT, "<\\!--"), m = webMayoTxt().replace(/<\/script/gi, "<\\/script").replace(RX_COMENT, "<\\!--");
-  const baseHref = WEB + (which === "mayoristas" ? "mayoristas/" : "");
+  const baseHref = WEB + (which === "mayoristas" ? "mayoristas/" : which === "revendedores" ? "revendedores/" : "");
   html = html.replace(/<script src="(\.\.\/)?datos\.js"><\/script>/, () => `<script>${d}<\/script>`);
   html = html.replace(/<script src="(\.\.\/)?mayorista\.js"><\/script>/, () => `<script>${m}<\/script>`);
   html = html.replace(/<head>/i, () => `<head>\n<base href="${esc(baseHref)}">`);
@@ -1562,7 +1700,7 @@ function pvFrames(){
   if (!$("#pPrev").classList.contains("off-right")) out.push($("#pPrev iframe"));
   return out;
 }
-const pvY = { menu: 0, negocios: 0, mayoristas: 0 }; let pvFocus = null;
+const pvY = { menu: 0, negocios: 0, mayoristas: 0, revendedores: 0 }; let pvFocus = null;
 function refreshPreview(now){
   clearTimeout(pvTimer);
   pvTimer = setTimeout(async () => { const fs = pvFrames(); if (!fs.length || !data) return; const doc = await buildDoc(pvPage); fs.forEach(f => { f.dataset.page = pvPage; f.srcdoc = doc; }); }, now ? 0 : 500);
@@ -1581,7 +1719,7 @@ addEventListener("message", e => {
   if (m.kobu === "ready") pvAfterLoad(f);
 });
 function focusPreview(pid, which){ pvFocus = { pid, which }; if (pvPage !== which) return; pvFrames().forEach(f => { try { f.contentWindow.postMessage({ kobu: "focus", pid }, "*"); } catch (e) {} }); }
-function setPvPage(p){ pvPage = p; $$('[data-seg="page"]').forEach(s => { s.outerHTML = seg("page", [["menu", "Menú"], ["negocios", "Negocios"], ["mayoristas", "Mayorista"]], p, 'data-seg="page"'); }); refreshPreview(true); }
+function setPvPage(p){ pvPage = p; $$('[data-seg="page"]').forEach(s => { s.outerHTML = seg("page", PV_PAGES, p, 'data-seg="page"'); }); refreshPreview(true); }
 function setPvSize(w){ pvWide = w; $$('[data-seg="size"]').forEach(s => { s.outerHTML = seg("size", [["phone", "Celular"], ["wide", "Compu"]], w ? "wide" : "phone", 'data-seg="size" style="flex:0 0 200px"'); }); $$(".ew-prev-wrap").forEach(x => { x.classList.toggle("wide", w); if (w) x.style.setProperty("--z", Math.min(1, x.clientWidth / 1280)); }); }
 addEventListener("resize", () => { if (pvWide) setPvSize(true); });
 
@@ -1605,7 +1743,7 @@ function openPublish(){
 document.addEventListener("click", e => { const b = e.target.closest('[data-seg="autor"] button'); if (!b) return; const sg = b.parentElement, v = b.dataset.v; store.set(LS_AUTOR, v); sg.outerHTML = seg("autor", [["Danila", "Danila"], ["Jam", "Jam"]], v, 'data-seg="autor" style="flex:0 0 180px"'); });
 async function pngLista(kind){
   try {
-    if (kind === "menu" ? !LISTA.hayMenu() : !(mayo.categorias || []).some(c => (c.productos || []).length)) return null;
+    if (kind === "menu" ? !LISTA.hayMenu() : kind === "rev" ? !LISTA.hayRev() : !(mayo.categorias || []).some(c => (c.productos || []).length)) return null;
     const r = await Promise.race([LISTA.render(2, kind), new Promise((_, no) => setTimeout(() => no(new Error("tiempo")), 12000))]);
     const blob = await new Promise(ok => r.cv.toBlob(ok, "image/png")); if (!blob) return null;
     const buf = new Uint8Array(await blob.arrayBuffer()); let s = ""; for (let k = 0; k < buf.length; k += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(k, k + 0x8000));
@@ -1615,7 +1753,7 @@ async function pngLista(kind){
 function resumen(){
   const L = cambios().filter(c => c.t).map(c => c.t);
   const s = L.slice(0, 4).join(" · ") + (L.length > 4 ? ` y ${L.length - 4} más` : "");
-  return s || (datosDirty() && mayoDirty() ? "Cambios en el menú y la lista mayorista" : mayoDirty() ? "Cambios en la lista mayorista" : "Cambios en el menú");
+  return s || (datosDirty() && mayoDirty() ? "Cambios en el menú y la lista mayorista" : mayoDirty() ? (revDirty() ? "Cambios en la lista de revendedores" : "Cambios en la lista mayorista") : "Cambios en el menú");
 }
 async function publicar(forzar){
   saveDraftNow();
@@ -1625,10 +1763,11 @@ async function publicar(forzar){
   if (forzar && forzar.actual){ body.base.datos = forzar.actual.datos || base.datos; body.base.mayorista = forzar.actual.mayorista || base.mayorista; }
   const dD = datosDirty(), dM = mayoDirty();
   if (dD) body.datos = data;
-  if (dM){ body.mayorista = limpiarMayo(mayo); const png = await pngLista(); if (png) body.png = png; }
+  if (dM){ body.mayorista = limpiarMayo(mayo); if (JSON.stringify(limpiarMayo(Object.assign({}, mayo, { revendedor: null }))) !== JSON.stringify(limpiarMayo(Object.assign({}, pub.mayo, { revendedor: null })))){ const png = await pngLista(); if (png) body.png = png; } }
+  if (dM && revDirty()){ const pr = await pngLista("rev"); if (pr && pr.length < 3500000 && (pr.length + (body.png ? body.png.length : 0)) < 5500000) body.pngRev = pr; }
   // La lista de precios (minorista) se rearma en cada publicación: el bot la manda con /listaprecios.
   // Si la imagen saliera muy pesada no se manda (así nunca frena la publicación).
-  { const pm = await pngLista("menu"); if (pm && pm.length < 3500000 && (pm.length + (body.png ? body.png.length : 0)) < 5500000) body.pngMenu = pm; }
+  { const pm = await pngLista("menu"); if (pm && pm.length < 3500000 && (pm.length + (body.png ? body.png.length : 0) + (body.pngRev ? body.pngRev.length : 0)) < 5500000) body.pngMenu = pm; }
   let r;
   try { r = await api("webPublicar", { body }); } catch (e){ r = { error: e.message }; }
   delete $("#ov").dataset.busy;

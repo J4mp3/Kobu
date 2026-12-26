@@ -508,6 +508,33 @@
   .no-daterow .input{ background:var(--k-card); }
   .no-item-row{ display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:0.5px solid var(--k-card2); }
   .no-item-row:last-child{ border-bottom:none; }
+  /* Con muchos productos la lista se desplaza sola y se ve el último que se agregó (26/12/2026). */
+  #no-items{ max-height:min(38vh, 280px); overflow-y:auto; overscroll-behavior-y:contain; }
+  /* Buscador al agregar un producto al pedido (26/12/2026) */
+  .ps-wrap{ position:relative; flex:1; min-width:0; }
+  .ps-wrap .input{ width:100%; padding-left:32px; }
+  .ps-ic{ position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--k-muted); display:flex; pointer-events:none; }
+  .ps-list{ margin-top:6px; border:0.5px solid var(--k-border); border-radius:10px; overflow-y:auto; max-height:min(30vh, 220px); background:var(--k-card); overscroll-behavior-y:contain; }
+  .ps-list:empty{ display:none; }
+  .ps-opt{ display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; text-align:left; background:none; border:0; border-bottom:0.5px solid var(--k-card2); padding:9px 12px; font:inherit; font-size:calc(13px + var(--kobu-font-boost, 0px)); color:var(--k-text); cursor:pointer; }
+  .ps-opt:last-child{ border-bottom:0; }
+  .ps-opt.on{ background:var(--k-card2); font-weight:600; }
+  .ps-opt span{ min-width:0; overflow-wrap:anywhere; }
+  .ps-opt small{ color:var(--k-accent); font-size:calc(11.5px + var(--kobu-font-boost, 0px)); white-space:nowrap; }
+  .ps-none{ padding:9px 12px; font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-muted); margin:0; }
+  /* Tanda mixta al registrar una horneada (26/12/2026) */
+  .mx-toggle{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-text); }
+  .mx-rows{ display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+  .mx-row{ display:flex; gap:6px; align-items:center; }
+  .mx-row .nm{ flex:1; min-width:0; font-size:calc(12.5px + var(--kobu-font-boost, 0px)); font-weight:600; color:var(--k-text); background:var(--k-card2); border-radius:9px; padding:8px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mx-row select{ flex:1; min-width:0; }
+  .mx-n{ display:flex; flex-direction:column; align-items:center; gap:1px; flex:0 0 auto; }
+  .mx-n input{ width:46px; text-align:center; padding:7px 4px; }
+  .mx-n small{ font-size:calc(10px + var(--kobu-font-boost, 0px)); color:var(--k-muted); }
+  .mx-x{ flex:0 0 auto; border:0; background:none; color:var(--k-muted); width:28px; height:32px; display:grid; place-items:center; cursor:pointer; }
+  .mx-add{ align-self:flex-start; border:0; background:none; padding:2px 0; font:inherit; font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-accent); cursor:pointer; }
+  .mx-sum{ font-size:calc(11px + var(--kobu-font-boost, 0px)); color:var(--k-muted); margin:6px 0 0; line-height:1.4; }
+  .mx-sum.off{ color:var(--k-warning); }
   .no-item-name{ flex:1; min-width:0; font-size:calc(12.5px + var(--kobu-font-boost, 0px)); color:var(--k-text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .no-qty-val{ font-size:calc(12.5px + var(--kobu-font-boost, 0px)); color:var(--k-text); min-width:16px; text-align:center; font-weight:600; }
   .no-remove{ color:var(--k-muted); cursor:pointer; font-size:15px; padding:0 2px; flex-shrink:0; display:flex; align-items:center; }
@@ -537,6 +564,20 @@
   .step-row{ transition:opacity .15s; }
   .step-row textarea.input{ field-sizing:content; }
   .add-pair{ display:flex; gap:8px; }
+  /* Barra flotante para sumar pasos y títulos en recetas largas (26/12/2026) */
+  .step-fab{ position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:30; display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; max-width:calc(100% - 24px); }
+  .step-fab > *{ pointer-events:auto; }
+  .step-fab .sf-cap{ font-size:calc(11px + var(--kobu-font-boost, 0px)); color:var(--k-muted); background:var(--k-card); border:1px solid var(--k-border); border-radius:999px; padding:3px 10px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .step-fab .sf-pill{ display:flex; background:var(--k-accent); border-radius:999px; box-shadow:0 8px 22px rgba(0,0,0,.28); overflow:hidden; }
+  .step-fab .sf-pill button{ border:0; background:none; color:var(--k-bg); font:inherit; font-weight:600; font-size:calc(15px + var(--kobu-font-boost, 0px)); padding:12px 20px; display:flex; align-items:center; gap:6px; cursor:pointer; }
+  .step-fab .sf-pill button + button{ border-left:1px solid color-mix(in srgb, var(--k-bg) 40%, transparent); }
+  .step-fab .sf-pill button:active{ background:color-mix(in srgb, var(--k-bg) 15%, transparent); }
+  #screen-form.form-pasos{ padding-bottom:120px; }
+  /* Buscador de Stock y Utensilios */
+  .stock-search{ margin:0; }
+  .stock-search-info{ font-size:calc(11.5px + var(--kobu-font-boost, 0px)); color:var(--k-muted); margin:-4px 2px 0; }
+  .stock-search-info button{ border:0; background:none; padding:0; color:var(--k-accent); font:inherit; font-weight:600; text-decoration:underline; cursor:pointer; }
+  .ut-searching .ut-drag{ visibility:hidden; }
   .no-mode{ display:flex; gap:6px; margin-top:8px; margin-bottom:0; }
   .no-mode .mediaTab{ padding:7px 0; }
   .pill-tabs.three .pill-thumb{ width:calc(33.333% - 2.67px); }
@@ -1041,6 +1082,24 @@
   .modal-overlay{ position:absolute; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:80; padding:24px; }
   .modal-overlay.active{ display:flex; }
   #confirmModal{ z-index:95; }
+  /* Registro de horneadas (Ajustes, 26/12/2026) */
+  #horneadaDelModal, #mermaDelModal{ z-index:92; }
+  .hn-box{ max-width:420px; width:calc(100% - 24px); }
+  .hn-intro{ font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-muted); margin:0; text-align:center; }
+  .hn-list{ display:flex; flex-direction:column; gap:8px; max-height:60vh; overflow:auto; margin-top:2px; }
+  .hn-day{ font-size:calc(11px + var(--kobu-font-boost, 0px)); font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--k-muted); margin:6px 2px 0; }
+  .hn-row{ display:flex; gap:10px; align-items:center; background:var(--k-card2); border-radius:12px; padding:10px 10px 9px 12px; }
+  .hn-row .i{ flex:1; min-width:0; }
+  .hn-row .t{ font-weight:600; font-size:calc(13.5px + var(--kobu-font-boost, 0px)); margin:0; color:var(--k-text); overflow-wrap:anywhere; }
+  .hn-row .s{ font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-muted); margin:2px 0 0; }
+  .hn-row .c{ font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-text); margin:2px 0 0; }
+  .hn-chip{ display:inline-block; font-size:calc(10px + var(--kobu-font-boost, 0px)); font-weight:700; padding:2px 7px 1px; border-radius:999px; background:var(--k-card); color:var(--k-muted); border:1px solid var(--k-border); margin-left:6px; vertical-align:1px; }
+  .hn-del{ flex:0 0 auto; border:0; background:none; color:var(--k-danger); width:38px; height:38px; border-radius:10px; display:grid; place-items:center; cursor:pointer; }
+  .hn-empty{ font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-muted); margin:8px 2px; text-align:center; }
+  .hd-head{ font-size:calc(13px + var(--kobu-font-boost, 0px)); margin:0; text-align:center; overflow-wrap:anywhere; }
+  .hd-p{ font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-muted); margin:4px 0 0; overflow-wrap:anywhere; }
+  .hd-p:empty{ display:none; }
+  .btn.hd-ok{ background:var(--k-danger); color:var(--k-bg); }
   #pinModal{ z-index:96; }
   #addClientModal{ z-index:90; }
   #bakeModal{ z-index:92; }
@@ -1460,6 +1519,13 @@
           <label style="font-size:calc(11.5px + var(--kobu-font-boost, 0px));color:var(--k-text);margin:0;" id="bakeModalSalLbl">¿Qué salió de cada tanda?</label>
           <div class="bk-sals" id="bakeModalSals"></div>
         </div>
+        <div id="bakeMixWrap" style="display:none;">
+          <div class="mx-toggle"><span>Tanda mixta (varios sabores)</span><div class="switch" id="bakeMixSwitch" onclick="toggleBakeMix()"><div class="knob-sw"></div></div></div>
+          <div id="bakeMixBody" style="display:none;">
+            <div class="mx-rows" id="bakeMixRows"></div>
+            <p class="mx-sum" id="bakeMixSum"></p>
+          </div>
+        </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
           <label id="bakeModalInputLabel" style="font-size:calc(11.5px + var(--kobu-font-boost, 0px));color:var(--k-text);margin:0;">Tandas que querés hacer</label>
           <input class="input" id="bakeModalInput" type="number" min="0" step="any" oninput="bakeModalCheckStock()" style="width:64px;text-align:center;border:none;border-bottom:1px solid var(--k-border);border-radius:0;background:none;padding:2px 4px;">
@@ -1623,7 +1689,7 @@
         <p class="shop-receipt-title" id="rsc-name" style="margin:6px 0 0;"></p>
       </div>
       <div class="sc-headbody">
-      <div class="field"><label>Cantidad disponible</label><input class="input" id="rsc-qty" type="number" step="any" min="0" placeholder="0"></div>
+      <div class="field"><label id="rsc-qtylabel">Cantidad disponible</label><input class="input" id="rsc-qty" type="number" step="any" min="0" placeholder="0"></div>
       <div class="field" id="rsc-xlrow" style="display:none;"><label id="rsc-xllabel">XL disponibles</label><input class="input" id="rsc-xl" type="number" step="any" min="0" placeholder="0"></div>
       <p style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:0;">Esto solo corrige el número guardado — no genera ni modifica gastos ni afecta la economía de la receta.</p>
       <div class="btn-row">
@@ -1763,6 +1829,45 @@
       <div class="btn-row">
         <button class="btn btn-ghost" onclick="closeMermaModal()">Cancelar</button>
         <button class="btn btn-primary" onclick="saveMerma()">Anotar</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="horneadasModal">
+    <div class="modal-box hn-box">
+      <p class="modal-msg" style="font-weight:600;margin:0;">Horneadas</p>
+      <p class="hn-intro">Eliminar una devuelve sus ingredientes al stock y saca lo que sumó a los productos.</p>
+      <div class="hn-list" id="hn-list"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeHorneadas()">Cerrar</button>
+    </div>
+  </div>
+  <div class="modal-overlay" id="horneadaDelModal">
+    <div class="modal-box hn-box">
+      <p class="modal-msg" style="font-weight:600;margin:0;">¿Eliminar esta horneada?</p>
+      <p class="hd-head"><b id="hd-name"></b><br><span id="hd-txt"></span></p>
+      <p class="hd-p" id="hd-ings"></p>
+      <p class="hd-p" id="hd-prod"></p>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="closeHorneadaDel()">Cancelar</button>
+        <button class="btn hd-ok" onclick="confirmHorneadaDel()">Eliminar</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="mermasRegModal">
+    <div class="modal-box hn-box">
+      <p class="modal-msg" style="font-weight:600;margin:0;">Mermas</p>
+      <p class="hn-intro">Deshacer una devuelve las porciones al stock y la saca de Reportes.</p>
+      <div class="hn-list" id="mr-list"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeMermasReg()">Cerrar</button>
+    </div>
+  </div>
+  <div class="modal-overlay" id="mermaDelModal">
+    <div class="modal-box hn-box">
+      <p class="modal-msg" style="font-weight:600;margin:0;">¿Deshacer esta merma?</p>
+      <p class="hd-head"><b id="md-name"></b><br><span id="md-txt"></span></p>
+      <p class="hd-p" id="md-msg"></p>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="closeMermaDel()">Cancelar</button>
+        <button class="btn hd-ok" onclick="confirmMermaDel()">Deshacer</button>
       </div>
     </div>
   </div>
@@ -2517,6 +2622,7 @@
         <div class="add-pair"><button type="button" class="btn btn-ghost" onclick="addStepRow()"><span class="icon-slot" data-icon="plus" style="vertical-align:-2px;"></span> Paso</button><button type="button" class="btn btn-ghost" onclick="addMainStepTitle()"><span class="icon-slot" data-icon="plus" style="vertical-align:-2px;"></span> Título</button></div>
       </div>
       <div id="stepsAccordion" style="display:none;flex-direction:column;gap:10px;"></div>
+      <div class="step-fab" id="stepFab"><span class="sf-cap" id="stepFabCap"></span><div class="sf-pill"><button type="button" onmousedown="event.preventDefault()" onclick="stepFabAdd('p')"><span class="icon-slot" data-icon="plus"></span> Paso</button><button type="button" onmousedown="event.preventDefault()" onclick="stepFabAdd('t')"><span class="icon-slot" data-icon="plus"></span> Título</button></div></div>
       <div class="grp-card" id="finalStepsCard" style="display:none;">
         <div class="section-title"><span class="badge-ic"><span class="icon-slot" data-icon="clipboard"></span></span>Montaje final</div>
         <p style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:-4px 0 0;">Pasos para combinar las preparaciones: rellenar, decorar, etc.</p>
@@ -2826,6 +2932,14 @@
         <div class="switch" id="discountStockSwitch" onclick="toggleDiscountStockOnSale()"><div class="knob-sw"></div></div>
       </div>
       <p style="font-size:calc(10px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:2px 0 0;">Desactivalo para cargar ventas o producción pasada (por ejemplo, al registrar una horneada vieja) sin que se descuente del stock actual.</p>
+      <div class="rowline" style="cursor:pointer;" onclick="openHorneadas()">
+        <span class="l">Horneadas<br><span style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);">Registro de lo horneado: ver y eliminar</span></span>
+        <span class="icon-slot" data-icon="chevron-right" style="color:var(--k-muted);"></span>
+      </div>
+      <div class="rowline" style="cursor:pointer;" onclick="openMermasReg()">
+        <span class="l">Mermas<br><span style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);">Registro de lo que no se vendió: ver y deshacer</span></span>
+        <span class="icon-slot" data-icon="chevron-right" style="color:var(--k-muted);"></span>
+      </div>
       <div class="rowline">
         <span class="l">Sumar costo al reponer stock</span>
         <div class="switch" id="addStockExpenseSwitch" onclick="toggleAddStockAsExpense()"><div class="knob-sw"></div></div>
@@ -2925,6 +3039,8 @@
 
   <!-- UTENSILIOS -->
   <div class="screen" id="screen-utensils">
+    <div class="searchbar stock-search"><span class="icon-slot" data-icon="search"></span><input id="utSearchInput" type="search" placeholder="Buscar molde, utensilio o bowl" autocomplete="off" oninput="kobuSoon('utSearch', setUtensilQuery, this.value)"></div>
+    <p class="stock-search-info" id="utSearchInfo" style="display:none;"></p>
     <div class="grp-card">
       <p class="section-title"><span class="badge-ic"><span class="icon-slot" data-icon="loaf-pan"></span></span>Moldes</p>
       <p style="font-size:calc(11px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:-4px 0 0;">Cargá forma y medidas para que Kobu pueda estimar cuánto rinde una receta con cada molde.</p>
@@ -2958,13 +3074,17 @@
         <p class="home-tile-label">Insumos</p>
       </div>
     </div>
+    <div class="searchbar stock-search"><span class="icon-slot" data-icon="search"></span><input id="stockSearchInput" type="search" placeholder="Buscar ingrediente, insumo o subproducto" autocomplete="off" oninput="kobuSoon('stockSearch', setStockQuery, this.value)"></div>
+    <p class="stock-search-info" id="stockSearchInfo" style="display:none;"></p>
     <div class="grp-card" id="ingredientesCard">
       <button type="button" class="ut-add-row" onclick="openIngredientCreateModal()"><span class="icon-slot" data-icon="plus"></span>Añadir ingrediente</button>
       <div id="ingredientPriceList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      <div id="subproductSection" style="display:flex;flex-direction:column;gap:7px;">
       <p class="section-title" style="margin-top:8px;"><span class="badge-ic"><span class="icon-slot" data-icon="flask"></span></span>Subproductos</p>
       <p style="font-size:calc(11px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:-4px 0 0;">Ingredientes que salen de otro (ej. "Jugo de limón" sale de "Limón"). No tienen precio ni stock propio: se calculan del ingrediente base.</p>
       <button type="button" class="ut-add-row" onclick="openSubproductCreateModal()"><span class="icon-slot" data-icon="plus"></span>Añadir subproducto</button>
       <div id="subproductPriceList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
     </div>
     <div class="grp-card" id="insumosCard" style="display:none;">
       <button type="button" class="ut-add-row" onclick="openSupplyCreateModal()"><span class="icon-slot" data-icon="plus"></span>Añadir insumo</button>
@@ -3948,7 +4068,7 @@ function normalizeData(parsed){
   if(!parsed.couponCatalog) parsed.couponCatalog = [];
   [ migrateIngredientLinks, normalizeIngredientStock, migrateClientLinks, migrateShoppingManualItems,
     migrateExpenses, migrateChatSessions, migrateOvens, migrateUtensils, migrateOrderStatus,
-    migrateMoldCalibrations, migrateTheme, migrateQuickSales, migratePriceHistory, migrateWebLinks, migrateBotDismissed, migrateBotProcesadas, migrateMermas, migrateRevIds
+    migrateMoldCalibrations, migrateTheme, migrateQuickSales, migratePriceHistory, migrateWebLinks, migrateBotDismissed, migrateBotProcesadas, migrateMermas, migrateHorneadas, migrateRevIds
   ].forEach(function(fn){
     try{ fn(parsed); }catch(e){ console.error('Migración falló: '+(fn&&fn.name), e); }
   });
@@ -3987,6 +4107,11 @@ function migrateFidDescAntes(d){
 // Mermas (porciones listas que no se vendieron): [{id, recipeId, recipeName, porciones, motivo, costo, precio, ts, origen?}]
 function migrateMermas(d){
   if(!Array.isArray(d.mermas)) d.mermas = [];
+}
+// Registro de horneadas (26/12/2026): [{id 'hn-<ms>-<n>', recipeId, recipeName, ts, origen, txt, costo, mov:[[id del catálogo, cambio]], prod:{s, s2}, ref?}]
+function migrateHorneadas(d){
+  if(!Array.isArray(d.horneadas)){ d.horneadas = []; return; }
+  d.horneadas = d.horneadas.filter(function(e){ return e && typeof e==='object' && typeof e.id==='string' && /^hn-\d{10,16}-\d{1,5}$/.test(e.id); });
 }
 // Revendedores con ID (26/12/2026): cada cliente con la etiqueta Revendedor tiene c.revId ("ABC-234") para entrar a su lista
 // en la web; sin la etiqueta no tiene. Corre al cargar, al bajar de la nube y en cada saveData (revIdsAlDia).
@@ -4591,6 +4716,7 @@ function computeStockPredictions(){
   const lookbackDays = 14;
   const since = new Date(Date.now() - lookbackDays*24*60*60*1000);
   const consumed = {};
+  const subUso = stockUseNew();
   // unitsSold = porciones/unidades vendidas. Las cantidades de la receta son por TANDA
   // (rinde yieldQty), así que se pasa a tandas: antes se contaba una tanda entera por unidad vendida.
   function addConsumption(recipeId, unitsSold){
@@ -4602,6 +4728,7 @@ function computeStockPredictions(){
       if(!ing.priceId) return;
       const q = parseFloat((ing.qty||'').toString().replace(',','.'));
       if(isNaN(q)) return;
+      if(stockUseSub(subUso, ing, q*batches)) return;
       const resolved = resolvePurchaseTarget(ing, q*batches);
       if(!resolved.cat || resolved.qty==null) return;
       consumed[resolved.cat.id] = (consumed[resolved.cat.id]||0) + resolved.qty;
@@ -4625,6 +4752,8 @@ function computeStockPredictions(){
       addConsumption(it.recipeId, unitsOf(it.recipeId, it.qty, recipeSellsByPack(r)));
     });
   });
+  const subPlan = stockUsePlan(subUso, false);
+  Object.keys(subPlan.need).forEach(function(id){ consumed[id] = (consumed[id]||0) + subPlan.need[id]; });
   const results = [];
   DATA.ingredientPrices.forEach(function(p){
     if(!ingStockAlertOn(p)) return;
@@ -5436,7 +5565,8 @@ function switchFormTab(name){
     indicator.style.left = 'calc(var(--ftpad, 0px) + '+inner+' * '+idx+' / '+n+')';
   }
   document.querySelectorAll('.formtab-panel').forEach(function(p){ p.classList.toggle('active', p.dataset.panel===name); });
-  if(name==='pasos') kobuGrowSteps();
+  const sf = document.getElementById('screen-form'); if(sf) sf.classList.toggle('form-pasos', name==='pasos');
+  if(name==='pasos'){ kobuGrowSteps(); renderStepFab(); }
 }
 function applyMediaMode(){
   const mode = state.draft.mediaMode || 'icono';
@@ -6548,7 +6678,42 @@ function kobuGrow(ta){ if(KOBU_FIELD_SIZING || !ta || !ta.offsetParent) return; 
 function kobuGrowSteps(root){ if(KOBU_FIELD_SIZING) return; (root || document).querySelectorAll('.step-row textarea').forEach(kobuGrow); }
 document.addEventListener('input', function(e){ if(e.target && e.target.matches && e.target.matches('.step-row textarea')) kobuGrow(e.target); });
 document.addEventListener('focusin', function(e){ if(e.target && e.target.matches && e.target.matches('.step-row textarea')) kobuGrow(e.target); });
-function noteStepFocus(list, i){ state._stepFocus = { list:list, i:i }; }
+function noteStepFocus(list, i){ state._stepFocus = { list:list, i:i }; renderStepFab(); }
+// Barra flotante "+ Paso | + Título" (26/12/2026): suma debajo del último paso tocado de esa lista, o al final de la
+// lista que se está viendo (pasos de la receta, la primera preparación abierta o el montaje final).
+function stepFabTarget(){
+  const d = state.draft || {}, comps = Array.isArray(d.components) ? d.components : [], f = state._stepFocus;
+  const ok = function(l){ return l==='main' ? !comps.length : l==='final' ? comps.length>1 : (/^c\d+$/.test(l) && !!comps[+l.slice(1)]); };
+  if(f && ok(f.list)) return f.list;
+  if(!comps.length) return 'main';
+  const col = state._stepsCollapsed || {};
+  const i = comps.findIndex(function(c){ return !col[c.id]; });
+  return 'c'+(i>=0 ? i : 0);
+}
+function stepFabArr(l){
+  const d = state.draft || {};
+  return l==='main' ? (d.steps||[]) : l==='final' ? (d.finalSteps||[]) : (((d.components||[])[+l.slice(1)]||{}).steps||[]);
+}
+function renderStepFab(){
+  const cap = document.getElementById('stepFabCap'); if(!cap || !state.draft) return;
+  const l = stepFabTarget(), arr = stepFabArr(l), f = state._stepFocus, d = state.draft;
+  const donde = l==='main' ? 'los pasos' : l==='final' ? 'el montaje final' : (((d.components||[])[+l.slice(1)]||{}).name || 'Preparación '+(+l.slice(1)+1));
+  if(f && f.list===l && f.i>=0 && f.i<arr.length){
+    const t = String(stepPlain(arr[f.i])||'').replace(/^##\s*/, '').trim();
+    cap.textContent = 'Debajo de: '+(t ? (t.length>34 ? t.slice(0,34)+'…' : t) : 'paso '+(f.i+1));
+  } else cap.textContent = 'Al final de '+donde;
+}
+function stepFabAdd(kind){
+  const l = stepFabTarget();
+  if(l==='main'){ if(kind==='t') addMainStepTitle(); else addStepRow(); }
+  else if(l==='final'){ if(kind==='t') addFinalStepTitle(); else addFinalStepRow(); }
+  else {
+    const ci = +l.slice(1), c = (state.draft.components||[])[ci];
+    if(c && state._stepsCollapsed && state._stepsCollapsed[c.id]){ state._stepsCollapsed[c.id] = false; renderStepsAccordion(); }
+    if(kind==='t') addComponentStepTitle(ci); else addComponentStepRow(ci);
+  }
+  renderStepFab();
+}
 function stepInsertIdx(list, arr){
   const f = state._stepFocus;
   return (f && f.list===list && f.i>=0 && f.i<arr.length) ? f.i+1 : arr.length;
@@ -8212,7 +8377,102 @@ function resolvePurchaseTarget(ing, totalQty){
     return { cat:parent, qty: qtyInYieldUnit/avgYield };
   }
   return { cat:cat, qty: convertQty(totalQty, ing.unit, cat.unit) };
+}/* Subproductos que salen del mismo ingrediente (26/12/2026): una naranja da ralladura Y jugo.
+   Al hornear se descuenta solo la fruta que hace falta y lo que sobra (el jugo de la naranja que se ralló, o al revés)
+   queda en el stock del subproducto, que se usa antes de descontar otra. La fruta que hace falta es la mayor de las
+   cuentas de cada subproducto: max((lo que pide − lo que sobró) / rinde). */
+function stockUseNew(){ return { direct:Object.create(null), sub:Object.create(null) }; }
+function subUsable(cat){ return !!(cat && cat.type==='subproducto' && subproductParent(cat) && subproductYieldAvg(cat)>0); }
+// Anota un subproducto (en la unidad de su rinde). false si no es un subproducto que se pueda resolver así.
+function stockUseSub(u, ing, totalQty){
+  const cat = (ing && ing.priceId) ? matchIngredientPrice(ing.priceId) : null;
+  if(!subUsable(cat)) return false;
+  const q = convertQty(totalQty, ing.unit, cat.yieldUnit);
+  if(q==null || !isFinite(q)) return false;
+  u.sub[cat.id] = (u.sub[cat.id]||0) + Math.max(0, q);
+  return true;
 }
+// Anota cualquier renglón vinculado: devuelve el ingrediente del catálogo o null si no se puede calcular.
+function stockUseAdd(u, ing, totalQty){
+  if(stockUseSub(u, ing, totalQty)) return matchIngredientPrice(ing.priceId);
+  const r = resolvePurchaseTarget(ing, totalQty);
+  if(!r.cat || r.qty==null || !isFinite(r.qty)) return null;
+  u.direct[r.cat.id] = (u.direct[r.cat.id]||0) + Math.max(0, r.qty);
+  return r.cat;
+}
+function recipeStockUse(r, scale){
+  const u = stockUseNew();
+  flatRecipeIngredients(r).forEach(function(ing){
+    if(!ing.priceId) return;
+    const q = parseFloat((ing.qty==null ? '' : ing.qty).toString().replace(',','.'));
+    if(isNaN(q) || q<=0) return;
+    stockUseAdd(u, ing, q*scale);
+  });
+  return u;
+}
+// need: {id: cuánto sale de ese ingrediente, en su unidad} (lo directo + la fruta de los subproductos);
+// sub: {id del subproducto: lo que le queda después}. conStock=false: sin contar lo que sobró (listas de compras).
+function stockUsePlan(u, conStock){
+  const need = Object.create(null), sub = Object.create(null), parents = Object.create(null);
+  Object.keys(u.direct).forEach(function(id){ need[id] = (need[id]||0) + u.direct[id]; });
+  Object.keys(u.sub).forEach(function(id){ const sp = matchIngredientPrice(id); if(subUsable(sp)) parents[sp.parentId] = true; });
+  Object.keys(parents).forEach(function(pid){
+    const sibs = DATA.ingredientPrices.filter(function(x){ return x.type==='subproducto' && x.parentId===pid && subproductYieldAvg(x)>0; });
+    const st = function(x){ return conStock ? Math.max(0, Number(x.stock)||0) : 0; };
+    let F = 0;
+    sibs.forEach(function(x){ const n = u.sub[x.id]||0; if(n>0){ const f = (n - st(x))/subproductYieldAvg(x); if(f>F) F = f; } });
+    sibs.forEach(function(x){ sub[x.id] = Math.max(0, st(x) + F*subproductYieldAvg(x) - (u.sub[x.id]||0)); });
+    if(F>0) need[pid] = (need[pid]||0) + F;
+  });
+  return { need:need, sub:sub };
+}
+// Lo que no alcanza: [{cat, need}].
+function stockUseFaltan(plan){
+  return Object.keys(plan.need).map(function(id){ const c = matchIngredientPrice(id); return c ? { cat:c, need:plan.need[id] } : null; })
+    .filter(function(x){ return x && (Number(x.cat.stock)||0) < x.need - 1e-9; });
+}
+// Cuántas veces entera alcanza el stock para la receta (null: no hay nada vinculado para calcular).
+function stockMaxScale(r){
+  const one = recipeStockUse(r, 1);
+  if(!Object.keys(one.direct).length && !Object.keys(one.sub).length) return null;
+  const fits = function(n){ return !stockUseFaltan(stockUsePlan(recipeStockUse(r, n), true)).length; };
+  if(!fits(1)) return 0;
+  let lo = 1, hi = 2;
+  while(hi<=1048576 && fits(hi)){ lo = hi; hi *= 2; }
+  if(hi>1048576) return lo;
+  while(hi-lo>1){ const m = Math.floor((lo+hi)/2); if(fits(m)) lo = m; else hi = m; }
+  return lo;
+}
+// Para el costo de la receta: los subproductos del mismo ingrediente comparten la fruta (ralladura y jugo de la
+// misma naranja cuestan una naranja). {id del ingrediente base: factor (la mayor cuenta / la suma)}.
+function subShareFactors(r){
+  const u = stockUseNew();
+  flatRecipeIngredients(r).forEach(function(ing){
+    const q = parseFloat((ing.qty==null ? '' : ing.qty).toString().replace(',','.'));
+    if(q>0) stockUseSub(u, ing, q);
+  });
+  const per = Object.create(null), out = Object.create(null);
+  Object.keys(u.sub).forEach(function(id){
+    const sp = matchIngredientPrice(id), f = u.sub[id]/subproductYieldAvg(sp);
+    if(!per[sp.parentId]) per[sp.parentId] = { sum:0, max:0 };
+    per[sp.parentId].sum += f;
+    if(f>per[sp.parentId].max) per[sp.parentId].max = f;
+  });
+  Object.keys(per).forEach(function(k){ if(per[k].sum>0) out[k] = per[k].max/per[k].sum; });
+  return out;
+}
+// Listas de compras y pedidos: la fruta de los subproductos anotados en u se suma al mapa {key, name, unit, qty, hasNumeric}.
+function stockPoolToMap(map, u, conStock, conExtra){
+  const plan = stockUsePlan({ direct:Object.create(null), sub:u.sub }, conStock);
+  Object.keys(plan.need).forEach(function(pid){
+    const cat = matchIngredientPrice(pid);
+    if(!cat) return;
+    if(!map[pid]){ map[pid] = { key:pid, name:cat.name, unit:cat.unit, qty:0, hasNumeric:false }; if(conExtra) map[pid].extra = []; }
+    map[pid].qty += plan.need[pid]; map[pid].hasNumeric = true;
+  });
+  return map;
+}
+
 function ingredientGroupOf(ing){
   if(!ing) return 'ingrediente';
   if(!ing.priceId) return ing.kind==='insumo' ? 'insumo' : 'ingrediente';
@@ -8254,6 +8514,7 @@ function computeRecipeCost(r, scale){
     return { groups:[], breakdown:[], total:t, costPerUnit: comboCost(r), yieldQty:scale, yieldUnit:'cajas', energyCost:0 };
   }
   let total = 0;
+  const subFx = subShareFactors(r);
   const groups = recipeComponentsOrFallback(r).map(function(comp){
     const breakdown = (comp.ingredients||[]).map(function(ing){
       const price = costMatchIngredientPrice(ing.priceId);
@@ -8263,7 +8524,7 @@ function computeRecipeCost(r, scale){
       if(price && !pricePending && !isNaN(qty) && price.qty>0){
         const convertedQty = convertQty(qty, ing.unit, price.unit);
         if(convertedQty==null){ convertible = false; }
-        else { lineCost = (convertedQty/price.qty)*price.price; total += lineCost; }
+        else { lineCost = (convertedQty/price.qty)*price.price; if(price.type==='subproducto' && subFx[price.parentId]!=null) lineCost *= subFx[price.parentId]; total += lineCost; }
       }
       return { name:ing.name, qty:scaledQty(ing.qty, scale), unit:ing.unit, lineCost:lineCost, matched:!!price, convertible:convertible, pricePending:pricePending };
     });
@@ -8548,62 +8809,7 @@ function renderSettings(){
       '<span class="nm">'+escapeHtml(o.name)+'</span>'+
       '</div>';
   }).join('') + '<button class="oven-tile-add" onclick="openOvenCreateModal()"><span class="icon-slot" data-icon="plus"></span></button>';
-  const moldWrap = document.getElementById('moldList');
-  const molds = utensilsSorted('molde');
-  if(molds.length===0){
-    moldWrap.innerHTML = '<p style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:0;">todavía no cargaste moldes.</p>';
-  } else {
-    moldWrap.innerHTML = molds.map(function(u){
-      const cap = moldCapacityCm3(u);
-      const dimsLabel = moldDimsLabel(u);
-      const parts = [u.material, dimsLabel, moldShapeLabel(u.moldShape), cap>0?('~'+Math.round(cap)+' ml'):null].filter(Boolean);
-      const sub = parts.join(' · ') + (u.cantidad ? (' ||| x'+u.cantidad) : '');
-      const icon = u.icon || 'loaf-pan';
-      return '<div class="ut-row" data-id="'+u.id+'">'+
-        '<button type="button" class="ut-drag" onpointerdown="utensilDragStart(event,\''+u.id+'\')" title="arrastrar"><span class="icon-slot" data-icon="grip"></span></button>'+
-        '<span class="ut-ic"><span class="icon-slot" data-icon="'+icon+'"></span></span>'+
-        '<div class="ut-info"><p class="nm">'+escapeHtml(u.nombre)+'</p>'+(sub?'<p class="sub">'+escapeHtml(sub)+'</p>':'')+'</div>'+
-        '<button class="iconbtn" onclick="openUtensilEditModal(\''+u.id+'\')"><span class="icon-slot" data-icon="pencil"></span></button>'+
-        '<button class="iconbtn" onclick="removeUtensil(\''+u.id+'\')" style="color:var(--k-danger);"><span class="icon-slot" data-icon="trash"></span></button>'+
-        '</div>';
-    }).join('');
-  }
-  const bowlWrap = document.getElementById('bowlList');
-  if(bowlWrap){
-    const bowls = utensilsSorted('bowl');
-    if(bowls.length===0){
-      bowlWrap.innerHTML = '<p style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:0;">todavía no cargaste bowls.</p>';
-    } else {
-      bowlWrap.innerHTML = bowls.map(function(u){
-        const sub = bowlInfoLabel(u, true) + (u.cantidad ? (' ||| x'+u.cantidad) : '');
-        const icon = u.icon || 'bowl';
-        return '<div class="ut-row" data-id="'+u.id+'">'+
-          '<button type="button" class="ut-drag" onpointerdown="utensilDragStart(event,\''+u.id+'\')" title="arrastrar"><span class="icon-slot" data-icon="grip"></span></button>'+
-          '<span class="ut-ic"><span class="icon-slot" data-icon="'+icon+'"></span></span>'+
-          '<div class="ut-info"><p class="nm">'+escapeHtml(u.nombre)+'</p>'+(sub?'<p class="sub">'+escapeHtml(sub)+'</p>':'')+'</div>'+
-          '<button class="iconbtn" onclick="openUtensilEditModal(\''+u.id+'\')"><span class="icon-slot" data-icon="pencil"></span></button>'+
-          '<button class="iconbtn" onclick="removeUtensil(\''+u.id+'\')" style="color:var(--k-danger);"><span class="icon-slot" data-icon="trash"></span></button>'+
-          '</div>';
-      }).join('');
-    }
-  }
-  const utWrap = document.getElementById('utensilList');
-  const plainUtensils = utensilsSorted('utensilio');
-  if(plainUtensils.length===0){
-    utWrap.innerHTML = '<p style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:0;">todavía no cargaste utensilios.</p>';
-  } else {
-    utWrap.innerHTML = plainUtensils.map(function(u){
-      const sub = [u.material, moldDimsLabel(u)].filter(Boolean).join(' · ') + (u.cantidad ? (' ||| x'+u.cantidad) : '');
-      const icon = u.icon || 'package';
-      return '<div class="ut-row" data-id="'+u.id+'">'+
-        '<button type="button" class="ut-drag" onpointerdown="utensilDragStart(event,\''+u.id+'\')" title="arrastrar"><span class="icon-slot" data-icon="grip"></span></button>'+
-        '<span class="ut-ic"><span class="icon-slot" data-icon="'+icon+'"></span></span>'+
-        '<div class="ut-info"><p class="nm">'+escapeHtml(u.nombre)+'</p>'+(sub?'<p class="sub">'+escapeHtml(sub)+'</p>':'')+'</div>'+
-        '<button class="iconbtn" onclick="openUtensilEditModal(\''+u.id+'\')"><span class="icon-slot" data-icon="pencil"></span></button>'+
-        '<button class="iconbtn" onclick="removeUtensil(\''+u.id+'\')" style="color:var(--k-danger);"><span class="icon-slot" data-icon="trash"></span></button>'+
-        '</div>';
-    }).join('');
-  }
+  renderUtensilLists();
   mountIcons();
   document.getElementById('autoShopSwitch').classList.toggle('on', !!DATA.settings.autoShoppingFromOrders);
   document.getElementById('discountStockSwitch').classList.toggle('on', DATA.settings.discountStockOnSale!==false);
@@ -9764,7 +9970,7 @@ function toggleSyncEnabled(){
   showToast(cur ? 'Sincronización desactivada en este dispositivo' : 'Sincronización activada');
 }
 // Versión de esta copia de la app (para saber si un celular quedó con una vieja): cambiarla en cada entrega.
-var KOBU_APP_VERSION = '55 · 26/12/2026';
+var KOBU_APP_VERSION = '58 · 26/12/2026';
 // ---- Versión de la app y código de los datos (Avanzado → Versión y datos) ----
 var kobuVerNueva = null, kobuVerUlt = 0, kobuVerEstado = '', kobuVerTimer = null;
 // Código corto de los datos (6 letras/números): igual en dos celulares = mismos datos.
@@ -10171,12 +10377,91 @@ function setStockTab(tab){
   const cardS = document.getElementById('insumosCard');
   if(cardI) cardI.style.display = tab==='ingredientes' ? '' : 'none';
   if(cardS) cardS.style.display = tab==='insumos' ? '' : 'none';
+  if(stockQuery) renderIngredientPrices();
   const activeTile = tab==='ingredientes' ? tileI : tileS;
   const icon = activeTile ? activeTile.querySelector('.home-tile-icon') : null;
   if(icon){
     icon.style.animation = 'homeTileBounce .3s ease';
     icon.addEventListener('animationend', function(){ icon.style.animation = ''; }, {once:true});
   }
+}
+// Buscador de Utensilios (26/12/2026): filtra moldes, utensilios y bowls por nombre o material. Con búsqueda no se arrastra.
+var utensilQuery = '';
+function setUtensilQuery(v){ utensilQuery = String(v||'').slice(0, 60); renderUtensilLists(); }
+function utMatch(u){
+  const q = normalizeMatchText(utensilQuery || '');
+  return !q || normalizeMatchText((u && u.nombre || '')+' '+(u && u.material || '')).indexOf(q)!==-1;
+}
+function renderUtensilLists(){
+  const utQ = String(utensilQuery||'').trim(), uq = !!normalizeMatchText(utQ);
+  const scr = document.getElementById('screen-utensils'); if(scr) scr.classList.toggle('ut-searching', uq);
+  const moldWrap = document.getElementById('moldList');
+  const molds = utensilsSorted('molde').filter(utMatch);
+  if(molds.length===0){
+    moldWrap.innerHTML = '<p style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:0;">'+escapeHtml(uq ? 'No hay moldes con "'+utQ+'".' : 'todavía no cargaste moldes.')+'</p>';
+  } else {
+    moldWrap.innerHTML = molds.map(function(u){
+      const cap = moldCapacityCm3(u);
+      const dimsLabel = moldDimsLabel(u);
+      const parts = [u.material, dimsLabel, moldShapeLabel(u.moldShape), cap>0?('~'+Math.round(cap)+' ml'):null].filter(Boolean);
+      const sub = parts.join(' · ') + (u.cantidad ? (' ||| x'+u.cantidad) : '');
+      const icon = u.icon || 'loaf-pan';
+      return '<div class="ut-row" data-id="'+u.id+'">'+
+        '<button type="button" class="ut-drag" onpointerdown="utensilDragStart(event,\''+u.id+'\')" title="arrastrar"><span class="icon-slot" data-icon="grip"></span></button>'+
+        '<span class="ut-ic"><span class="icon-slot" data-icon="'+icon+'"></span></span>'+
+        '<div class="ut-info"><p class="nm">'+escapeHtml(u.nombre)+'</p>'+(sub?'<p class="sub">'+escapeHtml(sub)+'</p>':'')+'</div>'+
+        '<button class="iconbtn" onclick="openUtensilEditModal(\''+u.id+'\')"><span class="icon-slot" data-icon="pencil"></span></button>'+
+        '<button class="iconbtn" onclick="removeUtensil(\''+u.id+'\')" style="color:var(--k-danger);"><span class="icon-slot" data-icon="trash"></span></button>'+
+        '</div>';
+    }).join('');
+  }
+  const bowlWrap = document.getElementById('bowlList');
+  if(bowlWrap){
+    const bowls = utensilsSorted('bowl').filter(utMatch);
+    if(bowls.length===0){
+      bowlWrap.innerHTML = '<p style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:0;">'+escapeHtml(uq ? 'No hay bowls con "'+utQ+'".' : 'todavía no cargaste bowls.')+'</p>';
+    } else {
+      bowlWrap.innerHTML = bowls.map(function(u){
+        const sub = bowlInfoLabel(u, true) + (u.cantidad ? (' ||| x'+u.cantidad) : '');
+        const icon = u.icon || 'bowl';
+        return '<div class="ut-row" data-id="'+u.id+'">'+
+          '<button type="button" class="ut-drag" onpointerdown="utensilDragStart(event,\''+u.id+'\')" title="arrastrar"><span class="icon-slot" data-icon="grip"></span></button>'+
+          '<span class="ut-ic"><span class="icon-slot" data-icon="'+icon+'"></span></span>'+
+          '<div class="ut-info"><p class="nm">'+escapeHtml(u.nombre)+'</p>'+(sub?'<p class="sub">'+escapeHtml(sub)+'</p>':'')+'</div>'+
+          '<button class="iconbtn" onclick="openUtensilEditModal(\''+u.id+'\')"><span class="icon-slot" data-icon="pencil"></span></button>'+
+          '<button class="iconbtn" onclick="removeUtensil(\''+u.id+'\')" style="color:var(--k-danger);"><span class="icon-slot" data-icon="trash"></span></button>'+
+          '</div>';
+      }).join('');
+    }
+  }
+  const utWrap = document.getElementById('utensilList');
+  const plainUtensils = utensilsSorted('utensilio').filter(utMatch);
+  if(plainUtensils.length===0){
+    utWrap.innerHTML = '<p style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:0;">'+escapeHtml(uq ? 'No hay utensilios con "'+utQ+'".' : 'todavía no cargaste utensilios.')+'</p>';
+  } else {
+    utWrap.innerHTML = plainUtensils.map(function(u){
+      const sub = [u.material, moldDimsLabel(u)].filter(Boolean).join(' · ') + (u.cantidad ? (' ||| x'+u.cantidad) : '');
+      const icon = u.icon || 'package';
+      return '<div class="ut-row" data-id="'+u.id+'">'+
+        '<button type="button" class="ut-drag" onpointerdown="utensilDragStart(event,\''+u.id+'\')" title="arrastrar"><span class="icon-slot" data-icon="grip"></span></button>'+
+        '<span class="ut-ic"><span class="icon-slot" data-icon="'+icon+'"></span></span>'+
+        '<div class="ut-info"><p class="nm">'+escapeHtml(u.nombre)+'</p>'+(sub?'<p class="sub">'+escapeHtml(sub)+'</p>':'')+'</div>'+
+        '<button class="iconbtn" onclick="openUtensilEditModal(\''+u.id+'\')"><span class="icon-slot" data-icon="pencil"></span></button>'+
+        '<button class="iconbtn" onclick="removeUtensil(\''+u.id+'\')" style="color:var(--k-danger);"><span class="icon-slot" data-icon="trash"></span></button>'+
+        '</div>';
+    }).join('');
+  }
+  // Con búsqueda, las tarjetas sin coincidencias se esconden.
+  [['moldList', 'molde'], ['utensilList', 'utensilio'], ['bowlList', 'bowl']].forEach(function(x){
+    const el = document.getElementById(x[0]), card = el && el.closest('.grp-card');
+    if(card) card.style.display = (uq && !utensilsSorted(x[1]).filter(utMatch).length) ? 'none' : '';
+  });
+  const info = document.getElementById('utSearchInfo');
+  if(info){
+    if(!uq){ info.style.display = 'none'; info.textContent = ''; }
+    else { const n = utensilsSorted('molde').concat(utensilsSorted('bowl'), utensilsSorted('utensilio')).filter(utMatch).length; info.textContent = n===1 ? '1 resultado' : n ? n+' resultados' : 'No hay moldes, utensilios ni bowls con "'+utQ+'".'; info.style.display = ''; }
+  }
+  mountIcons();
 }
 function renderIngredientsScreen(){
   renderIngredientPrices();
@@ -10292,10 +10577,35 @@ function saveStockAlertModal(){
   closeStockAlertModal();
   seAlertRender();
 }
+// Buscador de Stock (26/12/2026): filtra por nombre o proveedor, sin acentos; avisa si lo buscado está en la otra pestaña.
+var stockQuery = '';
+function stockMatch(p, q){
+  if(!q) return true;
+  return normalizeMatchText((p && p.name || '')+' '+(p && p.provider || '')).indexOf(q)!==-1;
+}
+function setStockQuery(v){ stockQuery = String(v||'').slice(0, 60); renderIngredientPrices(); }
 function renderIngredientPrices(){
-  renderPriceRows('ingredientPriceList', foodIngredientsSorted().filter(function(p){ return p.type!=='subproducto'; }), 'todavía no cargaste ingredientes.', 'list');
-  renderPriceRows('supplyPriceList', suppliesSorted(), 'todavía no cargaste insumos.', 'package');
-  renderSubproductRows();
+  const q = normalizeMatchText(stockQuery || '');
+  const ings = foodIngredientsSorted().filter(function(p){ return p.type!=='subproducto' && stockMatch(p, q); });
+  const sups = suppliesSorted().filter(function(p){ return stockMatch(p, q); });
+  const subs = subproductsSorted().filter(function(p){ return stockMatch(p, q); });
+  const nada = function(t){ return 'No hay '+t+' con "'+(stockQuery||'').trim()+'".'; };
+  renderPriceRows('ingredientPriceList', ings, q ? nada('ingredientes') : 'todavía no cargaste ingredientes.', 'list');
+  renderPriceRows('supplyPriceList', sups, q ? nada('insumos') : 'todavía no cargaste insumos.', 'package');
+  renderSubproductRows(subs, q);
+  const sec = document.getElementById('subproductSection');
+  if(sec) sec.style.display = (q && !subs.length) ? 'none' : 'flex';
+  const info = document.getElementById('stockSearchInfo');
+  if(info){
+    if(!q){ info.style.display = 'none'; info.innerHTML = ''; }
+    else {
+      const enIng = ings.length + subs.length, enSup = sups.length, tab = (typeof stockTab!=='undefined' && stockTab==='insumos') ? 'insumos' : 'ingredientes';
+      const aca = tab==='insumos' ? enSup : enIng, otra = tab==='insumos' ? enIng : enSup;
+      const ir = tab==='insumos' ? 'ingredientes' : 'insumos', irTxt = tab==='insumos' ? 'Ingredientes' : 'Insumos';
+      info.innerHTML = (aca===1 ? '1 resultado' : aca+' resultados') + (otra ? ' · <button type="button" onclick="setStockTab(\''+ir+'\')">'+otra+' en '+irTxt+'</button>' : '');
+      info.style.display = '';
+    }
+  }
   mountIcons();
 }
 function subproductsSorted(){
@@ -10306,19 +10616,21 @@ function subproductParentOptionsHtml(selectedId){
   if(!opts.length) return '<option value="">(no hay ingredientes cargados)</option>';
   return '<option value="">Elegir…</option>'+opts.map(function(p){ return '<option value="'+p.id+'" '+(p.id===selectedId?'selected':'')+'>'+escapeHtml(p.name)+'</option>'; }).join('');
 }
-function renderSubproductRows(){
+function renderSubproductRows(filtrada, q){
   const wrap = document.getElementById('subproductPriceList');
   if(!wrap) return;
-  const list = subproductsSorted();
+  const list = Array.isArray(filtrada) ? filtrada : subproductsSorted();
   if(list.length===0){ wrap.innerHTML = '<p style="font-size:calc(11.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);">todavía no cargaste subproductos.</p>'; return; }
   wrap.innerHTML = list.map(function(p){
     const parent = subproductParent(p);
     const parentName = parent ? parent.name : '(ingrediente base eliminado)';
     const yieldLabel = subproductYieldLabel(p);
-    return '<div class="stock-row" onclick="openStockEditModal(\''+p.id+'\')">'+
+    const st = roundQty(Math.max(0, Number(p.stock)||0));
+    const stHtml = st>0 ? '<div class="sr-stats"><p class="stock" style="color:var(--k-success);">'+escapeHtml(hnQty(st)+' '+(p.yieldUnit||''))+'</p><p class="stock-pkg">sobró</p></div>' : '';
+    return '<div class="stock-row" onclick="handleStockRowClick(\''+p.id+'\')">'+
       '<div class="sr-top">'+
         '<span class="sr-ic"><span class="icon-slot" data-icon="flask"></span></span>'+
-        '<div class="sr-info"><p class="nm">'+escapeHtml(p.name)+'</p><p class="sub">de '+escapeHtml(parentName)+(yieldLabel?' · rinde '+escapeHtml(yieldLabel):'')+'</p></div>'+
+        '<div class="sr-info"><p class="nm">'+escapeHtml(p.name)+'</p><p class="sub">de '+escapeHtml(parentName)+(yieldLabel?' · rinde '+escapeHtml(yieldLabel):'')+'</p></div>'+stHtml+
       '</div>'+
       '</div>';
   }).join('');
@@ -10346,8 +10658,10 @@ function openStockCorrectModal(id){
   const p = DATA.ingredientPrices.find(function(x){ return x.id===id; });
   if(!p) return;
   stockCorrectId = id;
-  scPkgRef = p.qty>0 ? p.qty : 1;
-  document.getElementById('sc-name').textContent = '— '+p.name+' · stock en '+(p.unit||'')+' —';
+  const isSub = p.type==='subproducto';
+  scPkgRef = (!isSub && p.qty>0) ? p.qty : 1;
+  document.getElementById('sc-name').textContent = '— '+p.name+(isSub ? ' · lo que sobró, en '+(p.yieldUnit||'') : ' · stock en '+(p.unit||''))+' —';
+  document.getElementById('sc-pkg-field').style.display = isSub ? 'none' : '';
   const stock = roundQty(p.stock||0);
   document.getElementById('sc-qty').value = fmtQty(stock);
   document.getElementById('sc-pkg').value = fmtQty(roundQty(stock/scPkgRef));
@@ -10483,7 +10797,9 @@ function openStockEditModal(id){
     document.getElementById('se-yield-max').value = p.yieldMax!=null ? p.yieldMax : '';
     document.getElementById('se-unit').innerHTML = unitOptionsHtml(p.yieldUnit);
     const parent = subproductParent(p);
-    stockInfoEl.textContent = parent ? ('Se calcula del stock de "'+parent.name+'".') : 'Elegí de qué ingrediente sale.';
+    const sobra = roundQty(Math.max(0, Number(p.stock)||0));
+    stockInfoEl.textContent = (parent ? ('Se calcula del stock de "'+parent.name+'".') : 'Elegí de qué ingrediente sale.') +
+      (sobra>0 ? ' Sobró '+hnQty(sobra)+' '+(p.yieldUnit||'')+' de lo ya usado: se usa antes de descontar más.' : '');
     stockInfoEl.style.display = '';
     trendEl.style.display = 'none';
   } else {
@@ -11551,20 +11867,9 @@ function orderHasShortfall(o){
 function maxProducibleTandas(r){
   if(!r) return null;
   if(DATA.settings.discountStockOnSale===false) return null;
-  let maxScale = null;
-  flatRecipeIngredients(r).forEach(function(ing){
-    if(!ing.priceId) return;
-    const perUnitQty = parseFloat(ing.qty);
-    if(isNaN(perUnitQty) || perUnitQty<=0) return;
-    const resolved = resolvePurchaseTarget(ing, perUnitQty);
-    if(!resolved.cat || resolved.qty==null || resolved.qty<=0) return;
-    const avail = resolved.cat.stock||0;
-    const possible = avail/resolved.qty;
-    if(maxScale==null || possible<maxScale) maxScale = possible;
-  });
-  if(maxScale==null) return null;
-  return Math.max(0, Math.floor(maxScale + 1e-9));
+  return stockMaxScale(r);
 }
+
 function joinListEs(names){
   if(names.length===0) return '';
   if(names.length===1) return names[0];
@@ -11576,56 +11881,237 @@ function recipeIngredientStockGaps(r, scale){
   // ingrediente(s) (nombre del ingrediente base, ya resuelto si es un subproducto)
   // no tienen stock suficiente, para poder decir "no alcanza el stock de X, Y".
   if(!r || !(scale>0)) return [];
-  const merged = {};
-  flatRecipeIngredients(r).forEach(function(ing){
-    if(!ing.priceId) return;
-    const perUnitQty = parseFloat(ing.qty);
-    if(isNaN(perUnitQty) || perUnitQty<=0) return;
-    const totalQty = perUnitQty * scale;
-    const resolved = resolvePurchaseTarget(ing, totalQty);
-    if(!resolved.cat || resolved.qty==null) return;
-    const avail = resolved.cat.stock||0;
-    if(avail < resolved.qty - 1e-9){
-      const key = resolved.cat.id;
-      if(!merged[key]) merged[key] = { name: resolved.cat.name, need:0, avail: roundQty(avail), unit: resolved.cat.unit };
-      merged[key].need = roundQty(merged[key].need + resolved.qty);
-    }
-  });
-  return Object.keys(merged).map(function(k){
-    const m = merged[k];
-    m.missing = roundQty(Math.max(0, m.need - m.avail));
-    return m;
+  return stockUseFaltan(stockUsePlan(recipeStockUse(r, scale), true)).map(function(x){
+    const need = roundQty(x.need), avail = roundQty(Number(x.cat.stock)||0);
+    return { name:x.cat.name, need:need, avail:avail, unit:x.cat.unit, missing:roundQty(Math.max(0, need - avail)) };
   });
 }
+
 // opts.salida = {c, x} (chicos y XL de cada tanda) y opts.tandas: recetas con dos tamaños.
+// opts.salida = {c, x} (chicos y XL de cada tanda) y opts.tandas: recetas con dos tamaños.
+// opts.origen ('app' | 'cocina' | 'pedido' | 'bot'), opts.ts y opts.ref (id del bot) van al registro de horneadas.
+// Devuelve la horneada anotada (o null).
+// Descuenta del stock lo que pide el uso (con la fruta compartida de los subproductos). Devuelve [[id, cambio]].
+function stockAplicarUso(u){
+  const mov = [], plan = stockUsePlan(u, true);
+  Object.keys(plan.need).forEach(function(id){
+    const c = matchIngredientPrice(id);
+    if(!c) return;
+    const antes = Number(c.stock)||0;
+    c.stock = roundQty(Math.max(0, antes - plan.need[id]));
+    if(Math.abs(c.stock - antes)>1e-9) mov.push([id, roundQty(c.stock - antes)]);
+  });
+  Object.keys(plan.sub).forEach(function(id){
+    const c = matchIngredientPrice(id);
+    if(!c) return;
+    const antes = Number(c.stock)||0, nuevo = roundQty(plan.sub[id]);
+    if(Math.abs(nuevo - antes)>1e-9){ c.stock = nuevo; mov.push([id, roundQty(nuevo - antes)]); }
+  });
+  return mov;
+}
 function registrarHorneada(recipeId, porciones, opts){
   const r = DATA.recipes.find(function(x){ return x.id===recipeId; });
   const sal = (opts && opts.salida && (recipeHas2(r) || recipeSalidas(r).length)) ? opts.salida : null;
   const tandas = sal ? (Number(opts.tandas)||0) : 0;
-  if(!r || (sal ? !(tandas>0) : (!porciones || porciones<=0))) return;
+  if(!r || (sal ? !(tandas>0) : (!porciones || porciones<=0))) return null;
   const fac = sal && Number(sal.f)>0 && Number(sal.f)<=20 ? Number(sal.f) : 1;
-  const willDeduct = DATA.settings.discountStockOnSale!==false;
-  if(willDeduct){
-    const yieldQty = r.yieldQty || 1;
-    const scale = sal ? tandas*fac : porciones / yieldQty;
-    flatRecipeIngredients(r).forEach(function(ing){
-      if(!ing.priceId) return;
-      const perUnitQty = parseFloat(ing.qty);
-      if(isNaN(perUnitQty)) return;
-      const totalQty = perUnitQty * scale;
-      const resolved = resolvePurchaseTarget(ing, totalQty);
-      if(!resolved.cat || resolved.qty==null) return;
-      resolved.cat.stock = roundQty(Math.max(0, (resolved.cat.stock||0) - resolved.qty));
-    });
-  }
+  const scale = sal ? tandas*fac : porciones / (r.yieldQty || 1);
+  const mov = DATA.settings.discountStockOnSale!==false ? stockAplicarUso(recipeStockUse(r, scale)) : [];
+  let s1 = 0, s2 = 0;
   if(sal){
     const xlBase = baseTam(r)==='xl';
-    r.stock = roundQty((r.stock||0) + ((xlBase ? sal.x : sal.c)||0)*tandas);
-    if(recipeHas2(r)) r.stock2 = roundQty((Number(r.stock2)||0) + ((xlBase ? sal.c : sal.x)||0)*tandas);
-    return;
+    s1 = roundQty(((xlBase ? sal.x : sal.c)||0)*tandas);
+    r.stock = roundQty((r.stock||0) + s1);
+    if(recipeHas2(r)){ s2 = roundQty(((xlBase ? sal.c : sal.x)||0)*tandas); r.stock2 = roundQty((Number(r.stock2)||0) + s2); }
+  } else {
+    s1 = roundQty(porciones);
+    r.stock = roundQty((r.stock||0) + porciones);
   }
-  r.stock = roundQty((r.stock||0) + porciones);
+  return horneadaAnotar(r, { scale:scale, sal:sal, tandas:tandas, porciones:porciones, s:s1, s2:s2, mov:mov,
+    origen: opts && opts.origen, ts: opts && opts.ts, ref: opts && opts.ref });
 }
+/* =========================================================
+   REGISTRO DE HORNEADAS (Ajustes → Horneadas, 26/12/2026)
+   Cada horneada guarda lo que cambió en el stock (mov) y lo que sumó a los productos (prod), así se puede eliminar
+   devolviendo exactamente eso. No toca Reportes: los ingredientes se cuentan como gasto al comprarlos.
+   ========================================================= */
+var HORNEADA_ORIGENES = { app:'App', cocina:'Cocina', pedido:'Pedido', bot:'Bot' };
+var HORNEADAS_MAX = 200, HORNEADAS_DIAS = 120;
+function horneadaTxt(r, h){
+  const unit = r.yieldUnit || 'porciones';
+  if(h.sal){
+    const t = h.tandas+' tanda'+(h.tandas===1 ? '' : 's');
+    if(recipeHas2(r)){
+      const xl = roundQty((h.sal.x||0)*h.tandas), c = roundQty((h.sal.c||0)*h.tandas), p = [];
+      if(xl>0) p.push(fmtQty(xl)+' '+tamNombreN('xl', xl, r));
+      if(c>0) p.push(fmtQty(c)+' '+tamNombreN('chico', c, r));
+      return t + (p.length ? ' · '+p.join(' + ') : '');
+    }
+    return t+' · '+fmtQty(h.s)+' '+unit;
+  }
+  const y = parseFloat(r.yieldQty);
+  if(y>0){
+    const tn = roundQty(h.porciones/y);
+    if(Number.isInteger(tn) && tn>=1) return tn+' tanda'+(tn===1 ? '' : 's')+' · '+fmtQty(h.porciones)+' '+unit;
+  }
+  return fmtQty(h.porciones)+' '+unit;
+}
+function horneadaAnotar(r, h){
+  if(!Array.isArray(DATA.horneadas)) DATA.horneadas = [];
+  const now = Date.now();
+  let ts = typeof h.ts==='number' ? h.ts : (h.ts ? Date.parse(h.ts) : NaN);
+  if(!isFinite(ts) || ts>now+60000 || ts<now-40*86400000) ts = now;
+  let costo = h.costo!=null ? h.costo : null;
+  if(h.costo==null) try{ const c = computeRecipeCost(r, h.scale); if(c && isFinite(c.total)) costo = Math.max(0, Math.round(c.total - (c.energyCost||0))); }catch(e){}
+  const e = { id:'hn-'+now+'-'+Math.floor(Math.random()*1e4), recipeId:r.id, recipeName:String(r.title||'').slice(0, 80), ts:new Date(ts).toISOString(),
+    origen: Object.prototype.hasOwnProperty.call(HORNEADA_ORIGENES, h.origen) ? h.origen : 'app', txt: h.txt!=null ? h.txt : horneadaTxt(r, h), costo:costo,
+    mov:h.mov||[], prod:{ s:h.s||0, s2:h.s2||0 } };
+  if(Array.isArray(h.prods)){ e.prods = h.prods; e.prod = { s:0, s2:0 }; e.recipeName = String(h.nombre||'Tanda mixta').slice(0, 80); }
+  if(h.ref) e.ref = String(h.ref).slice(0, 60);
+  DATA.horneadas.unshift(e);
+  const lim = now - HORNEADAS_DIAS*86400000;
+  DATA.horneadas = DATA.horneadas.filter(function(x){ const t = Date.parse(x && x.ts); return x===e || !(t<lim); }).slice(0, HORNEADAS_MAX);
+  return e;
+}
+// Elimina la horneada: devuelve los ingredientes, saca lo que sobró de los subproductos y lo que sumó a los productos
+// (como mucho lo que queda: lo que ya se vendió no se puede sacar). Devuelve lo hecho, para deshacerlo.
+// Lo que sumó cada producto: [{id, s, s2}] (una tanda mixta suma a varios).
+function hnProds(e){
+  if(e && Array.isArray(e.prods)) return e.prods.filter(function(p){ return p && typeof p.id==='string'; });
+  return e ? [{ id:e.recipeId, s:e.prod && e.prod.s, s2:e.prod && e.prod.s2 }] : [];
+}
+function hnIds(e){ return hnProds(e).map(function(p){ return p.id; }); }
+function horneadaRevertir(id){
+  const list = Array.isArray(DATA.horneadas) ? DATA.horneadas : [];
+  const idx = list.findIndex(function(e){ return e && e.id===id; });
+  if(idx<0) return null;
+  const e = list[idx];
+  const hecho = { ings:[], prods:[], idx:idx, e:e };
+  (Array.isArray(e.mov) ? e.mov : []).forEach(function(m){
+    const c = Array.isArray(m) ? matchIngredientPrice(m[0]) : null, d = Number(m && m[1]);
+    if(!c || !isFinite(d) || !d) return;
+    const antes = Number(c.stock)||0, nuevo = roundQty(Math.max(0, antes - d));
+    c.stock = nuevo;
+    if(Math.abs(nuevo - antes)>1e-9) hecho.ings.push([c.id, roundQty(nuevo - antes)]);
+  });
+  hnProds(e).forEach(function(p){
+    const r = DATA.recipes.find(function(x){ return x.id===p.id; });
+    if(!r) return;
+    const s1 = Math.min(Math.max(0, Number(p.s)||0), Math.max(0, Number(r.stock)||0));
+    const s2 = Math.min(Math.max(0, Number(p.s2)||0), Math.max(0, Number(r.stock2)||0));
+    if(s1>0) r.stock = roundQty((Number(r.stock)||0) - s1);
+    if(s2>0) r.stock2 = roundQty((Number(r.stock2)||0) - s2);
+    if(s1>0 || s2>0) hecho.prods.push({ id:r.id, s:s1, s2:s2 });
+  });
+  list.splice(idx, 1);
+  return hecho;
+}
+function horneadaReponer(hecho){
+  if(!hecho) return;
+  hecho.ings.forEach(function(m){ const c = matchIngredientPrice(m[0]); if(c) c.stock = roundQty(Math.max(0, (Number(c.stock)||0) - m[1])); });
+  hecho.prods.forEach(function(p){
+    const r = DATA.recipes.find(function(x){ return x.id===p.id; });
+    if(!r) return;
+    if(p.s) r.stock = roundQty((Number(r.stock)||0) + p.s);
+    if(p.s2) r.stock2 = roundQty((Number(r.stock2)||0) + p.s2);
+  });
+  if(!Array.isArray(DATA.horneadas)) DATA.horneadas = [];
+  DATA.horneadas.splice(Math.min(hecho.idx, DATA.horneadas.length), 0, hecho.e);
+}
+function horneadaAlCambiar(recipeIds){
+  (Array.isArray(recipeIds) ? recipeIds : [recipeIds]).forEach(function(id){ try{ if(id) reconcileRecipeOrderShortfalls(id); }catch(e){} });
+  saveData(DATA);
+  const m = document.getElementById('horneadasModal');
+  if(m && m.classList.contains('active')) renderHorneadas();
+  try{ renderIngredientPrices(); }catch(e){}
+  try{ renderRecipes(); }catch(e){}
+  try{ renderOrderList(); }catch(e){}
+  try{ if(document.getElementById('screen-quicksell').classList.contains('active')) renderQuickSellScreen(); }catch(e){}
+}
+function hnQty(n){ return Number(roundQty(n)).toLocaleString('es-AR', { maximumFractionDigits:2 }); }
+function horneadaDiaLabel(d){
+  const k = localDateStr(d);
+  if(k===todayStr()) return 'Hoy';
+  const y = new Date(); y.setDate(y.getDate()-1);
+  if(k===localDateStr(y)) return 'Ayer';
+  return capitalizeFirst(d.toLocaleDateString('es-AR', { weekday:'long', day:'numeric', month:'numeric' }));
+}
+function openHorneadas(){
+  renderHorneadas();
+  document.getElementById('horneadasModal').classList.add('active');
+}
+function closeHorneadas(){ document.getElementById('horneadasModal').classList.remove('active'); }
+function renderHorneadas(){
+  const wrap = document.getElementById('hn-list');
+  if(!wrap) return;
+  const list = (Array.isArray(DATA.horneadas) ? DATA.horneadas : []).filter(function(e){ return e && isFinite(Date.parse(e.ts)); })
+    .slice().sort(function(a,b){ return Date.parse(b.ts) - Date.parse(a.ts); });
+  if(!list.length){ wrap.innerHTML = '<p class="hn-empty">Todavía no hay horneadas anotadas. Desde ahora se anota cada una que registres desde una receta, un pedido o el bot.</p>'; return; }
+  let h = '', dia = '';
+  list.forEach(function(e){
+    const d = new Date(e.ts), k = localDateStr(d);
+    if(k!==dia){ dia = k; h += '<p class="hn-day">'+escapeHtml(horneadaDiaLabel(d))+'</p>'; }
+    const hora = String(d.getHours()).padStart(2, '0')+':'+String(d.getMinutes()).padStart(2, '0');
+    const org = Object.prototype.hasOwnProperty.call(HORNEADA_ORIGENES, e.origen) ? HORNEADA_ORIGENES[e.origen] : 'App';
+    h += '<div class="hn-row" data-hn="'+escapeHtml(e.id)+'"><div class="i"><p class="t">'+escapeHtml(e.recipeName||'Receta')+'<span class="hn-chip">'+org+'</span></p>'+
+      '<p class="s">'+hora+(e.txt ? ' · '+escapeHtml(e.txt) : '')+'</p>'+
+      (Number.isFinite(e.costo) ? '<p class="c">Ingredientes '+escapeHtml(fmtMoney(e.costo))+'</p>' : '')+
+      '</div><button type="button" class="hn-del" aria-label="Eliminar horneada" onclick="horneadaPedirBorrar(\''+escapeHtml(e.id)+'\')"><span class="icon-slot" data-icon="trash"></span></button></div>';
+  });
+  wrap.innerHTML = h;
+  mountIcons();
+}
+let hnBorrarId = null;
+function horneadaPedirBorrar(id){
+  const e = (Array.isArray(DATA.horneadas) ? DATA.horneadas : []).find(function(x){ return x && x.id===id; });
+  if(!e) return;
+  hnBorrarId = id;
+  document.getElementById('hd-name').textContent = e.recipeName || 'Receta';
+  document.getElementById('hd-txt').textContent = e.txt || '';
+  const vuelven = [], sobra = [];
+  (Array.isArray(e.mov) ? e.mov : []).forEach(function(m){
+    const c = Array.isArray(m) ? matchIngredientPrice(m[0]) : null, d = Number(m && m[1]);
+    if(!c || !isFinite(d) || !d) return;
+    const u = c.type==='subproducto' ? (c.yieldUnit||'') : (c.unit||'');
+    if(d<0) vuelven.push(c.name+' '+hnQty(-d)+' '+u);
+    else { const q = Math.min(d, Math.max(0, Number(c.stock)||0)); if(q>0) sobra.push(c.name+' '+hnQty(q)+' '+u); }
+  });
+  let msg = vuelven.length ? 'Vuelven al stock: '+vuelven.join(' · ')+'.' : 'Esta horneada no descontó ingredientes.';
+  if(sobra.length) msg += ' Se saca lo que sobró: '+sobra.join(' · ')+'.';
+  document.getElementById('hd-ings').textContent = msg;
+  const prods = hnProds(e), varios = prods.length>1, partes = [], usados = [], faltan = [];
+  prods.forEach(function(pp){
+    const r = DATA.recipes.find(function(x){ return x.id===pp.id; });
+    if(!r){ faltan.push(pp.id); return; }
+    const nom = function(t, n){ return recipeHas2(r) ? tamNombreN(t, n, r) : (r.yieldUnit || 'porciones'); };
+    const de = varios ? ' de '+(r.title||'') : '';
+    [[Number(pp.s)||0, Math.max(0, Number(r.stock)||0), baseTam(r)], [Number(pp.s2)||0, Math.max(0, Number(r.stock2)||0), secTam(r)]].forEach(function(x){
+      if(!(x[0]>0)) return;
+      const q = Math.min(x[0], x[1]);
+      if(q>0) partes.push(hnQty(q)+' '+nom(x[2], q)+de);
+      if(x[0]-q>1e-9) usados.push(hnQty(x[0]-q)+' '+nom(x[2], x[0]-q)+de);
+    });
+  });
+  let p = '';
+  if(partes.length) p = varios ? 'Se sacan del stock de productos: '+joinListEs(partes)+'.' : 'Se sacan '+partes.join(' y ')+' del stock de productos.';
+  if(usados.length) p += (p ? ' ' : '')+'Ya se usaron '+joinListEs(usados)+' (vendidos o en pedidos): eso no se saca.';
+  if(faltan.length && !partes.length && !usados.length) p = 'La receta ya no existe: solo vuelven los ingredientes.';
+  document.getElementById('hd-prod').textContent = p;
+  document.getElementById('horneadaDelModal').classList.add('active');
+}
+function closeHorneadaDel(){
+  document.getElementById('horneadaDelModal').classList.remove('active');
+  hnBorrarId = null;
+}
+function confirmHorneadaDel(){
+  const id = hnBorrarId;
+  closeHorneadaDel();
+  const hecho = horneadaRevertir(id);
+  if(!hecho) return;
+  horneadaAlCambiar(hnIds(hecho.e));
+  showUndoToast('Horneada eliminada', function(){ horneadaReponer(hecho); horneadaAlCambiar(hnIds(hecho.e)); });
+}
+
 let bakeModalRecipeId = null;
 function openBakeModal(id){
   const r = DATA.recipes.find(function(x){ return x.id===id; });
@@ -11669,7 +12155,9 @@ function openBakeModal(id){
     input.step = 'any';
     input.value = '';
   }
+  bakeMix = null;
   renderBakeSalidas();
+  renderBakeMix();
   document.getElementById('bakeModal').classList.add('active');
   bakeModalCheckStock();
 }
@@ -11688,12 +12176,177 @@ function renderBakeSalidas(){
   if(yr) yr.textContent = salidaLabel(sals[bakeSalIdx], r);
   bakeModalCheckStock();
 }
-function setBakeSalida(i){ bakeSalIdx = i; renderBakeSalidas(); }
+function setBakeSalida(i){ bakeSalIdx = i; renderBakeSalidas(); if(bakeMix && bakeMix.on){ bakeMix.on = false; toggleBakeMix(); } }
 // Cantidad de receta de la opción elegida al hornear (bandeja chica = ×0,75).
 function bakeSalFactor(r){ const sals = recipeSalidas(r); const x = sals.length ? sals[Math.min(bakeSalIdx, sals.length-1)] : null; return x && x.f>0 ? x.f : 1; }
+/* ===== TANDA MIXTA (26/12/2026): una tanda con varios sabores (6 chicos de chips + 6 de fruta abrillantada).
+   Cada sabor descuenta la parte de su receta que le toca (6 de 12 = media receta de cada uno: la masa se cuenta una vez
+   y cada uno su relleno) y suma a su stock. Queda como una sola horneada en el registro. */
+var bakeMix = null; // { on, rows:[{ id, c, x, u }] } (la primera fila es la receta de la ventana)
+function bakeMixOpciones(r){
+  if(!r) return [];
+  const has2 = recipeHas2(r), w = normalizeMatchText(r.title).split(/\s+/)[0];
+  const pri = function(x){ return normalizeMatchText(x.title).split(/\s+/)[0]===w ? 0 : 1; };
+  return recipesSorted().filter(function(x){ return x.id!==r.id && !isCombo(x) && recipeHas2(x)===has2; })
+    .sort(function(a, b){ return pri(a) - pri(b); });
+}
+// Qué se carga por sabor: 'x' y/o 'c' (recetas con dos tamaños, según lo que sale de la tanda) o 'u'.
+function bakeMixSalida(r){ const sals = recipeSalidas(r); return sals.length ? sals[Math.min(bakeSalIdx, sals.length-1)] : null; }
+function bakeMixPorTanda(r){
+  const sl = bakeMixSalida(r);
+  if(recipeHas2(r)){
+    if(sl) return { x:sl.x||0, c:sl.c||0 };
+    const y = parseFloat(r.yieldQty)||1;
+    return baseTam(r)==='xl' ? { x:y, c:0 } : { x:0, c:y };
+  }
+  return { u: sl ? (baseTam(r)==='xl' ? sl.x : sl.c) : (parseFloat(r.yieldQty)||1) };
+}
+function bakeMixKeys(r){ const pt = bakeMixPorTanda(r); return ['x', 'c', 'u'].filter(function(k){ return pt[k]>0; }); }
+function bakeMixUnidad(r, k, n){ return k==='u' ? (r.yieldUnit || 'porciones') : tamNombreN(k==='x' ? 'xl' : 'chico', n, r); }
+function bakeMixTandas(){ const v = parseFloat(document.getElementById('bakeModalInput').value); return v>0 ? v : 0; }
+function renderBakeMix(){
+  const r = DATA.recipes.find(function(x){ return x.id===bakeModalRecipeId; });
+  const wrap = document.getElementById('bakeMixWrap');
+  if(!wrap) return;
+  const ok = !!r && !isCombo(r) && !state._bakeFromOrderId && bakeMixOpciones(r).length>0;
+  wrap.style.display = ok ? '' : 'none';
+  if(!ok){ bakeMix = null; return; }
+  const on = !!(bakeMix && bakeMix.on);
+  document.getElementById('bakeMixSwitch').classList.toggle('on', on);
+  document.getElementById('bakeMixBody').style.display = on ? '' : 'none';
+  if(!on) return;
+  const keys = bakeMixKeys(r), ops = bakeMixOpciones(r);
+  const nInp = function(i, row){ return keys.map(function(k){ return '<label class="mx-n"><input class="input" type="number" min="0" step="1" inputmode="numeric" value="'+(Number(row[k])||0)+'" oninput="bakeMixSet('+i+',\''+k+'\',this.value)"><small>'+escapeHtml(bakeMixUnidad(r, k, 2))+'</small></label>'; }).join(''); };
+  let h = bakeMix.rows.map(function(row, i){
+    if(i===0) return '<div class="mx-row"><span class="nm">'+escapeHtml(r.title||'')+'</span>'+nInp(i, row)+'</div>';
+    const usados = bakeMix.rows.map(function(x){ return x.id; });
+    const sel = '<select class="input" onchange="bakeMixSetReceta('+i+',this.value)">'+ops.filter(function(o){ return o.id===row.id || usados.indexOf(o.id)===-1; }).map(function(o){
+      return '<option value="'+escapeHtml(o.id)+'"'+(o.id===row.id ? ' selected' : '')+'>'+escapeHtml(o.title||'')+'</option>'; }).join('')+'</select>';
+    return '<div class="mx-row">'+sel+nInp(i, row)+(bakeMix.rows.length>2 ? '<button type="button" class="mx-x" aria-label="Sacar sabor" onclick="bakeMixQuitar('+i+')"><span class="icon-slot" data-icon="x"></span></button>' : '')+'</div>';
+  }).join('');
+  if(bakeMix.rows.length<6 && ops.some(function(o){ return !bakeMix.rows.some(function(x){ return x.id===o.id; }); })) h += '<button type="button" class="mx-add" onclick="bakeMixAgregar()">+ otro sabor</button>';
+  document.getElementById('bakeMixRows').innerHTML = h;
+  mountIcons();
+  bakeMixCheck();
+}
+function toggleBakeMix(){
+  const r = DATA.recipes.find(function(x){ return x.id===bakeModalRecipeId; });
+  if(!r) return;
+  if(bakeMix && bakeMix.on){ bakeMix.on = false; renderBakeMix(); bakeModalCheckStock(); return; }
+  const ops = bakeMixOpciones(r);
+  if(!ops.length) return;
+  const pt = bakeMixPorTanda(r), t = Math.max(1, bakeMixTandas()), a = { id:r.id }, b = { id:ops[0].id };
+  ['x', 'c', 'u'].forEach(function(k){ const tot = Math.round((pt[k]||0)*t); a[k] = Math.ceil(tot/2); b[k] = tot - a[k]; });
+  bakeMix = { on:true, rows:[a, b] };
+  renderBakeMix();
+}
+function bakeMixSet(i, k, v){
+  if(!bakeMix || !bakeMix.rows[i]) return;
+  const n = Math.floor(Number(String(v).replace(',', '.')));
+  bakeMix.rows[i][k] = (isFinite(n) && n>0) ? Math.min(n, 5000) : 0;
+  bakeMixCheck();
+}
+function bakeMixSetReceta(i, id){
+  if(!bakeMix || !bakeMix.rows[i] || i===0) return;
+  if(DATA.recipes.some(function(x){ return x.id===id && !isCombo(x); })) bakeMix.rows[i].id = id;
+  renderBakeMix();
+}
+function bakeMixAgregar(){
+  const r = DATA.recipes.find(function(x){ return x.id===bakeModalRecipeId; });
+  if(!r || !bakeMix) return;
+  const libre = bakeMixOpciones(r).find(function(o){ return !bakeMix.rows.some(function(x){ return x.id===o.id; }); });
+  if(!libre || bakeMix.rows.length>=6) return;
+  bakeMix.rows.push({ id:libre.id, x:0, c:0, u:0 });
+  renderBakeMix();
+}
+function bakeMixQuitar(i){
+  if(!bakeMix || i<1 || bakeMix.rows.length<=2) return;
+  bakeMix.rows.splice(i, 1);
+  renderBakeMix();
+}
+// Cada sabor con su parte: escala = su peso / el peso de todo × tandas × (cantidad de receta de la opción).
+function bakeMixPartes(r, tandas){
+  if(!bakeMix || !bakeMix.on || !(tandas>0)) return [];
+  const has2 = recipeHas2(r), fac = bakeSalFactor(r);
+  const peso = function(row){ return has2 ? (Number(row.x)||0)*pesoTam(r, 'xl') + (Number(row.c)||0)*pesoTam(r, 'chico') : (Number(row.u)||0); };
+  const rows = bakeMix.rows.map(function(row){ return { row:row, R:DATA.recipes.find(function(x){ return x.id===row.id; }), w:peso(row) }; })
+    .filter(function(p){ return p.R && !isCombo(p.R) && p.w>0; });
+  const tot = rows.reduce(function(a, p){ return a + p.w; }, 0);
+  if(!(tot>0)) return [];
+  return rows.map(function(p){ return { R:p.R, c:Number(p.row.c)||0, x:Number(p.row.x)||0, u:Number(p.row.u)||0, scale: p.w/tot*tandas*fac }; });
+}
+function bakeMixUso(partes){
+  const u = stockUseNew();
+  partes.forEach(function(p){
+    flatRecipeIngredients(p.R).forEach(function(ing){
+      if(!ing.priceId) return;
+      const q = parseFloat((ing.qty==null ? '' : ing.qty).toString().replace(',','.'));
+      if(isNaN(q) || q<=0) return;
+      stockUseAdd(u, ing, q*p.scale);
+    });
+  });
+  return u;
+}
+function bakeMixCheck(){
+  const r = DATA.recipes.find(function(x){ return x.id===bakeModalRecipeId; });
+  const sum = document.getElementById('bakeMixSum');
+  if(!r || !bakeMix || !bakeMix.on || !sum) return;
+  const t = bakeMixTandas(), pt = bakeMixPorTanda(r), keys = bakeMixKeys(r), cuentas = [];
+  let igual = true;
+  keys.forEach(function(k){
+    const puesto = bakeMix.rows.reduce(function(a, row){ return a + (Number(row[k])||0); }, 0), total = Math.round((pt[k]||0)*t*1000)/1000;
+    if(Math.abs(puesto - total)>1e-9) igual = false;
+    cuentas.push(hnQty(puesto)+' de '+hnQty(total)+' '+bakeMixUnidad(r, k, total));
+  });
+  const partes = bakeMixPartes(r, t);
+  sum.textContent = joinListEs(cuentas)+' '+(t===1 ? 'de la tanda' : 'de las '+hnQty(t)+' tandas')+'. '+
+    (igual ? 'Cada sabor descuenta su parte de su receta: la masa se cuenta una vez y cada uno su relleno.'
+      : 'No suman lo que sale de la tanda: igual se reparte la tanda entera entre lo que pusiste.');
+  sum.classList.toggle('off', !igual);
+  // Stock: lo que piden todos los sabores juntos.
+  const warn = document.getElementById('bakeModalStockWarn');
+  const falt = (DATA.settings.discountStockOnSale!==false && partes.length) ? stockUseFaltan(stockUsePlan(bakeMixUso(partes), true)) : [];
+  if(falt.length){
+    document.getElementById('bakeModalStockWarnText').textContent = 'No alcanza el stock.';
+    const listEl = document.getElementById('bakeModalStockWarnList');
+    listEl.innerHTML = falt.map(function(x){ return '<li>'+escapeHtml(x.cat.name)+'</li>'; }).join('');
+    listEl.style.display = '';
+    document.getElementById('bakeModalUseMaxBtn').style.display = 'none';
+    warn.style.display = 'block';
+    mountIcons();
+  } else warn.style.display = 'none';
+}
+function registrarTandaMixta(r, partes, tandas, origen){
+  if(!r || partes.length<2) return null;
+  const mov = DATA.settings.discountStockOnSale!==false ? stockAplicarUso(bakeMixUso(partes)) : [];
+  const prods = [];
+  let costo = 0;
+  partes.forEach(function(p){
+    const R = p.R;
+    let s1 = 0, s2 = 0;
+    if(recipeHas2(R)){
+      const xlBase = baseTam(R)==='xl';
+      s1 = xlBase ? p.x : p.c; s2 = xlBase ? p.c : p.x;
+      R.stock = roundQty((Number(R.stock)||0) + s1);
+      R.stock2 = roundQty((Number(R.stock2)||0) + s2);
+    } else {
+      s1 = p.u;
+      R.stock = roundQty((Number(R.stock)||0) + s1);
+    }
+    prods.push({ id:R.id, s:s1, s2:s2 });
+    try{ const c = computeRecipeCost(R, p.scale); if(c && isFinite(c.total)) costo += c.total - (c.energyCost||0); }catch(e){}
+  });
+  const txt = hnQty(tandas)+' tanda'+(tandas===1 ? '' : 's')+' · '+partes.map(function(p){
+    const q = recipeHas2(p.R) ? [p.x>0 ? hnQty(p.x)+' '+tamNombreN('xl', p.x, p.R) : '', p.c>0 ? hnQty(p.c)+' '+tamNombreN('chico', p.c, p.R) : ''].filter(Boolean).join(' + ')
+      : hnQty(p.u)+' '+(p.R.yieldUnit || 'porciones');
+    return q+' '+(p.R.title||'');
+  }).join(' · ');
+  return horneadaAnotar(r, { mov:mov, prods:prods, txt:txt.slice(0, 300), costo:Math.max(0, Math.round(costo)), nombre:'Tanda mixta', origen:origen });
+}
 function closeBakeModal(){
   document.getElementById('bakeModal').classList.remove('active');
   bakeModalRecipeId = null;
+  bakeMix = null;
   state._bakeFromOrderId = null;
   state._bakeFromCook = false;
   const sk = document.getElementById('bakeModalSkipBtn'); if(sk) sk.style.display = 'none';
@@ -11702,6 +12355,7 @@ function bakeModalCheckStock(){
   const r = DATA.recipes.find(function(x){ return x.id===bakeModalRecipeId; });
   const warn = document.getElementById('bakeModalStockWarn');
   if(!r){ warn.style.display = 'none'; return; }
+  if(bakeMix && bakeMix.on){ bakeMixCheck(); return; }
   const val = parseFloat(document.getElementById('bakeModalInput').value);
   const fx = bakeSalFactor(r);
   const max0 = maxProducibleTandas(r);
@@ -11741,6 +12395,7 @@ function confirmBakeModal(){
   if(!r) return;
   const val = parseFloat(document.getElementById('bakeModalInput').value);
   if(isNaN(val) || val<=0){ showToast(r.yieldQty ? 'Ingresá cuántas tandas querés hacer' : 'Ingresá cuántas porciones salieron'); return; }
+  if(bakeMix && bakeMix.on){ confirmBakeMix(r, val); return; }
   const fx = bakeSalFactor(r);
   const max0 = maxProducibleTandas(r);
   const max = max0==null ? null : Math.floor(max0/fx + 1e-9);
@@ -11753,12 +12408,15 @@ function confirmBakeModal(){
   }
   const porciones = r.yieldQty ? roundQty(val*r.yieldQty) : val;
   const fromCook = state._bakeFromCook;
+  const origen = fromCook ? 'cocina' : (state._bakeFromOrderId ? 'pedido' : 'app');
   const sals = recipeSalidas(r);
-  if(sals.length) registrarHorneada(r.id, null, { salida: sals[Math.min(bakeSalIdx, sals.length-1)], tandas: val });
-  else registrarHorneada(r.id, porciones);
+  const hn = sals.length ? registrarHorneada(r.id, null, { salida: sals[Math.min(bakeSalIdx, sals.length-1)], tandas: val, origen: origen })
+    : registrarHorneada(r.id, porciones, { origen: origen });
   saveData(DATA);
   closeBakeModal();
-  showToast('Horneada registrada — stock actual: '+recipeStockText(r));
+  const okMsg = 'Horneada registrada — stock actual: '+recipeStockText(r);
+  if(hn) showUndoToast(okMsg, function(){ if(horneadaRevertir(hn.id)) horneadaAlCambiar(r.id); });
+  else showToast(okMsg);
   reconcileRecipeOrderShortfalls(r.id);
   renderRecipes();
   if(document.getElementById('screen-quicksell')) renderQuickSellScreen();
@@ -11770,7 +12428,31 @@ function confirmBakeModal(){
     exitCook();
     askCookNote(r.id);
   }
+}function confirmBakeMix(r, val){
+  const partes = bakeMixPartes(r, val);
+  if(partes.length<2){ showToast('Poné cuántos salieron de cada sabor (al menos dos)'); return; }
+  if(DATA.settings.discountStockOnSale!==false){
+    const falt = stockUseFaltan(stockUsePlan(bakeMixUso(partes), true));
+    if(falt.length){ showToast('No alcanza el stock. Falta stock de '+joinListEs(falt.map(function(x){ return x.cat.name; }))+'.'); return; }
+  }
+  const fromCook = state._bakeFromCook;
+  const hn = registrarTandaMixta(r, partes, val, fromCook ? 'cocina' : 'app');
+  if(!hn) return;
+  const ids = hnIds(hn);
+  saveData(DATA);
+  closeBakeModal();
+  showUndoToast('Tanda mixta registrada', function(){ if(horneadaRevertir(hn.id)) horneadaAlCambiar(ids); });
+  ids.forEach(function(id){ reconcileRecipeOrderShortfalls(id); });
+  saveData(DATA);
+  renderRecipes();
+  if(document.getElementById('screen-quicksell')) renderQuickSellScreen();
+  renderOrderList();
+  if(fromCook && document.getElementById('screen-cook').classList.contains('active')){
+    exitCook();
+    askCookNote(r.id);
+  }
 }
+
 function finishCookAndBake(e){
   if(e) e.stopPropagation();
   if(!state.cookRecipeId) return;
@@ -11822,7 +12504,7 @@ function resolveOrderBakeChoices(items){
     const yieldQty = info.r.yieldQty || 1;
     const tandas = Math.ceil(info.short/yieldQty);
     const produced = tandas*yieldQty;
-    registrarHorneada(info.r.id, produced);
+    registrarHorneada(info.r.id, produced, { origen:'pedido' });
   });
 }
 let orderCalendarOpen = false;
@@ -13129,18 +13811,75 @@ function npRenderItems(){
   npRecalcTotal();
 }
 function npStartAdd(){
-  const recipes = recipesSorted();
-  const opts = '<option value="">elegí un producto...</option>'+sellOptionsHtml('');
   document.getElementById('no-addform').innerHTML =
-    '<div class="btn-row" style="margin-top:6px;">'+
-      '<select class="input" id="no-newrecipe" style="flex:1;min-width:0;">'+opts+'</select>'+
+    '<div class="btn-row" style="margin-top:6px;align-items:center;">'+
+      '<div class="ps-wrap"><span class="ps-ic"><span class="icon-slot" data-icon="search"></span></span>'+
+        '<input class="input" id="no-newsearch" type="text" placeholder="Buscar producto…" autocomplete="off" enterkeyhint="search" oninput="npSearchInput(this.value)" onkeydown="npSearchKey(event)"></div>'+
       '<input class="input" id="no-newqty" type="number" min="1" value="1" style="flex:0 0 46px;width:46px;padding:9px 6px;text-align:center;">'+
       '<button type="button" class="iconbtn" onclick="npConfirmAdd()"><span class="icon-slot" data-icon="check"></span></button>'+
-    '</div>';
+    '</div>'+
+    '<input type="hidden" id="no-newrecipe" value="">'+
+    '<div class="ps-list" id="no-newlist"></div>';
   mountIcons();
+  npSearchRender('');
+  const inp = document.getElementById('no-newsearch');
+  if(inp) try{ inp.focus(); }catch(e){}
+  const af = document.getElementById('no-addform');
+  if(af && af.scrollIntoView) try{ af.scrollIntoView({ block:'nearest' }); }catch(e){}
 }
+// Productos que se pueden pedir: [{k (como sellKey), t, pr}] (también el otro tamaño de las recetas con dos).
+function npSellList(){
+  const may = state.newOrderDraft && state.newOrderDraft.mayorista==='rev' ? 'rev' : !!(state.newOrderDraft && state.newOrderDraft.mayorista);
+  const out = [];
+  recipesSorted().forEach(function(r){
+    out.push({ k:r.id, t:(r.title||'')+(recipeSellsByPack(r) ? ' (paquete)' : ''), pr:npItemPrice({ recipeId:r.id }, may) });
+    if(recipeHas2(r)){ const sz = secTam(r); out.push({ k:r.id+'|'+sz, t:sizeTitle(r, sz), pr:npItemPrice({ recipeId:r.id, size:sz }, may) }); }
+  });
+  return out;
+}
+var npSearchHits = [];
+function npSearchMatch(q){
+  const ws = normalizeMatchText(q).split(/\s+/).filter(Boolean);
+  return npSellList().filter(function(o){ const t = normalizeMatchText(o.t); return ws.every(function(w){ return t.indexOf(w)!==-1; }); });
+}
+function npSearchRender(q){
+  const list = document.getElementById('no-newlist');
+  if(!list) return;
+  const sel = (document.getElementById('no-newrecipe')||{}).value || '';
+  npSearchHits = npSearchMatch(q);
+  if(!npSearchHits.length){ list.innerHTML = '<p class="ps-none">No hay productos con "'+escapeHtml(String(q).trim())+'".</p>'; return; }
+  list.innerHTML = npSearchHits.map(function(o, i){
+    const on = sel ? o.k===sel : (String(q).trim() && i===0);
+    return '<button type="button" class="ps-opt'+(on ? ' on' : '')+'" onclick="npSearchPick('+i+')"><span>'+escapeHtml(o.t)+'</span>'+(o.pr!=null ? '<small>'+escapeHtml(fmtMoney(o.pr))+'</small>' : '')+'</button>';
+  }).join('');
+}
+function npSearchInput(v){
+  const h = document.getElementById('no-newrecipe');
+  if(h) h.value = '';
+  npSearchRender(v);
+}
+function npSearchPick(i){
+  const o = npSearchHits[i];
+  if(!o) return;
+  document.getElementById('no-newrecipe').value = o.k;
+  document.getElementById('no-newsearch').value = o.t;
+  document.getElementById('no-newlist').innerHTML = '';
+  const qy = document.getElementById('no-newqty');
+  if(qy) try{ qy.focus(); qy.select(); }catch(e){}
+}
+function npSearchKey(ev){
+  if(ev.key!=='Enter') return;
+  ev.preventDefault();
+  const h = document.getElementById('no-newrecipe');
+  if(h && h.value){ npConfirmAdd(); return; }
+  if(npSearchHits.length && String(ev.target.value||'').trim()) npSearchPick(0);
+}
+
 function npConfirmAdd(){
-  const sk = parseSellKey(document.getElementById('no-newrecipe').value);
+  const hid = document.getElementById('no-newrecipe');
+  // Escribió y no tocó ninguno: si hay uno solo que coincide, va ese.
+  if(hid && !hid.value){ const q = (document.getElementById('no-newsearch')||{}).value || ''; const m = q.trim() ? npSearchMatch(q) : []; if(m.length===1) hid.value = m[0].k; }
+  const sk = parseSellKey(hid ? hid.value : '');
   const recipeId = sk.recipeId;
   const qty = parseFloat(document.getElementById('no-newqty').value)||1;
   if(!recipeId){ showToast('Elegí un producto'); return; }
@@ -13149,6 +13888,14 @@ function npConfirmAdd(){
   state.newOrderDraft.items.push(nit);
   document.getElementById('no-addform').innerHTML = '';
   npRenderItems();
+  npVerUltimo();
+}
+// Deja a la vista el último producto agregado y "agregar producto" (con muchos, la lista se desplaza).
+function npVerUltimo(){
+  const wrap = document.getElementById('no-items');
+  if(wrap) wrap.scrollTop = wrap.scrollHeight;
+  const t = document.querySelector('#newOrderModal .no-addtrigger');
+  if(t && t.scrollIntoView) try{ t.scrollIntoView({ block:'nearest' }); }catch(e){}
 }
 function npRemoveItem(i){
   state.newOrderDraft.items.splice(i,1);
@@ -14242,6 +14989,8 @@ function openRecipeStockCorrectModal(id){
   recipeStockCorrectId = id;
   document.getElementById('rsc-name').textContent = '— '+r.title+' · stock —';
   document.getElementById('rsc-qty').value = fmtQty(roundQty(r.stock||0));
+  const ql = document.getElementById('rsc-qtylabel');
+  if(ql) ql.textContent = recipeHas2(r) ? capitalizeFirst(tamNombreN(baseTam(r), 2, r))+' disponibles' : 'Cantidad disponible';
   const xr = document.getElementById('rsc-xlrow');
   if(xr){ xr.style.display = recipeHas2(r) ? '' : 'none'; document.getElementById('rsc-xllabel').textContent = capitalizeFirst(tamNombreN(secTam(r), 2, r))+' disponibles'; document.getElementById('rsc-xl').value = fmtQty(roundQty(Number(r.stock2)||0)); }
   document.getElementById('recipeStockCorrectModal').classList.add('active');
@@ -14667,8 +15416,8 @@ function applyBotSales(ventas){
     if(!r) return;
     if(isCombo(r)){ DATA.botProcesadas.push(v.id); procesadas[v.id] = true; return; } // una caja no se hornea
     const sal = botSalida(v);
-    if(sal && (recipeHas2(r) || recipeSalidas(r).length)) registrarHorneada(r.id, null, { salida:{ c:sal.c, x:sal.x, f:sal.f }, tandas:sal.tandas });
-    else if(Number.isInteger(v.porciones) && v.porciones>=1 && v.porciones<=5000) registrarHorneada(r.id, v.porciones);
+    if(sal && (recipeHas2(r) || recipeSalidas(r).length)) registrarHorneada(r.id, null, { salida:{ c:sal.c, x:sal.x, f:sal.f }, tandas:sal.tandas, origen:'bot', ts:v.ts, ref:v.id });
+    else if(Number.isInteger(v.porciones) && v.porciones>=1 && v.porciones<=5000) registrarHorneada(r.id, v.porciones, { origen:'bot', ts:v.ts, ref:v.id });
     DATA.botProcesadas.push(v.id); procesadas[v.id] = true;
     horneadas++;
   });
@@ -15237,6 +15986,7 @@ function removeShopManualItem(idx){
 }
 function computeShoppingListManual(){
   const map = {};
+  const subUso = stockUseNew();
   DATA.shopping.manualItems.forEach(function(it){
     if(it.type==='recipe'){
       const r = DATA.recipes.find(function(x){ return x.id===it.recipeId; });
@@ -15253,6 +16003,7 @@ function computeShoppingListManual(){
           return;
         }
         const totalQty = q * (it.mult||1);
+        if(stockUseSub(subUso, ing, totalQty)) return;
         const resolved = resolvePurchaseTarget(ing, totalQty);
         const cat = resolved.cat;
         const key = cat ? cat.id : fallbackKey;
@@ -15276,6 +16027,7 @@ function computeShoppingListManual(){
       map[key].qty += converted; map[key].hasNumeric = true;
     }
   });
+  stockPoolToMap(map, subUso, false, true);
   return roundShoppingItemsToPackages(Object.values(map));
 }
 function roundShoppingItemsToPackages(items){
@@ -15298,6 +16050,7 @@ function packageNoteText(it){
 }
 function computeShoppingListFromOrders(){
   const map = {};
+  const subUso = stockUseNew();
   const relevantOrders = DATA.orders.filter(function(o){ const s = o.status||'pendiente'; return s!=='entregado' && s!=='cancelado'; });
   relevantOrders.forEach(function(o){
     (o.items||[]).forEach(function(oit){
@@ -15316,6 +16069,7 @@ function computeShoppingListFromOrders(){
           return;
         }
         const totalQty = q * (oit.qty||1);
+        if(stockUseSub(subUso, ing, totalQty)) return;
         const resolved = resolvePurchaseTarget(ing, totalQty);
         const cat = resolved.cat;
         const key = cat ? cat.id : fallbackKey;
@@ -15331,6 +16085,7 @@ function computeShoppingListFromOrders(){
       });
     });
   });
+  stockPoolToMap(map, subUso, false, true);
   return roundShoppingItemsToPackages(Object.values(map));
 }
 /* =========================================================
@@ -15362,6 +16117,7 @@ function dayHasPendingProduction(dateStr){
 }
 function aggregateIngredientNeeds(orders){
   const map = {};
+  const subUso = stockUseNew();
   orders.forEach(function(o){
     (o.items||[]).forEach(function(oit){
       if(!oit.recipeId) return;
@@ -15373,6 +16129,7 @@ function aggregateIngredientNeeds(orders){
         if(isNaN(q)) return;
         const porTanda = isCombo(r) ? 1 : (parseFloat(r.yieldQty)>0 ? parseFloat(r.yieldQty) : 1);
         const totalQty = q * (parseFloat(oit.qty)||1) * (isSecSize(r, oit.size) ? secEq(r) : 1) / porTanda;
+        if(stockUseSub(subUso, ing, totalQty)) return;
         const resolved = resolvePurchaseTarget(ing, totalQty);
         const cat = resolved.cat;
         const key = cat ? cat.id : (ing.priceId || (ing.name.trim().toLowerCase()+'|'+(ing.unit||'').trim().toLowerCase()));
@@ -15388,7 +16145,7 @@ function aggregateIngredientNeeds(orders){
       });
     });
   });
-  return map;
+  return stockPoolToMap(map, subUso, true, false);
 }
 function computeShortagesFromNeedMap(needMap){
   return Object.keys(needMap).map(function(k){ return needMap[k]; }).filter(function(it){ return it.hasNumeric; }).map(function(it){
@@ -15564,18 +16321,17 @@ function computeMaxBatchesForRecipe(recipe){
       ingredientLines.push({ name:ing.name, qty:fmtNum(q), unit:ing.unit||'' });
     }
     if(isNaN(q) || q<=0) return;
-    const resolved = resolvePurchaseTarget(ing, q);
-    const cat = resolved.cat;
-    if(!cat){ unresolvable = true; return; }
-    const converted = resolved.qty;
-    if(converted==null || converted<=0){ unresolvable = true; return; }
-    const stock = cat.stock||0;
-    const possible = Math.floor((stock/converted) + 1e-9);
-    if(maxBatches===null || possible<maxBatches){ maxBatches = possible; limitingName = cat.name; }
-    if(stock < converted - 1e-9){
-      shortIngredients.push({ name:cat.name, need:fmtNum(converted), stock:fmtNum(stock), missing:fmtNum(converted-stock), unit:cat.unit });
-    }
+    if(!stockUseAdd(stockUseNew(), ing, q)) unresolvable = true;
   });
+  maxBatches = stockMaxScale(recipe);
+  if(maxBatches!=null){
+    const lim = stockUseFaltan(stockUsePlan(recipeStockUse(recipe, maxBatches+1), true));
+    if(lim.length) limitingName = lim[0].cat.name;
+    stockUseFaltan(stockUsePlan(recipeStockUse(recipe, 1), true)).forEach(function(x){
+      const stock = Number(x.cat.stock)||0;
+      shortIngredients.push({ name:x.cat.name, need:fmtNum(x.need), stock:fmtNum(stock), missing:fmtNum(x.need-stock), unit:x.cat.unit });
+    });
+  }
   return { recipe:recipe, maxBatches:maxBatches, limitingName:limitingName, unresolvable:unresolvable, hasIngredients: ings.length>0, ingredientLines:ingredientLines, shortIngredients:shortIngredients };
 }
 function chatTextForWhatCanICook(){
@@ -18209,7 +18965,9 @@ function registrarMerma(recipeId, porciones, motivo, opts){
   };
   if(opts.origen) e.origen = opts.origen;
   if(size) e.size = size;
+  const antes = recipeStockOf(r, size);
   addRecipeStock(r, -n, size);
+  e.quito = roundQty(Math.max(0, antes - recipeStockOf(r, size)));
   DATA.mermas.push(e);
   if(DATA.mermas.length>2000) DATA.mermas.splice(0, DATA.mermas.length-2000);
   return e;
@@ -18272,8 +19030,101 @@ function saveMerma(){
   saveData(DATA);
   closeMermaModal();
   if(state.currentId===id){ try{ openDetailRender(id); }catch(err){} }
-  showToast('Merma anotada: '+n+' '+e.recipeName+(e.costo ? (' · costo '+fmtMoney(e.costo)) : ''));
+  showUndoToast('Merma anotada: '+n+' '+e.recipeName+(e.costo ? (' · costo '+fmtMoney(e.costo)) : ''), function(){ if(mermaRevertir(e.id)) mermaAlCambiar(e.recipeId); });
+}/* ===== REGISTRO DE MERMAS (Ajustes → Mermas, 26/12/2026): ver y deshacer (devuelve al stock lo que sacó). ===== */
+function mermaUnidad(m, n){
+  const r = DATA.recipes.find(function(x){ return x.id===m.recipeId; });
+  if(r && recipeHas2(r)) return tamNombreN(isSecSize(r, m.size) ? m.size : baseTam(r), n, r);
+  return (r && r.yieldUnit) || (n===1 ? 'porción' : 'porciones');
 }
+function mermaRevertir(id){
+  const list = Array.isArray(DATA.mermas) ? DATA.mermas : [];
+  const idx = list.findIndex(function(m){ return m && m.id===id; });
+  if(idx<0) return null;
+  const m = list[idx];
+  const r = DATA.recipes.find(function(x){ return x.id===m.recipeId; });
+  const q = Math.max(0, Number(m.quito!=null ? m.quito : m.porciones)||0);
+  let dev = 0;
+  if(r && q>0){
+    const antes = recipeStockOf(r, m.size);
+    addRecipeStock(r, q, m.size);
+    dev = roundQty(recipeStockOf(r, m.size) - antes);
+  }
+  list.splice(idx, 1);
+  return { m:m, idx:idx, dev:dev };
+}
+function mermaReponer(hecho){
+  if(!hecho) return;
+  const r = DATA.recipes.find(function(x){ return x.id===hecho.m.recipeId; });
+  if(r && hecho.dev) addRecipeStock(r, -hecho.dev, hecho.m.size);
+  if(!Array.isArray(DATA.mermas)) DATA.mermas = [];
+  DATA.mermas.splice(Math.min(hecho.idx, DATA.mermas.length), 0, hecho.m);
+}
+function mermaAlCambiar(recipeId){
+  try{ if(recipeId) reconcileRecipeOrderShortfalls(recipeId); }catch(e){}
+  saveData(DATA);
+  const mm = document.getElementById('mermasRegModal');
+  if(mm && mm.classList.contains('active')) renderMermasReg();
+  try{ renderRecipes(); }catch(e){}
+  try{ if(state.currentId===recipeId && document.getElementById('screen-detail').classList.contains('active')) openDetailRender(recipeId); }catch(e){}
+  try{ if(document.getElementById('screen-reports').classList.contains('active')) renderReportsScreen(); }catch(e){}
+  try{ if(document.getElementById('screen-quicksell').classList.contains('active')) renderQuickSellScreen(); }catch(e){}
+  try{ renderOrderList(); }catch(e){}
+}
+function openMermasReg(){
+  renderMermasReg();
+  document.getElementById('mermasRegModal').classList.add('active');
+}
+function closeMermasReg(){ document.getElementById('mermasRegModal').classList.remove('active'); }
+function renderMermasReg(){
+  const wrap = document.getElementById('mr-list');
+  if(!wrap) return;
+  const list = (Array.isArray(DATA.mermas) ? DATA.mermas : []).filter(function(m){ return m && isFinite(Date.parse(m.ts)); })
+    .slice().sort(function(a, b){ return Date.parse(b.ts) - Date.parse(a.ts); }).slice(0, 200);
+  if(!list.length){ wrap.innerHTML = '<p class="hn-empty">Todavía no hay mermas anotadas.</p>'; return; }
+  let h = '', dia = '';
+  list.forEach(function(m){
+    const d = new Date(m.ts), k = localDateStr(d);
+    if(k!==dia){ dia = k; h += '<p class="hn-day">'+escapeHtml(horneadaDiaLabel(d))+'</p>'; }
+    const hora = String(d.getHours()).padStart(2, '0')+':'+String(d.getMinutes()).padStart(2, '0');
+    const n = Number(m.porciones)||0, ok = typeof m.id==='string' && /^mm-[\w-]{1,60}$/.test(m.id);
+    h += '<div class="hn-row" data-mm="'+(ok ? escapeHtml(m.id) : '')+'"><div class="i"><p class="t">'+escapeHtml(m.recipeName||'Receta')+'<span class="hn-chip">'+escapeHtml(mermaMotivoLabel(m.motivo))+'</span>'+(m.origen==='bot' ? '<span class="hn-chip">Bot</span>' : '')+'</p>'+
+      '<p class="s">'+hora+' · '+escapeHtml(hnQty(n)+' '+mermaUnidad(m, n))+'</p>'+
+      (Number(m.costo)>0 ? '<p class="c">Costo perdido '+escapeHtml(fmtMoney(Number(m.costo)))+'</p>' : '')+
+      '</div>'+(ok ? '<button type="button" class="hn-del" aria-label="Deshacer merma" onclick="mermaPedirBorrar(\''+escapeHtml(m.id)+'\')"><span class="icon-slot" data-icon="trash"></span></button>' : '')+'</div>';
+  });
+  wrap.innerHTML = h;
+  mountIcons();
+}
+var mdBorrarId = null;
+function mermaPedirBorrar(id){
+  const m = (Array.isArray(DATA.mermas) ? DATA.mermas : []).find(function(x){ return x && x.id===id; });
+  if(!m) return;
+  mdBorrarId = id;
+  const n = Number(m.porciones)||0, q = Math.max(0, Number(m.quito!=null ? m.quito : m.porciones)||0);
+  const r = DATA.recipes.find(function(x){ return x.id===m.recipeId; });
+  document.getElementById('md-name').textContent = m.recipeName || 'Receta';
+  document.getElementById('md-txt').textContent = hnQty(n)+' '+mermaUnidad(m, n)+' · '+mermaMotivoLabel(m.motivo);
+  let msg = !r ? 'La receta ya no existe: solo se saca de Reportes.'
+    : (q>0 ? 'Vuelven '+hnQty(q)+' '+mermaUnidad(m, q)+' al stock.' : 'No había stock para sacar: no vuelve nada al stock.');
+  if(r && q>0 && q<n-1e-9) msg += ' (Cuando la anotaste había '+hnQty(q)+', así que vuelve eso.)';
+  msg += ' Sale de Reportes'+(Number(m.costo)>0 ? ' (costo perdido '+fmtMoney(Number(m.costo))+')' : '')+'.';
+  document.getElementById('md-msg').textContent = msg;
+  document.getElementById('mermaDelModal').classList.add('active');
+}
+function closeMermaDel(){
+  document.getElementById('mermaDelModal').classList.remove('active');
+  mdBorrarId = null;
+}
+function confirmMermaDel(){
+  const id = mdBorrarId;
+  closeMermaDel();
+  const hecho = mermaRevertir(id);
+  if(!hecho) return;
+  mermaAlCambiar(hecho.m.recipeId);
+  showUndoToast('Merma deshecha', function(){ mermaReponer(hecho); mermaAlCambiar(hecho.m.recipeId); });
+}
+
 function mermasEnRango(range){
   return (DATA.mermas||[]).filter(function(m){
     if(!m || !m.ts) return false;

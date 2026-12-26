@@ -1084,6 +1084,20 @@
   #confirmModal{ z-index:95; }
   /* Registro de horneadas (Ajustes, 26/12/2026) */
   #horneadaDelModal, #mermaDelModal{ z-index:92; }
+  /* Balance: detalle de lo usado en tandas (26/12/2026) */
+  .bal-more{ display:flex; align-items:center; justify-content:center; gap:4px; width:100%; border:0; background:none; color:var(--k-accent); font:inherit; font-size:calc(12px + var(--kobu-font-boost, 0px)); font-weight:600; padding:8px 0 2px; cursor:pointer; }
+  .bal-more .icon-slot svg{ transition:transform .2s; }
+  .bal-more.open .icon-slot svg{ transform:rotate(180deg); }
+  .bal-det{ border-top:0.5px solid var(--k-border); margin:6px 0 8px; padding-top:8px; flex-direction:column; gap:6px; }
+  .bal-det .top{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .bal-det .top b{ font-size:calc(15px + var(--kobu-font-boost, 0px)); color:var(--k-text); }
+  .bal-det .top span{ font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-text); }
+  .bal-det .sub{ font-size:calc(11px + var(--kobu-font-boost, 0px)); color:var(--k-muted); margin:0; }
+  .bal-det .ln{ display:flex; justify-content:space-between; gap:8px; font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-text); }
+  .bal-det .ln > span:first-child{ min-width:0; overflow-wrap:anywhere; }
+  .bal-det .ln > span:last-child{ white-space:nowrap; }
+  .bal-det .ln small{ color:var(--k-muted); }
+  .bal-det .note{ font-size:calc(10.5px + var(--kobu-font-boost, 0px)); color:var(--k-muted); margin:2px 0 0; }
   .hn-box{ max-width:420px; width:calc(100% - 24px); }
   .hn-intro{ font-size:calc(12px + var(--kobu-font-boost, 0px)); color:var(--k-muted); margin:0; text-align:center; }
   .hn-list{ display:flex; flex-direction:column; gap:8px; max-height:60vh; overflow:auto; margin-top:2px; }
@@ -3171,6 +3185,8 @@
         <div class="rs-box"><div class="v" id="bal-expenses">$0</div><div class="l">invertido en stock</div></div>
         <div class="rs-box"><div class="v" id="bal-net">$0</div><div class="l">ganancia limpia</div></div>
       </div>
+      <button type="button" class="bal-more" id="bal-more" onclick="toggleBalDet()" aria-expanded="false">Detalle <span class="icon-slot" data-icon="chevron-down"></span></button>
+      <div class="bal-det" id="bal-det" style="display:none;"></div>
       <p style="font-size:calc(10.5px + var(--kobu-font-boost, 0px));color:var(--k-muted);margin:0;text-align:center;" id="bal-adjust-note">No incluye gastos fijos como luz o gas.</p>
     </div>
     <div class="grp-card">
@@ -9970,7 +9986,7 @@ function toggleSyncEnabled(){
   showToast(cur ? 'Sincronización desactivada en este dispositivo' : 'Sincronización activada');
 }
 // Versión de esta copia de la app (para saber si un celular quedó con una vieja): cambiarla en cada entrega.
-var KOBU_APP_VERSION = '58 · 26/12/2026';
+var KOBU_APP_VERSION = '59 · 26/12/2026';
 // ---- Versión de la app y código de los datos (Avanzado → Versión y datos) ----
 var kobuVerNueva = null, kobuVerUlt = 0, kobuVerEstado = '', kobuVerTimer = null;
 // Código corto de los datos (6 letras/números): igual en dos celulares = mismos datos.
@@ -11967,6 +11983,9 @@ function horneadaAnotar(r, h){
     origen: Object.prototype.hasOwnProperty.call(HORNEADA_ORIGENES, h.origen) ? h.origen : 'app', txt: h.txt!=null ? h.txt : horneadaTxt(r, h), costo:costo,
     mov:h.mov||[], prod:{ s:h.s||0, s2:h.s2||0 } };
   if(Array.isArray(h.prods)){ e.prods = h.prods; e.prod = { s:0, s2:0 }; e.recipeName = String(h.nombre||'Tanda mixta').slice(0, 80); }
+  let tn = Number(h.tandasN);
+  if(!(tn>0)) tn = h.sal ? Number(h.tandas) : ((parseFloat(r.yieldQty)>0 && h.porciones>0) ? roundQty(h.porciones/parseFloat(r.yieldQty)) : 0);
+  if(tn>0) e.tandas = roundQty(tn);
   if(h.ref) e.ref = String(h.ref).slice(0, 60);
   DATA.horneadas.unshift(e);
   const lim = now - HORNEADAS_DIAS*86400000;
@@ -12341,7 +12360,7 @@ function registrarTandaMixta(r, partes, tandas, origen){
       : hnQty(p.u)+' '+(p.R.yieldUnit || 'porciones');
     return q+' '+(p.R.title||'');
   }).join(' · ');
-  return horneadaAnotar(r, { mov:mov, prods:prods, txt:txt.slice(0, 300), costo:Math.max(0, Math.round(costo)), nombre:'Tanda mixta', origen:origen });
+  return horneadaAnotar(r, { mov:mov, prods:prods, txt:txt.slice(0, 300), costo:Math.max(0, Math.round(costo)), nombre:'Tanda mixta', origen:origen, tandasN:tandas });
 }
 function closeBakeModal(){
   document.getElementById('bakeModal').classList.remove('active');
@@ -14722,6 +14741,7 @@ function renderReportsForRange(start, end, label){
   const rep = computeReportsRawForRange({start:start, end:end});
   applyReportsFigures(rep);
   renderMermasCard({start:start, end:end});
+  renderBalDet({start:start, end:end});
   renderProvidersCard({start:start, end:end});
   const note = document.getElementById('rep-viewing-note');
   const labelEl = document.getElementById('rep-viewing-label');
@@ -14939,6 +14959,7 @@ function renderReportsScreen(){
   renderRepBars(reportsPeriod);
   renderTrendsCard(reportsPeriod);
   renderMermasCard(getPeriodRange(reportsPeriod));
+  renderBalDet(getPeriodRange(reportsPeriod));
   renderProvidersCard(getPeriodRange(reportsPeriod));
 }
 let recipeStockTapCount = 0;
@@ -19132,6 +19153,53 @@ function mermasEnRango(range){
     const d = new Date(m.ts);
     return d >= range.start && d <= range.end;
   });
+}
+/* Balance → Detalle (26/12/2026): lo que costaron los ingredientes de lo horneado en el período (del registro de horneadas). */
+var balDetOpen = false, balDetRange = null;
+function hnTandasDe(e){
+  const n = Number(e && e.tandas);
+  if(n>0) return n;
+  const m = String((e && e.txt) || '').match(/^(\d+(?:[.,]\d+)?) tanda/);
+  return m ? (parseFloat(m[1].replace(',', '.'))||0) : 0;
+}
+function toggleBalDet(){
+  balDetOpen = !balDetOpen;
+  renderBalDet(balDetRange);
+}
+function renderBalDet(range){
+  balDetRange = range || null;
+  const btn = document.getElementById('bal-more'), box = document.getElementById('bal-det');
+  if(!btn || !box) return;
+  btn.classList.toggle('open', balDetOpen);
+  btn.setAttribute('aria-expanded', balDetOpen ? 'true' : 'false');
+  box.style.display = balDetOpen ? 'flex' : 'none';
+  if(!balDetOpen) return;
+  const list = (Array.isArray(DATA.horneadas) ? DATA.horneadas : []).filter(function(e){
+    if(!e || !e.ts) return false;
+    const d = new Date(e.ts);
+    if(isNaN(d)) return false;
+    return !range || (d >= range.start && d <= range.end);
+  });
+  if(!list.length){ box.innerHTML = '<p class="sub" style="text-align:center;">No hubo horneadas anotadas en este período.</p>'; return; }
+  const grupos = Object.create(null);
+  let total = 0, tandas = 0;
+  list.forEach(function(e){
+    const c = Number.isFinite(e.costo) ? e.costo : 0, tn = hnTandasDe(e);
+    total += c; tandas += tn;
+    const mix = Array.isArray(e.prods);
+    const k = mix ? '~mix' : String(e.recipeId||'');
+    const r = mix ? null : DATA.recipes.find(function(x){ return x.id===e.recipeId; });
+    if(!grupos[k]) grupos[k] = { t: mix ? 'Tanda mixta' : ((r && r.title) || e.recipeName || 'Receta'), c:0, tn:0, n:0 };
+    grupos[k].c += c; grupos[k].tn += tn; grupos[k].n++;
+  });
+  const g = Object.keys(grupos).map(function(k){ return grupos[k]; }).sort(function(a, b){ return b.c - a.c; });
+  const cuenta = function(x){ return x.tn>0 ? hnQty(x.tn)+' tanda'+(x.tn===1 ? '' : 's') : x.n+' horneada'+(x.n===1 ? '' : 's'); };
+  let h = '<div class="top"><span>Usado en tandas</span><b>'+escapeHtml(fmtMoney(Math.round(total)))+'</b></div>'+
+    '<p class="sub">'+list.length+' horneada'+(list.length===1 ? '' : 's')+(tandas>0 ? ' · '+hnQty(tandas)+' tanda'+(tandas===1 ? '' : 's') : '')+' en el período</p>';
+  g.slice(0, 8).forEach(function(x){ h += '<div class="ln"><span>'+escapeHtml(x.t)+' <small>· '+escapeHtml(cuenta(x))+'</small></span><span>'+escapeHtml(fmtMoney(Math.round(x.c)))+'</span></div>'; });
+  if(g.length>8) h += '<p class="sub">y '+(g.length-8)+' más</p>';
+  h += '<p class="note">Es lo que costaron los ingredientes de lo horneado. Ya está dentro de "invertido en stock" (se cuenta al comprarlos).</p>';
+  box.innerHTML = h;
 }
 function renderMermasCard(range){
   const wrap = document.getElementById('rep-mermas');

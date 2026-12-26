@@ -746,7 +746,6 @@ const LISTA = (() => {
   function htmlMenu(){
     const cats = (data.categorias || []).filter(c => filasMenu(c).length);
     const COLS = "minmax(0, 1fr) 104px";
-    const f = (() => { const m = hoy().match(/^(\d{4})-(\d{2})-(\d{2})/); return `${m[3]}/${m[2]}/${m[1]}`; })();
     const secs = cats.map(c => {
       const rows = filasMenu(c).map(r => {
         const det = r.det ? (r.det.length > 16 ? `<span style="display: block; font-weight: 300; color: ${C.muted}; font-size: 13px">${x(r.det)}</span>` : `<span style="font-weight: 300; color: ${C.muted}; font-size: 13.5px"> · ${x(r.det)}</span>`) : "";
@@ -762,7 +761,6 @@ const LISTA = (() => {
 <img src="${LISTA_ASSETS.logo}" alt="" width="100" height="100" style="width: 100px; height: 100px; margin-bottom: 6px"/>
 <span style="font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: ${C.pink}">Kobu Dulce</span>
 <span style="font-family: ${SERIF}; font-size: 42px; line-height: 1.05; text-transform: uppercase; letter-spacing: .01em; color: ${C.cream}">Lista de precios</span>
-<span style="margin-top: 12px; border: 1px solid rgba(248,241,234,0.35); border-radius: 999px; padding: 7px 16px 5px; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: ${C.cream}">Precios vigentes al <b>${f}</b></span>
 </div>
 <div style="position: relative; background: ${C.cream}; border-radius: 16px; padding: 30px 24px 22px; display: flex; flex-direction: column; gap: 26px">${rings}${secs}
 <div style="display: flex; align-items: center; justify-content: center; background: #F3E3DA; border-radius: 12px; padding: 11px 12px 9px; font-size: 13.5px; font-weight: 600; color: ${C.bordo}">Sin conservantes ni saborizantes artificiales</div>
@@ -823,7 +821,6 @@ const LISTA = (() => {
       }
       return `<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: ${C.bordo}; padding: 0 2px 5px; border-bottom: 1px solid #E3D3C9">${x(c.titulo || "Sección")}</div>${bar({ cols: colsCss, html: headHtml })}${rows}</div>`;
     }).join("");
-    const f = fechaRev();
     return `<div style="width: ${W}px; box-sizing: border-box; background: #F7F1EB; padding: 14px; font-family: ${SANS}; color: ${C.text}; line-height: normal; -webkit-font-smoothing: antialiased">
 <div style="border: 2px solid ${C.bordo}; border-radius: 12px; padding: 6px">
 <div style="border: 1px solid ${C.bordo}; border-radius: 8px; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 16px">
@@ -833,7 +830,6 @@ const LISTA = (() => {
 ${STAR("10px 0 6px")}
 <span style="font-family: ${SERIF}; font-size: 46px; line-height: 1; letter-spacing: -.02em; text-transform: uppercase; color: ${C.ink}">${x(R.titulo || "Lista de precios")}</span>
 ${R.subtitulo ? `<span style="font-family: ${SCRIPT}; font-size: 30px; line-height: 1.1; color: ${C.bordo}; margin-top: 2px">${x(R.subtitulo)}</span>` : ""}
-${f ? `<span style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: ${C.ink}">Actualizada: ${x(f)}</span>` : ""}
 ${STAR("10px 0 0")}
 </div>
 ${secs}
@@ -859,7 +855,6 @@ ${secs}
 <img src="${LISTA_ASSETS.logo}" alt="" width="100" height="100" style="width: 100px; height: 100px; margin-bottom: 6px"/>
 <span style="font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: ${C.pink}">Kobu Dulce</span>
 <span style="font-family: ${SERIF}; font-size: 42px; line-height: 1.05; text-transform: uppercase; letter-spacing: .01em; color: ${C.cream}">Lista mayorista</span>
-${fecha() ? `<span style="margin-top: 12px; border: 1px solid rgba(248,241,234,0.35); border-radius: 999px; padding: 7px 16px 5px; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: ${C.cream}">Precios vigentes al <b>${fecha()}</b></span>` : ""}
 </div>
 <div style="position: relative; background: ${C.cream}; border-radius: 16px; padding: 30px 24px 22px; display: flex; flex-direction: column; gap: 26px">${rings}${secs}
 <div style="display: flex; align-items: center; justify-content: center; background: #F3E3DA; border-radius: 12px; padding: 11px 12px 9px; font-size: 13.5px; font-weight: 600; color: ${C.bordo}">Sin conservantes ni saborizantes artificiales</div>

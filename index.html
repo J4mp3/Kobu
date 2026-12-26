@@ -9764,7 +9764,7 @@ function toggleSyncEnabled(){
   showToast(cur ? 'Sincronización desactivada en este dispositivo' : 'Sincronización activada');
 }
 // Versión de esta copia de la app (para saber si un celular quedó con una vieja): cambiarla en cada entrega.
-var KOBU_APP_VERSION = '54 · 26/12/2026';
+var KOBU_APP_VERSION = '55 · 26/12/2026';
 // ---- Versión de la app y código de los datos (Avanzado → Versión y datos) ----
 var kobuVerNueva = null, kobuVerUlt = 0, kobuVerEstado = '', kobuVerTimer = null;
 // Código corto de los datos (6 letras/números): igual en dos celulares = mismos datos.
@@ -10386,7 +10386,14 @@ function adjustStock(id, dir, ev){
   const step = p.qty>0 ? p.qty : 1;
   p.stock = roundQty(Math.max(0, (p.stock||0) + dir*step));
   if(dir>0 && p.price && DATA.settings.addStockAsExpense!==false){
-    DATA.expenses.push({ id:'exp-'+Date.now(), date: todayStr(), amount: p.price, note: 'Stock: '+p.name });
+    DATA.expenses.push({ id:'exp-'+Date.now()+'-'+Math.floor(Math.random()*1e4), date: todayStr(), amount: p.price, note: 'Stock: '+p.name, priceId: p.id, flecha: Date.now() });
+  }
+  // ▼ hasta 2 minutos después de un ▲ del mismo ingrediente: era un toque de más, se saca también ese gasto.
+  if(dir<0 && Array.isArray(DATA.expenses)){
+    for(let i=DATA.expenses.length-1; i>=0; i--){
+      const e = DATA.expenses[i];
+      if(e && e.priceId===p.id && e.flecha && Date.now()-e.flecha < 120000){ DATA.expenses.splice(i, 1); break; }
+    }
   }
   saveData(DATA);
   renderIngredientPrices();
@@ -12386,7 +12393,7 @@ function editOrder(id){
   if(!o) return;
   state.editingOrderId = id;
   state.orderDraft = {
-    items: (o.items||[]).map(function(it){ return {recipeId:it.recipeId, qty:it.qty, customPrice:(it.customPrice?it.unitPrice:null), priceNote:it.priceNote||''}; }),
+    items: (o.items||[]).map(orderItemToDraft),
     clientId: o.clientId || null,
     customerName: o.customerName || '',
     deliveryDate: o.deliveryDate || '',
@@ -12429,7 +12436,7 @@ function openEditOrderPopup(id){
   state.newOrderDraft = {
     clientId: o.clientId || null,
     deliveryDate: o.deliveryDate || '',
-    items: (o.items||[]).map(function(it){ return {recipeId:it.recipeId, qty:it.qty}; }),
+    items: (o.items||[]).map(orderItemToDraft),
     deposit: o.deposit || 0,
     note: o.note || '',
     couponIds: priorCouponIds,
@@ -12601,7 +12608,8 @@ function eopSavePrices(){
     const val = parseFloat((el.value||'').toString().replace(',','.'));
     if(!isNaN(val)){ it.unitPrice = val; it.customPrice = true; }
   });
-  o.total = (o.items||[]).reduce(function(s,it){ return s + (it.unitPrice||0)*(it.qty||0); }, 0) + (Number(o.envio)||0);
+  // El descuento del pedido (cupón) se sigue aplicando sobre los precios nuevos; el envío no lleva descuento.
+  o.total = webRecalcTotal((o.items||[]).map(function(it){ return { unitPrice: it.unitPrice, qty: parseFloat(it.qty)||0 }; }), Number(o.discountPct)||0) + (Number(o.envio)||0);
   saveData(DATA);
   eopTogglePriceEdit();
   renderEopView();
@@ -12619,7 +12627,7 @@ function repeatOrder(id){
   if(!o) return;
   state.editingOrderId = null;
   state.orderDraft = {
-    items: (o.items||[]).map(function(it){ return {recipeId:it.recipeId, qty:it.qty}; }),
+    items: (o.items||[]).map(function(it){ const d = { recipeId:it.recipeId, qty:it.qty }; if(it.size) d.size = it.size; return d; }),
     clientId: o.clientId || null,
     customerName: o.customerName || '',
     deliveryDate: '',
@@ -12826,9 +12834,10 @@ function saveOrder(){
     o.note = note;
     orderSetModo(o, state.orderDraft.mayorista==='rev' ? 'rev' : !!state.orderDraft.mayorista);
     if((Number(state.orderDraft.envio)||0)>0) o.envio = Number(state.orderDraft.envio); else delete o.envio;
-    const webCarried = webCarryItemInfo(o, snapItems);
+    webCarryItemInfo(o, snapItems);
     o.items = snapItems;
-    o.total = (webCarried ? webRecalcTotal(snapItems, typeof discountPct==='number' ? discountPct : 0) : total) + (Number(o.envio)||0);
+    // El formulario no cambia los cupones: el descuento que ya tenía el pedido se sigue aplicando.
+    o.total = webRecalcTotal(snapItems, Number(o.discountPct)||0) + (Number(o.envio)||0);
     if(willDeductPortions){ resolveOrderBakeChoices(state.orderDraft.items); adjustPortionStockForOrder(o, -1); o.portionsDeducted = true; }
     else { o.portionsDeducted = false; }
     if(o.stockDeducted) adjustStockForOrder(o, -1);
@@ -13089,6 +13098,18 @@ function npToggleNote(btn){
 function npNoteInput(val){
   state.newOrderDraft.note = val;
 }
+// Renglón guardado -> renglón del borrador al editar (26/12/2026: antes se perdían el tamaño XL/chico y el precio a mano).
+function orderItemToDraft(it){
+  const d = { recipeId:it.recipeId, qty:it.qty };
+  if(it.size) d.size = it.size;
+  if(it.customPrice && it.unitPrice!=null){ d.customPrice = it.unitPrice; d.priceNote = it.priceNote || ''; }
+  return d;
+}
+// Precio c/u de un renglón del pedido: el puesto a mano o el de la lista según el modo.
+function npItemPrice(it, may){
+  if(it && it.customPrice!=null) return it.customPrice;
+  return it && it.recipeId ? priceForOrderRecipe(it.recipeId, may, it.size) : null;
+}
 function npRenderItems(){
   const wrap = document.getElementById('no-items');
   const may = state.newOrderDraft.mayorista==='rev' ? 'rev' : !!state.newOrderDraft.mayorista;
@@ -13096,7 +13117,7 @@ function npRenderItems(){
     const r = DATA.recipes.find(function(x){ return x.id===it.recipeId; });
     const name = r ? sizeTitle(r, it.size) : '(receta borrada)';
     const packSuffix = (recipeSellsByPack(r) && !isSecSize(r, it.size)) ? ' paquete'+((it.qty||1)==1?'':'s') : '';
-    const pr = it.recipeId ? priceForOrderRecipe(it.recipeId, may, it.size) : null;
+    const pr = npItemPrice(it, may);
     return '<div class="no-item-row">'+
       '<span class="no-item-name">'+escapeHtml(name)+'</span>'+
       (pr!=null ? '<span class="no-item-price">'+fmtMoney(pr)+' c/u</span>' : '')+
@@ -13151,7 +13172,7 @@ function npRecalcTotal(){
   npRenderMode();
   let raw = 0;
   (state.newOrderDraft.items||[]).forEach(function(it){
-    const price = it.recipeId ? priceForOrderRecipe(it.recipeId, state.newOrderDraft.mayorista, it.size) : null;
+    const price = npItemPrice(it, state.newOrderDraft.mayorista);
     raw += (price||0)*(parseFloat(it.qty)||0);
   });
   const coupon = npAppliedPercentCoupon();
@@ -13197,9 +13218,10 @@ function saveNewOrder(){
   if(items.length===0){ showToast('Agregá al menos un producto'); return; }
   const snapItems = items.map(function(it){
     const r = DATA.recipes.find(function(x){ return x.id===it.recipeId; });
-    const unitPrice = priceForOrderRecipe(it.recipeId, state.newOrderDraft.mayorista, it.size);
+    const unitPrice = npItemPrice(it, state.newOrderDraft.mayorista);
     const out = { recipeId:it.recipeId, recipeName: r?sizeTitle(r, it.size):'(receta borrada)', qty:parseFloat(it.qty), unitPrice: unitPrice };
     if(isSecSize(r, it.size)) out.size = it.size;
+    if(it.customPrice!=null){ out.customPrice = true; if(it.priceNote) out.priceNote = it.priceNote; }
     return out;
   });
   const rawTotal = snapItems.reduce(function(s,it){ return s + (it.unitPrice||0)*it.qty; }, 0);
@@ -14096,17 +14118,35 @@ function renderReportsPeriodChips(){
     return '<button class="chip '+(reportsPeriod===p.v?'active':'')+'" onclick="setReportsPeriod(\''+p.v+'\')">'+p.l+'</button>';
   }).join('');
 }
+// Clave del período concreto: 'month' de diciembre 2026 -> '2026-12-01' (el día de inicio). Una corrección vieja sin
+// clave vale para el período en que se hizo (updatedAt).
+function reportPeriodKey(period, d){
+  if(period==='all') return 'all';
+  d = d || new Date();
+  if(period==='today') return localDateStr(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+  if(period==='week'){ const dd = d.getDay(); return localDateStr(new Date(d.getFullYear(), d.getMonth(), d.getDate()-(dd===0 ? 6 : dd-1))); }
+  if(period==='month') return localDateStr(new Date(d.getFullYear(), d.getMonth(), 1));
+  if(period==='year') return localDateStr(new Date(d.getFullYear(), 0, 1));
+  return '';
+}
+function reportAdjKeyOf(a){
+  if(a.key) return a.key;
+  const d = a.updatedAt ? new Date(a.updatedAt) : null;
+  return d && !isNaN(d) ? reportPeriodKey(a.period, d) : '';
+}
 function getReportAdjustment(period){
-  return (DATA.reportAdjustments||[]).find(function(a){ return a.period===period; }) || null;
+  const k = reportPeriodKey(period);
+  return (DATA.reportAdjustments||[]).find(function(a){ return a && a.period===period && reportAdjKeyOf(a)===k; }) || null;
 }
 function upsertReportAdjustment(period, revenueDelta, expenseDelta){
   if(!DATA.reportAdjustments) DATA.reportAdjustments = [];
-  let a = DATA.reportAdjustments.find(function(x){ return x.period===period; });
+  let a = getReportAdjustment(period);
   if(!revenueDelta && !expenseDelta){
     if(a) DATA.reportAdjustments.splice(DATA.reportAdjustments.indexOf(a), 1);
     return;
   }
   if(!a){ a = { id:'radj-'+Date.now(), period:period }; DATA.reportAdjustments.push(a); }
+  a.key = reportPeriodKey(period);
   a.revenueDelta = revenueDelta;
   a.expenseDelta = expenseDelta;
   a.updatedAt = new Date().toISOString();
